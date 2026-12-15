@@ -1,0 +1,1 @@
+{"type":"result","subtype":"success","is_error":false,"duration_ms":150000,"num_turns":15,"result":"WeWork HSR day pass Rs 599 https://example.com/wework-hsr. Source: https://www.coworker.com/india.","total_cost_usd":0.55,"usage":{"input_tokens":1200,"output_tokens":800,"cache_read_input_tokens":5000,"cache_creation_input_tokens":300}}

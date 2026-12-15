@@ -1,0 +1,89 @@
+{
+  "S3": {
+    "baseline": {
+      "answer": "Several coworking spaces exist near HSR, e.g. https://example.com/cowork.",
+      "urls": [
+        "https://example.com/cowork"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.3,
+      "duration_ms": 90000,
+      "wall_s": 93,
+      "exit_code": 0,
+      "turns": 8,
+      "tokens": {
+        "input": 1200,
+        "output": 800,
+        "cache_read": 5000,
+        "cache_creation": 300,
+        "total": 7300
+      }
+    },
+    "meso": {
+      "answer": "WeWork HSR day pass Rs 599 https://example.com/wework-hsr. Source: https://www.coworker.com/india.",
+      "urls": [
+        "https://example.com/wework-hsr",
+        "https://www.coworker.com/india"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.55,
+      "duration_ms": 150000,
+      "wall_s": 153,
+      "exit_code": 0,
+      "turns": 15,
+      "tokens": {
+        "input": 1200,
+        "output": 800,
+        "cache_read": 5000,
+        "cache_creation": 300,
+        "total": 7300
+      }
+    }
+  },
+  "T1": {
+    "baseline": {
+      "answer": "Try Bewakoof: https://www.bewakoof.com/men-hoodies and Myntra https://www.myntra.com/hoodies.",
+      "urls": [
+        "https://www.bewakoof.com/men-hoodies",
+        "https://www.myntra.com/hoodies"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.4,
+      "duration_ms": 120000,
+      "wall_s": 123,
+      "exit_code": 0,
+      "turns": 11,
+      "tokens": {
+        "input": 1200,
+        "output": 800,
+        "cache_read": 5000,
+        "cache_creation": 300,
+        "total": 7300
+      }
+    },
+    "meso": {
+      "answer": "1. Bewakoof Mickey hoodie M, Rs 1299 https://www.bewakoof.com/p/mickey-hoodie (fetched 10:02). 2. Myntra Tom and Jerry hoodie https://www.myntra.com/123/buy. Coverage: 3 sources via meso.",
+      "urls": [
+        "https://www.bewakoof.com/p/mickey-hoodie",
+        "https://www.myntra.com/123/buy"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.84,
+      "duration_ms": 210000,
+      "wall_s": 213,
+      "exit_code": 0,
+      "turns": 22,
+      "tokens": {
+        "input": 1200,
+        "output": 800,
+        "cache_read": 5000,
+        "cache_creation": 300,
+        "total": 7300
+      }
+    }
+  }
+}

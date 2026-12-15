@@ -1,0 +1,4 @@
+{"qid":"T1","cond":"meso","exit":0,"wall_s":213}
+{"qid":"T1","cond":"baseline","exit":0,"wall_s":123}
+{"qid":"S3","cond":"meso","exit":0,"wall_s":153}
+{"qid":"S3","cond":"baseline","exit":0,"wall_s":93}

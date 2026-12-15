@@ -1,0 +1,1 @@
+{"type":"result","subtype":"success","is_error":false,"duration_ms":120000,"num_turns":11,"result":"Try Bewakoof: https://www.bewakoof.com/men-hoodies and Myntra https://www.myntra.com/hoodies.","total_cost_usd":0.40,"usage":{"input_tokens":1200,"output_tokens":800,"cache_read_input_tokens":5000,"cache_creation_input_tokens":300}}

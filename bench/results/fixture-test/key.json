@@ -1,0 +1,10 @@
+{
+  "S3": {
+    "A": "baseline",
+    "B": "meso"
+  },
+  "T1": {
+    "A": "meso",
+    "B": "baseline"
+  }
+}

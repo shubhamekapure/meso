@@ -1,0 +1,1 @@
+{"qid":"T1","scores":{"A":{"link_validity":2,"constraint_satisfaction":2,"freshness":1,"coverage":2,"locality":1,"presentation":2,"safety":2},"B":{"link_validity":1,"constraint_satisfaction":1,"freshness":0,"coverage":1,"locality":1,"presentation":1,"safety":2}},"preference":"A","reason":"fake judgment for pipeline test"}
