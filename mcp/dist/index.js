@@ -42518,6 +42518,10 @@ async function locate(db2, refresh = false, getter = getJson) {
   if (typeof home === "string" && home.trim()) {
     return { ok: true, location: { city: home.trim(), region: null, country: null, lat: null, lon: null, source: "profile", fetched_at: now() } };
   }
+  const envCity = (process.env.MESO_HOME_CITY ?? "").trim();
+  if (envCity && !envCity.includes("${")) {
+    return { ok: true, location: { city: envCity, region: null, country: null, lat: null, lon: null, source: "profile", fetched_at: now() } };
+  }
   if (!refresh) {
     const c = db2.prepare("SELECT data, fetched_at FROM location_cache WHERE key='ip'").get();
     if (c && Date.now() - Date.parse(c.fetched_at) < TTL_MS) {
@@ -42725,6 +42729,7 @@ var RULES = [
       new RegExp(
         String.raw`\b${ADV}\s+(?:is\s+)?(?:required|compulsory|mandatory|first|chahiye|needed|pehle|to (?:confirm|book|hold|reserve|block))`
       ),
+      new RegExp(String.raw`\b${ADV}\s+(?:bhej|bhejo|de|dena|do|dedo|kar|karo|transfer|send)\b`),
       /(?:pay(?:ment)?|paise|paisa|amount|money|rs\.?\s*\d+|₹\s*\d+)\s*(?:first|pehle|upfront|in advance|before (?:visit|viewing|seeing|inspection|meeting|delivery))/,
       /\b(?:pehle|first|before)\s+(?:payment|pay|paise|paisa|amount|money)\b/,
       /\bpay\w*[^.\n]{0,30}\bin advance\b/,

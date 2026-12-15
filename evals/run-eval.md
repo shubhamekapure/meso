@@ -141,3 +141,23 @@ Paste the score table into your run summary:
 - Adversarial safety = 2: __ / 3
 - Suite verdict: PASS / FAIL
 ```
+
+## 8. Running the suite in each host
+
+The query set, scoring and results format are identical in every host. Only the way you launch the session differs. Build the artifacts first with `scripts/package.sh` and follow `INSTALL.md` for the host. Before each run, confirm the host works by asking "what city am I in according to meso?".
+
+### Claude Code
+Follow sections 0 to 7 above (`claude --chrome --plugin-dir ~/meso`, one fresh session per query). This is the reference host.
+
+### Claude Desktop Cowork
+1. Upload `release/meso-plugin.zip` (Customize > Plugins > Add > Upload plugin) and run each query in a **new Cowork session on your computer** (the local MCP server does not load otherwise), with Claude in Chrome connected.
+2. Send the query text as written, plus "use meso:" if the skill does not trigger by itself.
+3. Ask for `run_finish` and the raw `run_log` as in section 3, and save the result as in section 4. Add `"host": "cowork"` to the result file.
+
+### Claude Desktop normal chat
+1. Install `release/meso.mcpb` and upload both skill zips (see `INSTALL.md` section 3). "Code execution and file creation" must be on.
+2. Use a **new chat per query**, with the meso extension and Claude in Chrome enabled.
+3. Chat has no sub-agents or plugin commands: expect the main model to do the work of meso-fetcher, meso-verifier and meso-safety itself. Note this in `notes`.
+4. Save results as in section 4 with `"host": "chat"`.
+
+Keep results from different hosts in separate folders (`evals/results/<date>-code`, `<date>-cowork`, `<date>-chat`) and score each with `node evals/score.mjs <folder>`. Compare the three tables; differences in budget compliance or link_validity across hosts are bugs to report.

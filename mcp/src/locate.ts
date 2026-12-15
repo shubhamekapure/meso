@@ -19,6 +19,11 @@ export async function locate(db: DB, refresh = false, getter: (u: string) => Pro
   if (typeof home === "string" && home.trim()) {
     return { ok: true, location: { city: home.trim(), region: null, country: null, lat: null, lon: null, source: "profile", fetched_at: now() } };
   }
+  // Desktop-extension setting (optional). Ignore empty or unsubstituted placeholders.
+  const envCity = (process.env.MESO_HOME_CITY ?? "").trim();
+  if (envCity && !envCity.includes("${")) {
+    return { ok: true, location: { city: envCity, region: null, country: null, lat: null, lon: null, source: "profile", fetched_at: now() } };
+  }
   if (!refresh) {
     const c = db.prepare("SELECT data, fetched_at FROM location_cache WHERE key='ip'").get() as { data: string; fetched_at: string } | undefined;
     if (c && Date.now() - Date.parse(c.fetched_at) < TTL_MS) {

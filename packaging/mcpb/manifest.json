@@ -1,0 +1,146 @@
+{
+  "manifest_version": "0.2",
+  "name": "meso",
+  "display_name": "meso",
+  "version": "0.1.0",
+  "description": "Local MCP server for meso: run budgets, site memory, safety checks, results and monitors for local-web search in India.",
+  "long_description": "meso's local server. Provides budgeting, polite HTTP fetching, URL normalisation and verification, site cards, scam and PII checks, result storage and monitors. Data is stored locally in ~/.meso. Browsing itself is done by Claude in Chrome.",
+  "author": {
+    "name": "meso"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "search",
+    "local",
+    "india",
+    "safety"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/dist/index.js"
+      ],
+      "env": {
+        "MESO_HOME_CITY": "${user_config.home_city}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "run_start",
+      "description": "Start a run (one user query). Returns run_id, budget limits and resolved location."
+    },
+    {
+      "name": "budget_check",
+      "description": "Check and record budget for one navigation. Call once per actual action, before it."
+    },
+    {
+      "name": "budget_status",
+      "description": "Current usage vs limits for a run."
+    },
+    {
+      "name": "run_log",
+      "description": "Coverage report for a run."
+    },
+    {
+      "name": "run_finish",
+      "description": "Finish a run; returns final usage and coverage report."
+    },
+    {
+      "name": "locate",
+      "description": "Resolve the user's city (profile home_city, then cached IP lookup, then IP lookup)."
+    },
+    {
+      "name": "profile_get",
+      "description": "Get the user profile."
+    },
+    {
+      "name": "profile_set",
+      "description": "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language."
+    },
+    {
+      "name": "http_fetch",
+      "description": "Polite HTTP fetch with budget, robots.txt, block detection and structured extraction."
+    },
+    {
+      "name": "extract_jsonld",
+      "description": "Extract normalized Product/Offer/Event/Place/ItemList objects from HTML or a URL."
+    },
+    {
+      "name": "url_normalize",
+      "description": "Strip tracking params; canonicalise Amazon /dp/ASIN."
+    },
+    {
+      "name": "url_verify",
+      "description": "Re-fetch a URL and check it still resolves and matches expected title/price (counts against budget)."
+    },
+    {
+      "name": "site_card_get",
+      "description": "Get site cards by domain, category and/or city."
+    },
+    {
+      "name": "site_card_update",
+      "description": "Merge fields into a site card (creates it if missing)."
+    },
+    {
+      "name": "results_put",
+      "description": "Store result items (fields are PII-minimized first)."
+    },
+    {
+      "name": "results_query",
+      "description": "List stored (non-merged) items for a run."
+    },
+    {
+      "name": "dedupe",
+      "description": "Merge duplicate items in a run."
+    },
+    {
+      "name": "export",
+      "description": "Export run results to md/csv/json under the data dir."
+    },
+    {
+      "name": "scam_signals",
+      "description": "Score text for scam signals."
+    },
+    {
+      "name": "pii_minimize",
+      "description": "Redact phone/email/UPI/Aadhaar/PAN from a record."
+    },
+    {
+      "name": "category_check",
+      "description": "Check whether a request is in an off-limits category."
+    },
+    {
+      "name": "monitor_add",
+      "description": "Create or replace a monitor."
+    },
+    {
+      "name": "monitor_list",
+      "description": "List monitors."
+    },
+    {
+      "name": "monitor_remove",
+      "description": "Remove a monitor."
+    },
+    {
+      "name": "monitor_diff",
+      "description": "Compare this run's results with the monitor's previous run."
+    }
+  ],
+  "user_config": {
+    "home_city": {
+      "type": "string",
+      "title": "Home city",
+      "description": "Optional. Your city (for example Bengaluru). Leave blank to detect from IP.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=22"
+    }
+  }
+}

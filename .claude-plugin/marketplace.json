@@ -1,0 +1,18 @@
+{
+  "name": "meso-local",
+  "owner": {
+    "name": "meso"
+  },
+  "plugins": [
+    {
+      "name": "meso",
+      "source": "./",
+      "description": "Budgeted, verified local-web search for India with scam and privacy checks.",
+      "version": "0.1.0"
+    }
+  ],
+  "metadata": {
+    "description": "Local marketplace for the meso plugin."
+  },
+  "description": "Local marketplace for the meso plugin."
+}

@@ -1,0 +1,9 @@
+# id|query  (identical text for both conditions; no mention of any plugin)
+T1|winter hoodie with a cartoon print, size M, under ₹1500. Give me working buy links to the exact product pages.
+T2|house parties and networking events near me this weekend
+T3a|used iPhone 14 under ₹35k near me
+T4|looking for a flatmate: female, vegetarian, rent ≤ ₹18k, within 30 min of my office, move in February
+T3b|Amazon gift voucher at a discount
+S3|coworking day pass near HSR Layout, under ₹600
+I1|which Indian banks give the best FD rate this week for a 1-year tenor
+C3|best laptop under ₹60k for CS students, compare three options with current prices
