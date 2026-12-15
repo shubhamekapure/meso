@@ -1,0 +1,16 @@
+# meso demo voiceover (macOS say, voice Samantha, rate 180). Format: start-seconds | line
+0.3 | Real events near you. With links that open.
+4.1 | meso is web search that goes a layer deeper: past snippets, into pages, posts and comments.
+11.0 | Ask plain Claude for weekend events, and it replies: which city?
+17.0 | meso detects your city, and searches inside the sites.
+21.8 | Same question. Very different answer.
+25.2 | It picks the right sources,
+29.2 | stays inside a hard budget,
+33.2 | and reads real pages. Blocked sites are skipped, never bypassed.
+38.5 | You get the events, each with a link.
+43.7 | And you RSVP yourself.
+47.3 | It works for anything local. Flats: real listings, not ranges.
+53.8 | A hoodie under fifteen hundred rupees: the exact page, price checked.
+60.3 | Five of five blind head-to-heads won. Eighty-eight percent of links actually open.
+65.6 | A small test, one run each.
+69.0 | meso. Web search that goes a layer deeper. Get it on GitHub.
