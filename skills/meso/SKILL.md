@@ -42,7 +42,11 @@ Generate the fields for this query (start from `intents.md`, extend). Each field
 2. Fill the remaining slots from `recommended` and `site_card_get({ category, city })` (prefer high success_count, no recent blocks). Leave 1 slot in reserve when possible.
 3. Google (≤2, first page only): use `source_pack.google_queries`. For community intents the first one already targets `site:reddit.com OR site:facebook.com`, and opening Reddit/FB threads from it uses their (already mandatory) site slots.
 4. **Facebook and X need a login.** With Claude in Chrome (the user's own Chrome) it usually just works. With meso's own browser, expect `blocked: "login_wall"`: then rely on the Google `site:facebook.com` / `site:x.com` results (snippets + post URLs) and offer `browser_login_window` once. Never skip Facebook or X silently. Say in the coverage report what was and wasn't reachable.
-5. Decide per site its ≤4 queries up front (broad, tighter, alternative wording, recency/sort). For Reddit: the city sub(s) first, then the cross-sub search; open the 2–4 most relevant recent threads (depth 2) and read comments (depth 3), since comments often hold the actual offers/contacts.
+5. **Reddit, Facebook, X, OLX and other community/marketplace sites block automated browsers** (`browser_open` returns `blocked: "forbidden"` with `robots_disallowed: true`, or `login_wall`). meso's own browser respects that and never works around it. These sites must be read through **Claude in Chrome** (the user's own browser), so:
+   - At Step 0, check whether Claude in Chrome tools are available **and connected** (e.g. list tabs). If not, say at the top of the answer: "Reddit/Facebook/X need your own Chrome: run `/chrome` (Claude Code) or enable Claude in Chrome, keep one Chrome window open with the extension connected, then ask again." Then continue with the other sources.
+   - When Chrome is connected, open every community source (Reddit, Facebook, X, OLX…) **in the main session with Claude in Chrome**, never via `browser_open` or the fetcher subagents.
+   - In the coverage report, distinguish "blocked by robots (needs your Chrome)" from "site error".
+6. Decide per site its ≤4 queries up front (broad, tighter, alternative wording, recency/sort). For Reddit: the city sub(s) first, then the cross-sub search; open the 2–4 most relevant recent threads (depth 2) and read comments (depth 3), since comments often hold the actual offers/contacts.
 
 ## Step 4: Retrieval ladder
 For each site, cheapest working tier first:
