@@ -1,6 +1,7 @@
 // Browser tier: drives the user's installed Google Chrome (via puppeteer-core) on a dedicated meso profile.
 // Read-only: it navigates and reads. It never fills forms, clicks, logs in or solves CAPTCHAs.
-import { existsSync } from "node:fs";
+import { existsSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "node-html-parser";
 import type { DB } from "./db.js";
@@ -55,11 +56,21 @@ async function launch(headful: boolean) {
   const exe = chromePath();
   if (!exe) throw new Error("Google Chrome not found. Install Chrome or set MESO_CHROME_PATH.");
   const puppeteer: any = await import("puppeteer-core");
-  const b = await (puppeteer.default ?? puppeteer).launch({
-    executablePath: exe, headless: !headful, userDataDir: profileDir(), defaultViewport: headful ? null : { width: 1366, height: 900 },
+  const opts = (dir: string) => ({
+    executablePath: exe, headless: !headful, userDataDir: dir, defaultViewport: headful ? null : { width: 1366, height: 900 },
     ignoreDefaultArgs: ["--enable-automation"],
     args: ["--no-first-run", "--no-default-browser-check", "--disable-blink-features=AutomationControlled", "--lang=en-IN", ...(headful ? [] : ["--hide-scrollbars"])],
   });
+  const pp = puppeteer.default ?? puppeteer;
+  let b: any;
+  try {
+    b = await pp.launch(opts(profileDir()));
+  } catch (e) {
+    // Profile in use by another meso session (e.g. parallel runs): fall back to a throwaway profile (no saved logins).
+    const tmp = mkdtempSync(join(tmpdir(), "meso-chrome-"));
+    process.stderr.write(`meso: main Chrome profile unavailable (${String((e as Error).message).slice(0, 120)}); using temporary profile ${tmp}\n`);
+    b = await pp.launch(opts(tmp));
+  }
   b.on("disconnected", () => { if (browser === b) { browser = null; launching = null; } });
   return b;
 }

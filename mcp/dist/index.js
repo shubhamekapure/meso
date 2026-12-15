@@ -105379,7 +105379,8 @@ async function httpFetch(db2, a2, keepHtml = false) {
 }
 
 // src/browser.ts
-import { existsSync as existsSync4 } from "node:fs";
+import { existsSync as existsSync4, mkdtempSync } from "node:fs";
+import { tmpdir as tmpdir2 } from "node:os";
 import { join as join6 } from "node:path";
 var NAV_TIMEOUT_MS = 3e4;
 var IDLE_MS = 5 * 6e4;
@@ -105428,14 +105429,24 @@ async function launch3(headful) {
   const exe = chromePath();
   if (!exe) throw new Error("Google Chrome not found. Install Chrome or set MESO_CHROME_PATH.");
   const puppeteer2 = await Promise.resolve().then(() => (init_puppeteer_core(), puppeteer_core_exports));
-  const b2 = await (puppeteer2.default ?? puppeteer2).launch({
+  const opts = (dir) => ({
     executablePath: exe,
     headless: !headful,
-    userDataDir: profileDir(),
+    userDataDir: dir,
     defaultViewport: headful ? null : { width: 1366, height: 900 },
     ignoreDefaultArgs: ["--enable-automation"],
     args: ["--no-first-run", "--no-default-browser-check", "--disable-blink-features=AutomationControlled", "--lang=en-IN", ...headful ? [] : ["--hide-scrollbars"]]
   });
+  const pp = puppeteer2.default ?? puppeteer2;
+  let b2;
+  try {
+    b2 = await pp.launch(opts(profileDir()));
+  } catch (e) {
+    const tmp = mkdtempSync(join6(tmpdir2(), "meso-chrome-"));
+    process.stderr.write(`meso: main Chrome profile unavailable (${String(e.message).slice(0, 120)}); using temporary profile ${tmp}
+`);
+    b2 = await pp.launch(opts(tmp));
+  }
   b2.on("disconnected", () => {
     if (browser === b2) {
       browser = null;
