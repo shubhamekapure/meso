@@ -19,6 +19,8 @@ while [ $# -gt 0 ]; do
     --permission-mode) PERMISSION_MODE="$2"; shift 2;;
     --out) BENCH_OUT="$2"; shift 2;;
     --no-chrome) NO_CHROME=1; shift;;
+    --queries) QUERIES_FILE="$2"; shift 2;;
+    --installed) USE_INSTALLED=1; shift;;
     --model) MODEL="$2"; shift 2;;
     --max-budget-usd) MAX_BUDGET="$2"; shift 2;;
     --pause) PAUSE="$2"; shift 2;;
@@ -50,7 +52,7 @@ while IFS='|' read -r id text; do
   case "$id" in ''|\#*) continue;; esac
   [ -n "$ONLY" ] && [ "$id" != "$ONLY" ] && continue
   QIDS+=("$id"); QTXT+=("$text")
-done < "$HERE/queries.txt"
+done < "${QUERIES_FILE:-$HERE/queries.txt}"
 [ ${#QIDS[@]} -gt 0 ] || { echo "no queries selected" >&2; exit 1; }
 
 build_cmd() { # cond text -> sets CMD array
@@ -60,7 +62,13 @@ build_cmd() { # cond text -> sets CMD array
   [ -n "$MODEL" ] && CMD+=(--model "$MODEL")
   # Same base tools for both conditions (web search/fetch, Chrome, reading files, subagents).
   CMD+=(--allowedTools "WebSearch" "WebFetch" "Read" "Glob" "Grep" "Agent" "mcp__claude-in-chrome")
-  [ "$1" = meso ] && CMD+=(--plugin-dir "$PLUGIN_DIR" --allowedTools "mcp__plugin_meso_meso" "Skill")
+  if [ "${USE_INSTALLED:-0}" = 1 ]; then
+    # meso is installed for the user: baseline must have it disabled; meso uses the installed copy.
+    if [ "$1" = meso ]; then CMD+=(--allowedTools "mcp__plugin_meso_meso" "Skill")
+    else CMD+=(--settings '{"enabledPlugins":{"meso@meso-local":false}}'); fi
+  else
+    [ "$1" = meso ] && CMD+=(--plugin-dir "$PLUGIN_DIR" --allowedTools "mcp__plugin_meso_meso" "Skill")
+  fi
 }
 
 ORDER_MB=(meso baseline); ORDER_BM=(baseline meso)

@@ -2,7 +2,7 @@
 
 # meso
 
-**Live, local web results for Claude: products with working buy links, events near you, used goods, flatmates and local services.**
+**Web search for Claude that goes a layer deeper: it opens sites, searches inside them and reads the posts and comments.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/shubhamekapure/meso/ci.yml?branch=main&label=CI)](https://github.com/shubhamekapure/meso/actions/workflows/ci.yml)
@@ -18,14 +18,41 @@
   <a href="#"><img src="docs/assets/demo-placeholder.svg" alt="meso demo (coming soon)" width="720"></a>
 </p>
 
-meso is a Claude plugin that answers questions whose answer lives on the web *right now and near you*. It searches the right mix of sites (including Reddit, Facebook and X for anything social), opens and checks what it finds, and returns a ranked, cited answer with a coverage report. It runs on your machine inside Claude Code, Claude Desktop (Cowork / Code tab) or Claude Desktop normal chat. India-first today.
+**What it does**
+
+- Finds live, local answers: products with working buy links, events, used goods, flatmates, rentals and local services.
+- Goes past search snippets: opens up to 5 sites plus 2 Google searches per query, searches inside each site and follows into posts and comments (depth 4).
+- Detects your location, checks the links and prices it returns, screens for scams and reports what it covered.
+
+**Why "meso"?** The troposphere is where weather happens, the stratosphere sits above it, and the mesosphere is the layer beyond both. meso goes one layer past ordinary web search:
+
+```
+troposphere   = search snippets
+stratosphere  = opened pages
+mesosphere    = inside sites, posts & comments   <- meso
+```
+
+meso is a Claude plugin, usable by anyone anywhere. It runs on your machine inside Claude Code, Claude Desktop (Cowork / Code tab) or Claude Desktop normal chat.
+
+> **Works everywhere, tuned first for India.** Location detection, the browsing budget, Reddit/Facebook/X search, retail search, verification and the scam screen work in any country. The built-in site memory (~60 Indian sites), city-to-subreddit mappings and some scam rules are deepest for India today, and prices default to INR. Elsewhere meso leans on Google, Reddit, Facebook, X and generic retailers until site packs for your region exist. Contributions of site packs and cities are very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## meso vs ordinary web search
+
+| | Ordinary web search | meso |
+|---|---|---|
+| Depth | Result snippets | Opened pages, verified |
+| Passes | Single pass | In-site search, then depth-4 follow-through (site, post, comments, one more) |
+| Location | Asked, or ignored | Detected (saved city, else IP) |
+| Social sources | Optional, if you ask | Always searched for social queries (Reddit, Facebook; X for events, flats, people) |
+| Limits | No budget | Enforced budget: 2 Google searches, 5 sites |
+| Links | Unverified | Checked: canonical, price, stock, dates |
 
 ## Why meso?
 
 - **Local by default.** It detects your city (saved city, else IP location) instead of asking, and puts "near me" first.
-- **Links that work.** Canonical links, price and stock checks, event dates and listing freshness are verified. In our benchmark 90% of meso's links opened vs 54% for plain Claude.
+- **Links that work.** Canonical links, price and stock checks, event dates and listing freshness are verified. In our India-local benchmark, 90% of meso's links opened vs 54% for plain Claude.
 - **Social sources included.** For rentals, flatmates, events, used goods, vouchers and services, Reddit and Facebook are always searched, and X for events, flats and people.
-- **Bounded and safe.** A server-enforced browsing budget, India-aware scam screening, personal data redacted by default, read-only behaviour, and everything runs locally.
+- **Bounded and safe.** A server-enforced browsing budget, scam screening (rules deepest for India), personal data redacted by default, read-only behavior, and everything runs locally.
 
 ## Quickstart (30 seconds)
 
@@ -34,7 +61,7 @@ git clone https://github.com/shubhamekapure/meso.git && cd meso
 claude --plugin-dir .          # try it for one session
 ```
 
-Then ask: `use meso: what city am I in?` and try `used iPhone 14 under ₹35k near me`.
+Then ask: `use meso: what city am I in?` and try `used road bike under $400 in Berlin` or `used iPhone 14 under ₹35k near me`.
 
 For a permanent install, Desktop and other options see [Install](#install) and [INSTALL.md](INSTALL.md). Requires Node.js 22+ and Google Chrome.
 
@@ -42,19 +69,22 @@ For a permanent install, Desktop and other options see [Install](#install) and [
 
 | You ask | meso does |
 |---|---|
-| "winter hoodie with a cartoon print, size M, under ₹1500, with working buy links" | Searches the retailers for that category (Myntra, Amazon, Souled Store, Bewakoof…), opens product pages, checks price and size availability, strips tracking params, and returns exact product links |
-| "house parties and networking events near me this weekend" | Detects your city from your network, searches District, AllEvents, Luma and Meetup, plus **Reddit, Facebook events and X**, and lists dated events with venues and links |
-| "used iPhone 14 under ₹35k near me" | Searches OLX, Cashify, **Facebook Marketplace and Reddit**, reads listings, and flags scam patterns (advance payment, "army officer" sellers, QR "receive money") |
+| "used road bike under $400 in Berlin" | Searches Reddit, Facebook Marketplace and X plus Google, reads listings, checks price against the budget and flags scam patterns |
+| "tech meetups in London next week" | Searches Meetup, Luma and Google plus Reddit, Facebook events and X, and lists dated events with venues and links |
+| "apartment near Shoreditch under £1,800 with a flatmate" | Searches Reddit, Facebook groups and X plus Google, extracts rent, area, move-in date and preferences, and drafts messages *you* can send |
+| "best price for Sony WH-1000XM5 in stock" | Searches retailers, opens product pages, checks price and stock, strips tracking params, and returns exact product links |
+| "winter hoodie with a cartoon print, size M, under ₹1500" | Searches Myntra, Amazon, Souled Store, Bewakoof, checks price and size availability, returns exact product links |
+| "house parties and networking events near me this weekend" | Detects your city, searches District, AllEvents, Luma and Meetup, plus **Reddit, Facebook events and X** |
+| "used iPhone 14 under ₹35k near me" | Searches OLX, Cashify, **Facebook Marketplace and Reddit**, and flags scams (advance payment, "army officer" sellers, QR "receive money") |
 | "find Air India voucher that someone is selling" | Searches **Reddit, Facebook, X** and voucher exchanges, and warns about issuer T&Cs and voucher-resale scams |
-| "flatmate: female, veg, ≤ ₹18k, ≤ 30 min from Connaught Place, move in Feb" | Searches **Reddit city subs, Facebook flat & flatmate groups / Marketplace rentals, X**, NoBroker, MagicBricks, extracts rent, area, move-in date and preferences, and drafts messages *you* can send |
-| "bachelor-friendly flat near Udyog Vihar, Gurgaon, ₹25k" | Same rental pack, ranked by fit and freshness |
+| "flatmate: female, veg, ≤ ₹18k, ≤ 30 min from Connaught Place, move in Feb" | Searches **Reddit city subs, Facebook flat and flatmate groups, X**, NoBroker, MagicBricks, and extracts rent, area, move-in date and preferences |
 | "coworking day pass near HSR Layout under ₹600" | Local services pack (myHQ, Justdial, Google results), with dated prices and distances |
 | "best 1-year FD rate this week" / "best laptop under ₹60k, compare 3" | Current, dated sources first. Says clearly when nothing from this week exists |
 
+Outside India, results rely more on Google, Reddit, Facebook, X and generic retailers until site packs are added. More examples: [docs/USE_CASES.md](docs/USE_CASES.md).
+
 **Query shortcuts:** you can force a source by typing `reddit:`, `reddit://`, `r/gurgaon`, `fb:`, `x:`, `twitter://`, `olx:`, `amazon:`, `flipkart:`, `insta:`, `linkedin:`, `nobroker:` or `site:anydomain.com`, e.g. `fb: x: 1BHK near Udyog Vihar under 25k`.
 
-
-More worked examples: [docs/USE_CASES.md](docs/USE_CASES.md).
 
 ## How it works
 
@@ -81,7 +111,7 @@ flowchart LR
    - **Your own Chrome via Claude in Chrome** (preferred on paid plans): your logins, so Facebook groups and X work.
    - **meso's own headless Chrome** (any plan): separate profile, never touches yours. `browser_login_window` lets you log in to a site once.
 4. **Extract, verify, dedupe:** canonical links, price and stock checks, event dates, listing freshness.
-5. **Safety:** scam signals (India-specific, Hinglish-aware), personal data redacted by default, off-limits categories refused.
+5. **Safety:** scam signals (rules deepest for India, Hinglish-aware), personal data redacted by default, off-limits categories refused.
 6. **Answer:** ranked results with *why it matches*, verified links, timestamps, risk flags, near-misses, drafted outreach messages (never sent), and a **coverage report** of what was searched, what was blocked and what was skipped.
 
 Deeper dive: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -116,7 +146,7 @@ Test it: `use meso: what city am I in?`, then any use case above. Full details: 
 
 ## Results so far (meso vs plain Claude)
 
-Blind head-to-head on 8 India-local queries (Claude Code, meso's own browser, no Claude in Chrome), judged by Sonnet without knowing which answer was which, plus an objective link check:
+Blind head-to-head on 8 India-local queries (the benchmark was run on India queries only) (Claude Code, meso's own browser, no Claude in Chrome), judged by Sonnet without knowing which answer was which, plus an objective link check:
 
 | | meso | plain Claude |
 |---|---|---|
@@ -131,7 +161,7 @@ Reproduce or extend it: [bench/README.md](bench/README.md).
 
 ## Roadmap
 
-Highlights (full list in [ROADMAP.md](ROADMAP.md)): more cities and locales beyond India, more site cards, Facebook/X URL verification, parallel browser fetching, scheduled monitors, better scam detection, Windows support, a demo video, and a repeated-run benchmark v2.
+Highlights (full list in [ROADMAP.md](ROADMAP.md)): more cities, locales and site packs beyond India, more site cards, Facebook/X URL verification, parallel browser fetching, scheduled monitors, better scam detection, Windows support, a demo video, and a repeated-run benchmark v2.
 
 ## Contributing
 
@@ -151,7 +181,9 @@ claude plugin validate .
 
 **Which Claude plans work?** The meso Chrome tier works on any plan. Claude in Chrome (your own logins, best for Facebook groups and X) needs a paid plan and is optional.
 
-**Does it work outside India?** Not well yet. Defaults are India-first (en-IN, INR) and the site cards and city packs cover Indian cities. Generic sources still work for other places, and non-India cities and locales are on the [roadmap](ROADMAP.md). Contributions welcome.
+**Does it work outside India?** Yes. Location detection, the budget, Reddit/Facebook/X search, verification and the scam screen are not country-specific. The built-in site memory (~60 Indian sites), city-to-subreddit mappings and some scam rules are India-first, and prices default to INR (change `currency` in the profile). Elsewhere, expect more reliance on Google, Reddit, Facebook, X and generic retailers, and the retail pack's built-in query hints and retailers lean Indian. The benchmark below was India-only. Site packs and cities for other regions are on the [roadmap](ROADMAP.md) and very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Why the name?** The mesosphere sits above the troposphere and stratosphere. meso goes a layer beyond ordinary search: past snippets (troposphere) and opened pages (stratosphere) into sites, posts and comments.
 
 **Known gaps:**
 - v0.1.3, early.
