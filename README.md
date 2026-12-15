@@ -136,7 +136,7 @@ Download the files from the [latest release](https://github.com/shubhamekapure/m
 
 | Where | Install |
 |---|---|
-| **Claude Code** (CLI) | `claude plugin marketplace add <path-to-this-repo>` then `claude plugin install meso@meso-local`, or for one session `claude --plugin-dir <path-to-this-repo>` |
+| **Claude Code** (CLI) | `claude plugin marketplace add shubhamekapure/meso` then `claude plugin install meso@meso-local`, or for one session `claude --plugin-dir <path-to-this-repo>` |
 | **Claude Desktop: Code tab / Cowork** | Same plugin as Claude Code (installed via the CLI above, then restart Desktop). **Don't also upload the zip to your account.** An account copy overrides the local one and can't start meso's local tools |
 | **Claude Desktop: normal chat** | Double-click `meso.mcpb` (Settings → Extensions), then Customize → Skills → upload `meso-skill.zip`. Enable *Code execution and file creation* in Settings → Capabilities |
 
