@@ -12,6 +12,7 @@ import { locate } from "./locate.js";
 import { dedupeRun, exportRun, monitorDiff, putItems, queryItems, type Item } from "./results.js";
 import { queryCards, updateCard } from "./sitecards.js";
 import { normalizeUrl } from "./urls.js";
+import { sourcePack } from "./sourcepack.js";
 import { scamSignals, piiMinimize, categoryCheck, purgePiiVault } from "./safety/index.js";
 
 const PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language", "browser_headful"] as const;
@@ -210,6 +211,11 @@ export function createServer(db: DB) {
   tool("pii_minimize", "Redact phone/email/UPI/Aadhaar/PAN from a record.", { record: z.record(z.string(), z.any()), reveal: z.boolean().optional() },
     async ({ record, reveal }) => { const r: any = await piiMinimize(record, { reveal, db: db as any }); return { ok: true, record: r }; });
   tool("category_check", "Check whether a request is in an off-limits category.", { text: z.string() }, async ({ text }) => ({ ok: true, ...(await categoryCheck(text)) }));
+
+  // ---- source planning ----
+  tool("source_pack", "Deterministic source plan: mandatory and recommended sites with ready-to-open search URLs for a query and intent.",
+    { query: z.string(), intent: z.enum(["buy-catalog", "compare", "p2p-listing", "rentals", "flatmates", "event", "place-service", "person-match", "information", "other"]), city: z.string().optional() },
+    (a) => sourcePack(a));
 
   // ---- monitors ----
   tool("monitor_add", "Create or replace a monitor.", { name: z.string(), query: z.string(), spec: z.record(z.string(), z.any()).optional() }, ({ name, query, spec }) => {

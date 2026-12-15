@@ -11377,10 +11377,10 @@ var init_util = __esm({
     SOURCE_URL = /* @__PURE__ */ Symbol("Source URL for Puppeteer evaluation scripts");
     PuppeteerURL = class _PuppeteerURL {
       static INTERNAL_URL = "pptr:internal";
-      static fromCallSite(functionName, site) {
+      static fromCallSite(functionName, site2) {
         const url2 = new _PuppeteerURL();
         url2.#functionName = functionName;
-        url2.#siteString = site.toString();
+        url2.#siteString = site2.toString();
         return url2;
       }
       static parse = (url2) => {
@@ -11417,13 +11417,13 @@ var init_util = __esm({
       Error.prepareStackTrace = (_2, stack) => {
         return stack[2];
       };
-      const site = new Error().stack;
+      const site2 = new Error().stack;
       Error.prepareStackTrace = original;
-      if (!site) {
+      if (!site2) {
         return object3;
       }
       return Object.assign(object3, {
-        [SOURCE_URL]: PuppeteerURL.fromCallSite(functionName, site)
+        [SOURCE_URL]: PuppeteerURL.fromCallSite(functionName, site2)
       });
     };
     getSourcePuppeteerURLIfAvailable = (object3) => {
@@ -61350,11 +61350,11 @@ var init_ProgressBar = __esm({
        * and both update in place. The trailing newline is emitted automatically
        * once every bar in the session has reached 100%.
        */
-      static createBarTicker(title, total, stream = process.stderr) {
+      static createBarTicker(title2, total, stream = process.stderr) {
         if (!activeBar || activeBar.#stream !== stream) {
           activeBar = new _ProgressBar(stream);
         }
-        return activeBar.#addBar(title, total);
+        return activeBar.#addBar(title2, total);
       }
       #claimRow() {
         const row = this.#totalRows++;
@@ -61363,10 +61363,10 @@ var init_ProgressBar = __esm({
         }
         return row;
       }
-      #addBar(title, total) {
+      #addBar(title2, total) {
         const row = this.#claimRow();
         this.#bars.push({
-          title,
+          title: title2,
           total,
           downloaded: 0,
           startTime: 0,
@@ -87901,8 +87901,8 @@ function currencyCode2(_params) {
   return _stringFormat(ZodCustomStringFormat, "currency_code", currencyCode, _params);
 }
 function hash(alg, params) {
-  const enc = params?.enc ?? "hex";
-  const format3 = `${alg}_${enc}`;
+  const enc2 = params?.enc ?? "hex";
+  const format3 = `${alg}_${enc2}`;
   const regex2 = regexes_exports[format3];
   if (!regex2)
     throw new Error(`Unrecognized hash format: ${format3}`);
@@ -96994,9 +96994,9 @@ var zodToJsonSchema = (schema, options) => {
     ...refs,
     currentPath: [...refs.basePath, refs.definitionPath, name]
   }, false) ?? parseAnyDef(refs);
-  const title = typeof options === "object" && options.name !== void 0 && options.nameStrategy === "title" ? options.name : void 0;
-  if (title !== void 0) {
-    main.title = title;
+  const title2 = typeof options === "object" && options.name !== void 0 && options.nameStrategy === "title" ? options.name : void 0;
+  if (title2 !== void 0) {
+    main.title = title2;
   }
   if (refs.flags.hasReferencedOpenAiAnyType) {
     if (!definitions) {
@@ -99327,10 +99327,10 @@ var McpServer = class {
       return registeredResourceTemplate;
     }
   }
-  _createRegisteredResource(name, title, uri, metadata, readCallback) {
+  _createRegisteredResource(name, title2, uri, metadata, readCallback) {
     const registeredResource = {
       name,
-      title,
+      title: title2,
       metadata,
       readCallback,
       enabled: true,
@@ -99359,10 +99359,10 @@ var McpServer = class {
     this._registeredResources[uri] = registeredResource;
     return registeredResource;
   }
-  _createRegisteredResourceTemplate(name, title, template, metadata, readCallback) {
+  _createRegisteredResourceTemplate(name, title2, template, metadata, readCallback) {
     const registeredResourceTemplate = {
       resourceTemplate: template,
-      title,
+      title: title2,
       metadata,
       readCallback,
       enabled: true,
@@ -99396,9 +99396,9 @@ var McpServer = class {
     }
     return registeredResourceTemplate;
   }
-  _createRegisteredPrompt(name, title, description, argsSchema, callback) {
+  _createRegisteredPrompt(name, title2, description, argsSchema, callback) {
     const registeredPrompt = {
-      title,
+      title: title2,
       description,
       argsSchema: argsSchema === void 0 ? void 0 : objectFromShape(argsSchema),
       callback,
@@ -99437,10 +99437,10 @@ var McpServer = class {
     }
     return registeredPrompt;
   }
-  _createRegisteredTool(name, title, description, inputSchema, outputSchema, annotations, execution, _meta, handler) {
+  _createRegisteredTool(name, title2, description, inputSchema, outputSchema, annotations, execution, _meta, handler) {
     validateAndWarnToolName(name);
     const registeredTool = {
-      title,
+      title: title2,
       description,
       inputSchema: getZodSchemaObject(inputSchema),
       outputSchema: getZodSchemaObject(outputSchema),
@@ -99523,8 +99523,8 @@ var McpServer = class {
     if (this._registeredTools[name]) {
       throw new Error(`Tool ${name} is already registered`);
     }
-    const { title, description, inputSchema, outputSchema, annotations, _meta } = config3;
-    return this._createRegisteredTool(name, title, description, inputSchema, outputSchema, annotations, { taskSupport: "forbidden" }, _meta, cb);
+    const { title: title2, description, inputSchema, outputSchema, annotations, _meta } = config3;
+    return this._createRegisteredTool(name, title2, description, inputSchema, outputSchema, annotations, { taskSupport: "forbidden" }, _meta, cb);
   }
   prompt(name, ...rest) {
     if (this._registeredPrompts[name]) {
@@ -99551,8 +99551,8 @@ var McpServer = class {
     if (this._registeredPrompts[name]) {
       throw new Error(`Prompt ${name} is already registered`);
     }
-    const { title, description, argsSchema } = config3;
-    const registeredPrompt = this._createRegisteredPrompt(name, title, description, argsSchema, cb);
+    const { title: title2, description, argsSchema } = config3;
+    const registeredPrompt = this._createRegisteredPrompt(name, title2, description, argsSchema, cb);
     this.setPromptRequestHandlers();
     this.sendPromptListChanged();
     return registeredPrompt;
@@ -105099,7 +105099,7 @@ function parsePage(html, baseUrl, maxText = 4e4, maxLinks = 200) {
     const id = s.getAttribute("id");
     if (id) embedded.add(id);
   }
-  const title = (root.querySelector("title")?.text ?? root.querySelector('meta[property="og:title"]')?.getAttribute("content") ?? "").replace(/\s+/g, " ").trim();
+  const title2 = (root.querySelector("title")?.text ?? root.querySelector('meta[property="og:title"]')?.getAttribute("content") ?? "").replace(/\s+/g, " ").trim();
   let canonical = root.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? null;
   if (canonical) {
     try {
@@ -105126,7 +105126,7 @@ function parsePage(html, baseUrl, maxText = 4e4, maxLinks = 200) {
   for (const sel of ["script", "style", "noscript", "svg", "template", "iframe"]) root.querySelectorAll(sel).forEach((n) => n.remove());
   const body = root.querySelector("body") ?? root;
   const text = body.structuredText.replace(/[ \t ]+/g, " ").replace(/\n\s*\n+/g, "\n").trim().slice(0, maxText);
-  return { title, canonical, jsonld, embedded_json_keys: [...embedded], text, links, script_count };
+  return { title: title2, canonical, jsonld, embedded_json_keys: [...embedded], text, links, script_count };
 }
 function classifyBlock(status, html, page) {
   if (status === 429) return "rate_limited";
@@ -105644,8 +105644,8 @@ function parseGoogleSerp(html) {
       url2 = goto;
     }
     if (!url2 || seen.has(url2)) continue;
-    const title = h3.text.replace(/\s+/g, " ").trim();
-    if (!title) continue;
+    const title2 = h3.text.replace(/\s+/g, " ").trim();
+    if (!title2) continue;
     let box = a2, snippet2 = "";
     for (let i = 0; i < 6 && box?.parentNode; i++) {
       box = box.parentNode;
@@ -105656,7 +105656,7 @@ function parseGoogleSerp(html) {
       }
     }
     seen.add(url2);
-    const r = { title, url: url2, snippet: snippet2.slice(0, 400) };
+    const r = { title: title2, url: url2, snippet: snippet2.slice(0, 400) };
     if (goto) {
       r.goto = goto;
       const cite = box?.querySelector?.("cite")?.text?.replace(/\s+/g, " ").trim().split(" ")[0];
@@ -105941,6 +105941,299 @@ function exportRun(db2, runId, format3) {
   }
   writeFileSync(path14, body);
   return path14;
+}
+
+// src/sourcepack.ts
+var enc = encodeURIComponent;
+var CITY_ALIASES = {
+  gurgaon: ["gurgaon", "gurugram"],
+  noida: ["noida", "greater noida"],
+  delhi: ["delhi", "new delhi", "ncr"],
+  bangalore: ["bangalore", "bengaluru", "bengalooru"],
+  mumbai: ["mumbai", "bombay", "navi mumbai", "thane"],
+  pune: ["pune"],
+  hyderabad: ["hyderabad"],
+  chennai: ["chennai"],
+  kolkata: ["kolkata", "calcutta"],
+  ahmedabad: ["ahmedabad"],
+  jaipur: ["jaipur"],
+  chandigarh: ["chandigarh"],
+  kochi: ["kochi", "cochin"]
+};
+var SUBS = {
+  gurgaon: ["gurgaon", "delhi"],
+  noida: ["noida", "delhi"],
+  delhi: ["delhi", "gurgaon", "noida"],
+  bangalore: ["bangalore"],
+  mumbai: ["mumbai"],
+  pune: ["pune"],
+  hyderabad: ["hyderabad"],
+  chennai: ["chennai"],
+  kolkata: ["kolkata"],
+  ahmedabad: ["ahmedabad"],
+  jaipur: ["jaipur"],
+  chandigarh: ["chandigarh"],
+  kochi: ["Kochi"]
+};
+var FB_SLUGS = /* @__PURE__ */ new Set(["gurgaon", "delhi", "noida", "bangalore", "mumbai", "pune", "hyderabad", "chennai", "kolkata"]);
+function canonicalCity(s) {
+  if (!s) return null;
+  const t = s.toLowerCase();
+  const all = Object.entries(CITY_ALIASES).flatMap(([k, as]) => as.map((a2) => [a2, k])).sort((a2, b2) => b2[0].length - a2[0].length);
+  for (const [a2, k] of all) if (new RegExp(`(?<![a-z])${a2}(?![a-z])`).test(t)) return k;
+  return null;
+}
+function subredditsFor(city) {
+  const k = canonicalCity(city);
+  return k ? [...SUBS[k]] : [];
+}
+var SITES = {
+  "amazon.in": { name: "Amazon India", login: false, tmpl: "https://www.amazon.in/s?k={q}" },
+  "flipkart.com": { name: "Flipkart", login: false, tmpl: "https://www.flipkart.com/search?q={q}" },
+  "myntra.com": { name: "Myntra", login: false, tmpl: "https://www.myntra.com/{q}" },
+  "ajio.com": { name: "AJIO", login: false, tmpl: "https://www.ajio.com/search/?text={q}" },
+  "thesouledstore.com": { name: "The Souled Store", login: false, tmpl: "https://www.thesouledstore.com/search?q={q}" },
+  "bewakoof.com": { name: "Bewakoof", login: false, tmpl: "https://www.bewakoof.com/search/{q}" },
+  "redwolf.in": { name: "RedWolf", login: false, tmpl: "https://www.redwolf.in/search?q={q}" },
+  "croma.com": { name: "Croma", login: false, tmpl: "https://www.croma.com/searchB?q={q}" },
+  "reliancedigital.in": { name: "Reliance Digital", login: false, tmpl: "https://www.reliancedigital.in/search?q={q}" },
+  "nykaa.com": { name: "Nykaa", login: false, tmpl: "https://www.nykaa.com/search/result/?q={q}" },
+  "olx.in": { name: "OLX India", login: false, tmpl: "https://www.olx.in/items/q-{q}" },
+  "cashify.in": { name: "Cashify", login: false },
+  "quikr.com": { name: "Quikr", login: false },
+  "zingoy.com": { name: "Zingoy", login: false },
+  "woohoo.in": { name: "Woohoo", login: false },
+  "nobroker.in": { name: "NoBroker", login: false },
+  "magicbricks.com": { name: "MagicBricks", login: false },
+  "99acres.com": { name: "99acres", login: false },
+  "housing.com": { name: "Housing.com", login: false },
+  "nestaway.com": { name: "NestAway", login: false },
+  "district.in": { name: "District", login: false },
+  "allevents.in": { name: "AllEvents", login: false, tmpl: "https://allevents.in/{city}/all?q={q}", city: "slug" },
+  "lu.ma": { name: "Luma", login: false },
+  "meetup.com": { name: "Meetup", login: false, tmpl: "https://www.meetup.com/find/?keywords={q}&location={city}", city: "title" },
+  "highape.com": { name: "HighApe", login: false },
+  "justdial.com": { name: "Justdial", login: false, tmpl: "https://www.justdial.com/{city}/{q}", city: "title" },
+  "practo.com": { name: "Practo", login: false },
+  "urbancompany.com": { name: "Urban Company", login: false },
+  "sulekha.com": { name: "Sulekha", login: false },
+  "x.com": { name: "X (Twitter)", login: true, tmpl: "https://x.com/search?q={q}&f=live" },
+  "instagram.com": { name: "Instagram", login: true, tmpl: "https://www.instagram.com/explore/search/keyword/?q={q}" },
+  "linkedin.com": { name: "LinkedIn", login: true, tmpl: "https://www.linkedin.com/search/results/content/?keywords={q}" }
+};
+var HIGHAPE_CITIES = /* @__PURE__ */ new Set(["bangalore", "mumbai", "delhi", "pune", "hyderabad", "chennai"]);
+function title(s) {
+  return s.replace(/\b\w/g, (c) => c.toUpperCase());
+}
+function withCity(q2, city) {
+  if (!city || canonicalCity(q2) === canonicalCity(city)) return q2;
+  return `${q2} ${city}`.trim();
+}
+function site(domain2, why, q2, city, forceLogin) {
+  const s = SITES[domain2] ?? { name: domain2, login: false };
+  let urls = [];
+  if (s.tmpl) {
+    const k = canonicalCity(city);
+    const needsCity = s.tmpl.includes("{city}");
+    if (!needsCity || city) {
+      const cityStr = s.city === "slug" ? k ?? city.toLowerCase().replace(/\s+/g, "-") : s.city === "title" ? title(k ?? city) : enc(city ?? "");
+      urls = [s.tmpl.replace("{q}", enc(q2)).replace("{city}", needsCity ? s.city ? enc(cityStr) : cityStr : "")];
+    }
+  }
+  if (!urls.length) urls = [`https://www.${domain2}/`];
+  return { domain: domain2, why, login_likely: forceLogin ?? s.login, urls };
+}
+function redditSource(why, q2, city, intent, forcedSubs, notes) {
+  const subs = [...forcedSubs, ...subredditsFor(city).filter((s) => !forcedSubs.some((f) => f.toLowerCase() === s.toLowerCase()))];
+  const t = intent === "place-service" ? "year" : "month";
+  const urls = subs.map((s) => `https://www.reddit.com/r/${s}/search/?q=${enc(q2)}&restrict_sr=1&sort=new&t=${t}`);
+  if (intent === "flatmates" || intent === "rentals") urls.push(`https://www.reddit.com/search/?q=${enc(withCity(q2, city))}&sort=new&t=month`);
+  else if (!subs.length) {
+    urls.push(`https://www.reddit.com/search/?q=${enc(withCity(q2, city))}&sort=new&t=${t}`);
+    notes.push("No city subreddit known; using site-wide Reddit search.");
+  }
+  return { domain: "reddit.com", why, login_likely: false, urls };
+}
+function facebookSource(why, q2, city, intent, notes) {
+  const k = canonicalCity(city);
+  const slug = k && FB_SLUGS.has(k) ? k : null;
+  const qc = withCity(q2, city);
+  const urls = [];
+  const posts = `https://www.facebook.com/search/posts/?q=${enc(qc)}`;
+  const groups = `https://www.facebook.com/search/groups/?q=${enc(qc)}`;
+  if (intent === "p2p-listing") {
+    if (slug) urls.push(`https://www.facebook.com/marketplace/${slug}/search?query=${enc(q2)}`);
+    urls.push(posts, groups);
+  } else if (intent === "rentals" || intent === "flatmates") {
+    if (slug) urls.push(`https://www.facebook.com/marketplace/${slug}/propertyrentals?query=${enc(q2)}`);
+    urls.push(`https://www.facebook.com/search/groups/?q=${enc(city ? `flat and flatmates ${city}` : "flat and flatmates")}`, `https://www.facebook.com/search/posts/?q=${enc(qc)}`);
+  } else if (intent === "event") {
+    urls.push(`https://www.facebook.com/events/search/?q=${enc(qc)}`);
+  } else urls.push(posts, groups);
+  if (slug && (intent === "p2p-listing" || intent === "rentals" || intent === "flatmates")) notes.push("Facebook Marketplace city slugs are unverified; if a marketplace URL 404s, fall back to the group/posts search URLs.");
+  else if (!slug && (intent === "p2p-listing" || intent === "rentals" || intent === "flatmates")) notes.push("No Facebook Marketplace slug for this city; Marketplace URL skipped.");
+  return { domain: "facebook.com", why, login_likely: true, urls };
+}
+function xSource(why, q2, city) {
+  return { domain: "x.com", why, login_likely: true, urls: [`https://x.com/search?q=${enc(withCity(q2, city))}&f=live`] };
+}
+var PLAIN_FORCE = { olx: "olx.in", amazon: "amazon.in", flipkart: "flipkart.com", myntra: "myntra.com", x: "x.com", twitter: "x.com", insta: "instagram.com", instagram: "instagram.com", linkedin: "linkedin.com", nobroker: "nobroker.in", justdial: "justdial.com" };
+function parseShortcuts(raw) {
+  let s = raw;
+  const shortcuts = [];
+  const forced = [];
+  const take2 = (re2, fn) => {
+    s = s.replace(re2, (...a2) => {
+      const m = a2.slice(0, -2);
+      fn(m);
+      return " ";
+    });
+  };
+  take2(/(?<![\w/])reddit:\/\/(?:r\/([A-Za-z0-9_]+))?\S*/gi, (m) => {
+    shortcuts.push(m[0].trim());
+    forced.push({ key: "reddit", sub: m[1] });
+  });
+  take2(/(?<![\w/])(?:fb|facebook):\/\/\S*/gi, (m) => {
+    shortcuts.push(m[0].trim());
+    forced.push({ key: "facebook" });
+  });
+  take2(/(?<![\w/])(?:x|twitter):\/\/\S*/gi, (m) => {
+    shortcuts.push(m[0].trim());
+    forced.push({ key: "x.com" });
+  });
+  take2(/(?<![\w/])r\/([A-Za-z0-9_]{2,})/g, (m) => {
+    shortcuts.push(m[0]);
+    forced.push({ key: "reddit", sub: m[1] });
+  });
+  take2(/(?<![\w/.])site:([A-Za-z0-9.-]+\.[A-Za-z]{2,})\S*/gi, (m) => {
+    shortcuts.push(`site:${m[1].toLowerCase()}`);
+    forced.push({ key: `site:${m[1].toLowerCase().replace(/^www\./, "")}` });
+  });
+  take2(/(?<![\w/.])(reddit|facebook|fb|olx|amazon|flipkart|myntra|twitter|insta|instagram|linkedin|nobroker|justdial|x):(?!\/\/)/gi, (m) => {
+    const w2 = m[1].toLowerCase();
+    shortcuts.push(`${w2}:`);
+    forced.push({ key: w2 === "reddit" ? "reddit" : w2 === "fb" || w2 === "facebook" ? "facebook" : PLAIN_FORCE[w2] });
+  });
+  return { query: s.replace(/\s+/g, " ").trim(), shortcuts, forced };
+}
+var COMMUNITY = /* @__PURE__ */ new Set(["p2p-listing", "rentals", "flatmates", "event", "place-service", "person-match"]);
+var LOCAL_WORDS = /near me|\bgroups?\b|community|\bpeople\b|recommend|\banyone\b|meetup|\bparty\b|buy ?(\/|and|&) ?sell|\bused\b|second ?hand|\bflats?\b|\brooms?\b|\bpg\b|roommates?/i;
+var FASHION = /\b(shirt|t-?shirt|tee|hoodie|jeans|dress|kurta|saree|sneakers?|shoes?|jacket|sweatshirt|trousers?|shorts|top|skirt|fashion|sweater|jogger)s?\b/i;
+var MERCH = /\b(merch|printed|cartoon|anime|marvel|dc|graphic|naruto|batman|friends|harry potter|oversized)\b/i;
+var ELECTRONICS = /\b(laptop|phone|smartphone|mobile|tv|television|headphones?|earbuds?|earphones?|tablet|camera|monitor|keyboard|mouse|speaker|smartwatch|ssd|gpu|console|ps5|charger|fridge|refrigerator|ac|washing machine)s?\b/i;
+var BEAUTY = /\b(lipstick|serum|moisturi[sz]er|sunscreen|shampoo|skincare|makeup|perfume|foundation|nykaa|beauty|face ?wash)\b/i;
+var VOUCHER = /voucher|gift ?card|coupon/i;
+var BANKS = [
+  [/\bsbi\b|state bank/i, "sbi.co.in"],
+  [/\bhdfc\b/i, "hdfcbank.com"],
+  [/\bicici\b/i, "icicibank.com"],
+  [/\baxis\b/i, "axisbank.com"],
+  [/\bkotak\b/i, "kotak.com"],
+  [/\bpnb\b|punjab national/i, "pnbindia.in"],
+  [/bank of baroda|\bbob\b/i, "bankofbaroda.in"],
+  [/\brbi\b|repo rate|reserve bank|policy rate/i, "rbi.org.in"]
+];
+function monthYear() {
+  return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", month: "long", year: "numeric" }).format(/* @__PURE__ */ new Date());
+}
+function sourcePack(input3) {
+  const { intent } = input3;
+  const { query: q2, shortcuts, forced } = parseShortcuts(input3.query ?? "");
+  const cityParam = input3.city?.trim() || null;
+  const detected = canonicalCity(q2);
+  const city = cityParam ?? detected;
+  const notes = [];
+  if (shortcuts.length) notes.push(`Shortcuts detected and stripped from search text: ${shortcuts.join(", ")}.`);
+  if (!cityParam && detected) notes.push(`City "${detected}" inferred from the query.`);
+  if (!q2) notes.push("Query is empty after stripping shortcuts.");
+  const mand = [];
+  const rec = [];
+  const have = (d) => mand.some((s) => s.domain === d) || rec.some((s) => s.domain === d);
+  const addM = (s) => {
+    if (!have(s.domain)) mand.push(s);
+  };
+  const addR = (s) => {
+    if (!have(s.domain)) rec.push(s);
+  };
+  const forcedWhy = "requested by user";
+  for (const f of forced) {
+    if (f.key === "reddit") {
+      const ex = mand.find((s) => s.domain === "reddit.com");
+      if (ex) {
+        if (f.sub) ex.urls.unshift(`https://www.reddit.com/r/${f.sub}/search/?q=${enc(q2)}&restrict_sr=1&sort=new&t=month`);
+      } else addM(redditSource(forcedWhy, q2, city, intent, f.sub ? [f.sub] : [], notes));
+    } else if (f.key === "facebook") addM(facebookSource(forcedWhy, q2, city, intent, notes));
+    else if (f.key.startsWith("site:")) {
+      const d = f.key.slice(5);
+      addM(SITES[d] ? site(d, forcedWhy, q2, city) : { domain: d, why: forcedWhy, login_likely: false, urls: [`https://www.google.com/search?q=${enc(`site:${d} ${q2}`)}`] });
+    } else if (f.key === "x.com") addM(xSource(forcedWhy, q2, city));
+    else addM(site(f.key, forcedWhy, q2, city));
+  }
+  const ecom = intent === "buy-catalog" || intent === "compare";
+  const localish = intent === "other" && (LOCAL_WORDS.test(q2) || !!detected);
+  const community = COMMUNITY.has(intent) || localish;
+  let google = [];
+  if (community) {
+    addM(redditSource("community posts and recommendations", q2, city, intent, [], notes));
+    addM(facebookSource("local groups, marketplace and posts", q2, city, intent, notes));
+    const R2 = (d, why) => addR(site(d, why, q2, city));
+    if (["event", "flatmates", "rentals", "person-match"].includes(intent)) addM(xSource("latest posts and announcements", q2, city));
+    else addR(xSource("latest posts and announcements", q2, city));
+    if (intent === "rentals" || intent === "flatmates") {
+      for (const d of ["nobroker.in", "magicbricks.com", "99acres.com", "housing.com", "nestaway.com"]) R2(d, "rental listings portal");
+    } else if (intent === "p2p-listing") {
+      if (VOUCHER.test(q2)) for (const d of ["zingoy.com", "woohoo.in"]) R2(d, "voucher marketplace");
+      for (const d of ["olx.in", "cashify.in", "quikr.com"]) R2(d, "used-goods marketplace");
+    } else if (intent === "event") {
+      for (const d of ["district.in", "allevents.in", "lu.ma", "meetup.com", "highape.com"]) {
+        const k = canonicalCity(city);
+        if (d === "highape.com" && k && !HIGHAPE_CITIES.has(k)) continue;
+        R2(d, "events listing");
+      }
+    } else if (intent === "place-service") {
+      for (const d of ["justdial.com", "practo.com", "urbancompany.com", "sulekha.com"]) R2(d, "local services directory");
+    } else if (intent === "person-match") {
+      for (const d of ["meetup.com", "linkedin.com"]) R2(d, "people and groups");
+    }
+    google = [`${withCity(q2, city)} (site:reddit.com OR site:facebook.com OR site:x.com)`, withCity(q2, city)];
+  } else if (ecom) {
+    const merch = MERCH.test(q2), fashion = FASHION.test(q2) || merch, elec = ELECTRONICS.test(q2), beauty = BEAUTY.test(q2);
+    const R2 = (d, why2) => addR(site(d, why2, q2, city));
+    const M = (d, why2) => addM(site(d, why2, q2, city));
+    let order;
+    if (beauty) order = ["nykaa.com", "amazon.in", "flipkart.com"];
+    else if (merch) order = ["thesouledstore.com", "bewakoof.com", "redwolf.in", "myntra.com", "ajio.com", "amazon.in", "flipkart.com"];
+    else if (fashion) order = ["myntra.com", "ajio.com", "amazon.in", "flipkart.com", "thesouledstore.com", "bewakoof.com"];
+    else if (elec) order = ["amazon.in", "flipkart.com", "croma.com", "reliancedigital.in"];
+    else order = ["amazon.in", "flipkart.com"];
+    const why = merch ? "graphic/merch apparel retailer" : fashion ? "fashion retailer" : elec ? "electronics retailer" : beauty ? "beauty retailer" : "general retail marketplace";
+    let slots = Math.max(0, 2 - mand.filter((s) => SITES[s.domain] && !["x.com", "instagram.com", "linkedin.com"].includes(s.domain)).length);
+    for (const d of order) {
+      if (slots > 0 && !have(d)) {
+        M(d, `top ${why}`);
+        slots--;
+      } else R2(d, why);
+    }
+    if (intent === "compare") {
+      const lap = /laptop|gaming|ps5|console|gpu/i.test(q2);
+      const sub = fashion ? "IndianFashionAddicts" : elec ? lap ? "IndianGaming" : "IndiaTech" : null;
+      const url2 = sub ? `https://www.reddit.com/r/${sub}/search/?q=${enc(q2)}&restrict_sr=1&sort=relevance&t=year` : `https://www.reddit.com/search/?q=${enc(q2)}&sort=relevance&t=year`;
+      addR({ domain: "reddit.com", why: "owner opinions for comparison", login_likely: false, urls: [url2] });
+    }
+    google = [`${q2} buy online india`, `${q2} price india`];
+    notes.push(`E-commerce pack (${beauty ? "beauty" : merch ? "merch" : fashion ? "fashion" : elec ? "electronics" : "general"}); community sources not mandatory.`);
+  } else {
+    const bank = BANKS.filter(([re2]) => re2.test(q2)).map(([, d]) => d);
+    for (const d of bank) addR({ domain: d, why: "official primary source", login_likely: false, urls: [`https://www.${d}/`] });
+    addR(redditSource("optional community opinions", q2, intent === "information" ? null : city, intent, [], notes));
+    google = [intent === "information" && !city ? q2 : withCity(q2, city), `${q2} ${monthYear()}`];
+    if (intent === "information") notes.push("Information intent: prefer official/primary sources; social sources are optional.");
+  }
+  const overflow = mand.splice(3);
+  rec.unshift(...overflow);
+  rec.splice(Math.max(0, 8 - mand.length));
+  if (overflow.length) notes.push(`Mandatory capped at 3; moved to recommended: ${overflow.map((s) => s.domain).join(", ")}.`);
+  return { ok: true, intent, city: city ?? null, shortcuts, mandatory: mand, recommended: rec, google_queries: google.slice(0, 2), notes };
 }
 
 // src/safety/scam.ts
@@ -106688,6 +106981,12 @@ function createServer(db2) {
     }
   );
   tool("category_check", "Check whether a request is in an off-limits category.", { text: external_exports.string() }, async ({ text }) => ({ ok: true, ...await categoryCheck(text) }));
+  tool(
+    "source_pack",
+    "Deterministic source plan: mandatory and recommended sites with ready-to-open search URLs for a query and intent.",
+    { query: external_exports.string(), intent: external_exports.enum(["buy-catalog", "compare", "p2p-listing", "rentals", "flatmates", "event", "place-service", "person-match", "information", "other"]), city: external_exports.string().optional() },
+    (a2) => sourcePack(a2)
+  );
   tool("monitor_add", "Create or replace a monitor.", { name: external_exports.string(), query: external_exports.string(), spec: external_exports.record(external_exports.string(), external_exports.any()).optional() }, ({ name, query, spec }) => {
     db2.prepare("INSERT INTO monitors (name, query, spec, created_at) VALUES (?,?,?,?) ON CONFLICT(name) DO UPDATE SET query=excluded.query, spec=excluded.spec").run(name, query, JSON.stringify(spec ?? {}), now());
     return { ok: true, name };

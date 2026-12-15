@@ -34,6 +34,10 @@
       "description": "Start a run (one user query). Returns run_id, budget limits and resolved location."
     },
     {
+      "name": "source_pack",
+      "description": "Deterministic source plan (mandatory and recommended sites with ready search URLs) for a query and intent."
+    },
+    {
       "name": "budget_check",
       "description": "Check and record budget for one navigation. Call once per actual action, before it."
     },

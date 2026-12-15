@@ -35,10 +35,14 @@ Write a query spec: intent family (see `intents.md`), target entity, **hard cons
 Generate the fields for this query (start from `intents.md`, extend). Each field: name, type, hard/soft, how verified. Keep it short: the schema drives extraction, verification and ranking. Tell the extractor/fetcher agents the schema verbatim.
 
 ## Step 3: Source plan (spend the 2 searches and 5 sites deliberately)
-1. `site_card_get({ category, city })` for candidate sites with their tier, `search_url_template`, notes, trust, block history. Prefer cards with high success_count and no recent blocks.
-2. Pick exactly up to 5 sites, mixing: (a) the best **structured** source (aggregator/marketplace with price/date fields), (b) a **community** source (Reddit/X/Facebook) for p2p, events, person-match, or recent opinions, (c) an **official/primary** source (brand store, venue/organiser, government/issuer page). See `budget-playbook.md` for per-family allocations and worked examples.
-3. Use Google searches (<=2) only for what the cards can't tell you: discovering which sites/groups/subreddits have the thing, or `site:` queries that cross several sites at once (these do not consume site slots). Craft with `search-craft.md`. Read first page only.
-4. Decide per site its 4 queries up front (broad, tighter, alternative wording, recency/sort). Leave 1 site slot in reserve if a planned site fails (block/login).
+1. **Call `source_pack({ query, intent, city })` first. Its `mandatory` sources are not optional.**
+   - **Social / local / marketplace intents** (p2p-listing, rentals, flatmates, event, place-service, person-match, and local "other"): **Reddit and Facebook are always among the 5 sites, and X (Twitter) too for events, flats/flatmates and finding people** (for used goods and services X is recommended). Use the ready-made `urls`: the city subreddits' search, Facebook Marketplace / groups / posts / events search, and X live search.
+   - **E-commerce** (buy-catalog, compare): the retail set (Amazon, Flipkart, Myntra, category stores). Reddit and Facebook only if the user asked for them, or as an opinion source for compare.
+   - **User shortcuts** in the query force a source: `reddit:` / `reddit://` / `r/<sub>`, `fb:` / `facebook:`, `olx:`, `amazon:`, `flipkart:`, `x:`, `insta:`, `linkedin:`, `nobroker:`, `site:<domain>`. `source_pack` detects and strips them.
+2. Fill the remaining slots from `recommended` and `site_card_get({ category, city })` (prefer high success_count, no recent blocks). Leave 1 slot in reserve when possible.
+3. Google (≤2, first page only): use `source_pack.google_queries`. For community intents the first one already targets `site:reddit.com OR site:facebook.com`, and opening Reddit/FB threads from it uses their (already mandatory) site slots.
+4. **Facebook and X need a login.** With Claude in Chrome (the user's own Chrome) it usually just works. With meso's own browser, expect `blocked: "login_wall"`: then rely on the Google `site:facebook.com` / `site:x.com` results (snippets + post URLs) and offer `browser_login_window` once. Never skip Facebook or X silently. Say in the coverage report what was and wasn't reachable.
+5. Decide per site its ≤4 queries up front (broad, tighter, alternative wording, recency/sort). For Reddit: the city sub(s) first, then the cross-sub search; open the 2–4 most relevant recent threads (depth 2) and read comments (depth 3), since comments often hold the actual offers/contacts.
 
 ## Step 4: Retrieval ladder
 For each site, cheapest working tier first:
