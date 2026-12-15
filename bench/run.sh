@@ -54,7 +54,8 @@ done < "$HERE/queries.txt"
 [ ${#QIDS[@]} -gt 0 ] || { echo "no queries selected" >&2; exit 1; }
 
 build_cmd() { # cond text -> sets CMD array
-  CMD=("$CLAUDE_BIN" -p "$2" $([ "${NO_CHROME:-0}" = 1 ] && echo --no-chrome || echo --chrome) --output-format json --no-session-persistence
+  P="$2"; [ "$1" = meso ] && P="Use the meso skill for this request. $2"
+  CMD=("$CLAUDE_BIN" -p "$P" $([ "${NO_CHROME:-0}" = 1 ] && echo --no-chrome || echo --chrome) --output-format json --no-session-persistence
        --permission-mode "$PERMISSION_MODE" --max-budget-usd "$MAX_BUDGET")
   [ -n "$MODEL" ] && CMD+=(--model "$MODEL")
   # Same base tools for both conditions (web search/fetch, Chrome, reading files, subagents).

@@ -1,6 +1,6 @@
 ---
 name: meso
-description: Find live, local results from the web and return verified, ranked, cited answers. Use when the user wants to find, buy or compare products and get correct buy links; find events, parties, meetups or things happening near me or in a city; buy or sell used goods, vouchers or gift cards; find flatmates, rooms, flats, PGs or rentals; find local services, doctors, tutors, coworking, repairers; look up local or time-sensitive information; or says "near me", "in <city>", "this weekend", "on reddit / facebook / twitter / x / olx / nobroker / justdial". Do NOT use for generic coding, offline knowledge or writing questions.
+description: Live, local web finder. Use for ANY request whose answer depends on current information on the web: finding, buying or comparing products with current prices and working buy links; current rates, prices, deals, availability or timings (e.g. "best FD rate this week", "laptop under ₹60k with current prices"); events, parties, meetups or things happening near me or in a city; buying or selling used goods, vouchers or gift cards; flatmates, rooms, flats, PGs or rentals; local services, doctors, tutors, coworking, repairers; or anything mentioning "near me", "in <city>", "this week/weekend", "latest", "current", or sites like reddit, facebook, x, olx, nobroker, justdial, amazon, flipkart, myntra. Do NOT use for coding, offline knowledge or pure writing tasks.
 ---
 
 # meso: live local web finder
@@ -26,8 +26,10 @@ Tool short names below (`run_start`, `budget_check`, ...) appear as `mcp__plugin
 2. Say one line: "Using <city> (from your profile/network). Tell me if that's wrong." Never ask the city if it was detected. If the user corrects it, `profile_set` only if they want it kept, then `run_start` again with `city`.
 3. Browser: meso has its own (`browser_open`, `browser_search_google`), which works on every Claude plan and host. Claude in Chrome is optional.
 
+**Always do Step 0 first**, before any clarifying question: location comes from `run_start`/`locate`, so never tell the user it is unknown without calling them.
+
 ## Step 1: Understand
-Write a query spec: intent family (see `intents.md`), target entity, **hard constraints** vs **soft preferences**, geography (city/area/radius/ships-to), time window, budget, how many results the user wants (default top 5 to 8). Ask at most 2 clarifying questions, only when a missing hard constraint would waste the run (apparel size, budget+area for flats). Otherwise state your assumptions and proceed.
+Write a query spec: intent family (see `intents.md`), target entity, **hard constraints** vs **soft preferences**, geography (city/area/radius/ships-to), time window, budget, how many results the user wants (default top 5 to 8). Ask at most 2 clarifying questions, only when a missing hard constraint would waste the run (apparel size, budget+area for flats). Otherwise state your assumptions and proceed. If you cannot get an answer in this session (one-shot or non-interactive use, or the user said "just search"), never stop to ask. Pick sensible assumptions, state them at the top, run the full search, and invite correction at the end.
 
 ## Step 2: Answer schema
 Generate the fields for this query (start from `intents.md`, extend). Each field: name, type, hard/soft, how verified. Keep it short: the schema drives extraction, verification and ranking. Tell the extractor/fetcher agents the schema verbatim.

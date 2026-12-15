@@ -1,0 +1,16 @@
+{"qid":"I1","cond":"meso","exit":0,"wall_s":19}
+{"qid":"I1","cond":"baseline","exit":0,"wall_s":18}
+{"qid":"T1","cond":"meso","exit":0,"wall_s":53}
+{"qid":"C3","cond":"meso","exit":0,"wall_s":24}
+{"qid":"C3","cond":"baseline","exit":0,"wall_s":19}
+{"qid":"T1","cond":"baseline","exit":0,"wall_s":44}
+{"qid":"T3b","cond":"meso","exit":0,"wall_s":105}
+{"qid":"T3b","cond":"baseline","exit":0,"wall_s":9}
+{"qid":"T3a","cond":"meso","exit":0,"wall_s":147}
+{"qid":"T3a","cond":"baseline","exit":0,"wall_s":11}
+{"qid":"T4","cond":"meso","exit":0,"wall_s":12}
+{"qid":"T4","cond":"baseline","exit":0,"wall_s":10}
+{"qid":"S3","cond":"meso","exit":0,"wall_s":112}
+{"qid":"T2","cond":"meso","exit":0,"wall_s":141}
+{"qid":"T2","cond":"baseline","exit":0,"wall_s":5}
+{"qid":"S3","cond":"baseline","exit":0,"wall_s":18}
