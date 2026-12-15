@@ -1,0 +1,45 @@
+name: Add a site or city
+description: Request support for a new website or city
+labels: [site-card, good first issue]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you want added?
+      options:
+        - A site (site card)
+        - A city (source pack)
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Site domain and/or city
+      placeholder: "magicbricks.com / Lucknow"
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+  - type: textarea
+    id: search
+    attributes:
+      label: Search URL pattern
+      description: What does a search results URL look like? Use {q} and {city} as placeholders.
+      placeholder: "https://example.com/search?q={q}&city={city}"
+  - type: dropdown
+    id: access
+    attributes:
+      label: Does it load with plain HTTP?
+      options:
+        - Yes
+        - Needs a browser
+        - Needs login
+        - Not sure
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Useful subreddits, Facebook groups, local scam patterns, quirks.

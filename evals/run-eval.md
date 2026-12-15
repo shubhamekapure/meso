@@ -8,7 +8,7 @@ Works for a human or for a Claude session. Scoring is defined in `evals/rubric.m
 - Chrome's default profile is logged in to the sites that need login (Facebook, Reddit, and so on). Use a dedicated profile if you prefer (`docs/PLAN.md` §6).
 - The plugin is built: `~/meso/mcp/dist/index.js` exists. Check with `ls ~/meso/mcp/dist/index.js`.
 - Node 22 or later (`node --version`).
-- Run from the repo root, `/Users/shubhamekapure/meso`. Do not run git.
+- Run from the repo root.
 
 ## 1. Set the test profile
 
@@ -31,7 +31,7 @@ The date-based criteria assume a run during the week of 14 to 20 Dec 2026. Each 
 ## 2. Create the results folder
 
 ```bash
-cd /Users/shubhamekapure/meso
+cd <repo>
 DATE=$(date +%Y-%m-%d)
 mkdir -p evals/results/$DATE
 ```

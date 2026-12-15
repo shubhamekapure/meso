@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="640" cy="320" r="90" fill="#ffffff" fill-opacity="0.08" stroke="#a5b4fc" stroke-width="3"/>
+  <polygon points="615,275 615,365 690,320" fill="#a5b4fc"/>
+  <text x="640" y="490" text-anchor="middle" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="56" font-weight="600" fill="#f8fafc">meso demo coming soon</text>
+  <text x="640" y="545" text-anchor="middle" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="26" fill="#94a3b8">live, local web results for Claude</text>
+</svg>

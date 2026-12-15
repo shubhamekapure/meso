@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+      - name: Install
+        working-directory: mcp
+        run: npm ci
+      - name: Typecheck
+        working-directory: mcp
+        run: npm run typecheck
+      - name: Test
+        working-directory: mcp
+        run: npm test
+      - name: Build
+        working-directory: mcp
+        run: npm run build
+      - name: Verify committed bundle is up to date
+        run: git diff --exit-code mcp/dist
+      - name: Shell syntax check
+        run: |
+          for f in scripts/*.sh mcp/launch.sh bench/run.sh bench/test-fixtures/*.sh; do
+            [ -f "$f" ] && bash -n "$f" && echo "ok $f"
+          done

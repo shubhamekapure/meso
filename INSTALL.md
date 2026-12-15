@@ -5,7 +5,7 @@ meso has two parts: a local MCP server (budgets, site memory, safety checks, res
 Build the artifacts first (needs Node 22+ and `zip`):
 
 ```bash
-cd /Users/shubhamekapure/meso && scripts/package.sh
+cd <repo> && bash scripts/package.sh
 ```
 
 This writes `release/meso.mcpb`, `release/meso-skill.zip`, `release/meso-monitor-skill.zip` and `release/meso-plugin.zip`.
@@ -22,17 +22,17 @@ Verification prompt in every host: **"what city am I in according to meso?"** It
 Quick try (no install):
 
 ```bash
-claude --chrome --plugin-dir /Users/shubhamekapure/meso
+claude --chrome --plugin-dir <repo>
 ```
 
 Permanent install through the local marketplace:
 
 ```bash
-claude plugin marketplace add /Users/shubhamekapure/meso
+claude plugin marketplace add <repo>
 claude plugin install meso@meso-local
 ```
 
-Check with `claude plugin validate /Users/shubhamekapure/meso` and `/mcp` inside a session (server `meso` should be connected).
+Check with `claude plugin validate <repo>` and `/mcp` inside a session (server `meso` should be connected).
 
 Uninstall / reset:
 ```bash

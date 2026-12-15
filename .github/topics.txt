@@ -1,0 +1,10 @@
+claude
+claude-code
+mcp
+model-context-protocol
+ai-agents
+web-scraping
+local-search
+india
+reddit
+plugin

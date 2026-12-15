@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in meso did not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the prompt you used and what you expected.
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where are you running meso?
+      options:
+        - Claude Code (CLI)
+        - Claude Desktop Code tab / Cowork
+        - Claude Desktop chat (.mcpb + skill)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: meso version
+      placeholder: "0.1.3"
+  - type: input
+    id: env
+    attributes:
+      label: OS and Node version
+      placeholder: "macOS 15, Node 22.x"
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser tier used
+      options:
+        - meso's own Chrome
+        - Claude in Chrome
+        - HTTP only
+        - Not sure
+  - type: textarea
+    id: log
+    attributes:
+      label: Coverage report or logs
+      description: Paste the coverage report. Remove personal data (phone numbers, addresses, cookies).
+      render: text
