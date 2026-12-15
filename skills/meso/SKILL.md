@@ -24,7 +24,7 @@ Tool short names below (`run_start`, `budget_check`, ...) appear as `mcp__plugin
 ## Step 0: Start
 1. `run_start({ query })` (add `city` only if the user named one; "in Pune" overrides). It returns `run_id`, `limits`, `location` (from the profile or IP via `locate`).
 2. Say one line: "Using <city> (from your profile/network). Tell me if that's wrong." Never ask the city if it was detected. If the user corrects it, `profile_set` only if they want it kept, then `run_start` again with `city`.
-3. Browser: meso has its own (`browser_open`, `browser_search_google`), which works on every Claude plan and host. Claude in Chrome is optional.
+3. Browser: **prefer the user's own Chrome via Claude in Chrome** when its tools are present (names contain "chrome", or the `claude-in-chrome` server; paid plans). It has their logins and normal browsing history, so sites trust it and logged-in sources (Facebook groups, LinkedIn, X) work. If it is not present, use meso's own browser (`browser_open`, `browser_search_google`; separate profile, works on every plan) and mention once: "For best results, connect Claude in Chrome so I can use your own browser."
 
 **Always do Step 0 first**, before any clarifying question: location comes from `run_start`/`locate`, so never tell the user it is unknown without calling them.
 
@@ -47,7 +47,7 @@ For each site, cheapest working tier first:
 3. **Login-walled sites** (Facebook, Instagram, LinkedIn, X; `tier: login` or `blocked: "login_wall"`): ask the user once whether they want to sign in. If yes, `browser_login_window({ url })` opens a visible meso Chrome window where *they* log in, and later `browser_open` calls reuse that session. Never type credentials. If no, skip the site and say so in the coverage report.
 4. On `blocked: "captcha" | "challenge"`: never solve it. Record it with `site_card_update`, use the reserve site slot, and report it.
 
-Optional: if Claude in Chrome tools are present (names contain "chrome", or the `claude-in-chrome` server; paid plans only), you may use them instead of `browser_open` for sites where the user is already logged in in their own Chrome. Call `budget_check` before each navigation. If meso's browser tools are missing or fail to launch Chrome, fall back to Claude in Chrome if present, else the HTTP tier only, and state the reduced coverage.
+**Using Claude in Chrome (preferred when available):** call `budget_check` (kind `google_search`, `site_query` or `page`, with depth) before **every** navigation, then navigate and read page text (prefer get-text/find over screenshots), and pass the text to `meso-extractor` or extract yourself. Strictly read-only in the user's real profile: never click buy/post/message/follow/join/like, never submit forms except a site's own search box, and never open account, payment or settings pages. If the extension asks for per-site permission, pause for the user. Browser steps stay in the main session. Fall back to `browser_open` for a site if Chrome is busy or disconnected.
 
 Browser etiquette: `budget_check` -> navigate -> read page text (prefer text/find over screenshots) -> extract. Don't scroll endlessly: one or two scrolls per results page. Open only the items you intend to shortlist.
 
