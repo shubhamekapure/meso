@@ -18,11 +18,20 @@ import { scamSignals, piiMinimize, categoryCheck, purgePiiVault } from "./safety
 const PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language", "browser_headful", "browser_mode"] as const;
 const PROFILE_DEFAULTS: Record<string, unknown> = { browser_mode: "standard", radius_km: 10, currency: "INR", language: "en-IN" };
 
+/** Bounded number match: finds `price` among the numbers in text, normalising thousands separators (1,999 / 1,99,999 / 1 999). 999 never matches 1,999. */
+export function textHasPrice(text: string, price: number): boolean {
+  const re = /(?<!\d[.,]?)(\d{1,3}(?:,\d{2,3})+|\d+)(\.\d+)?(?![.,]?\d)/g;
+  for (const m of text.matchAll(re)) {
+    if (Math.abs(Number(m[1].replace(/,/g, "") + (m[2] ?? "")) - price) < 0.01) return true;
+  }
+  return false;
+}
+
 const reply = (o: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(o) }] });
 const fail = (error: string, message: string) => reply({ ok: false, error, message });
 
 export function createServer(db: DB) {
-  const server = new McpServer({ name: "meso", version: "0.1.0" });
+  const server = new McpServer({ name: "meso", version: "0.1.8" });
   const tool = (name: string, description: string, shape: z.ZodRawShape, fn: (a: any) => any) =>
     server.tool(name, description, shape, async (a: any) => {
       try { return reply(await fn(a)); } catch (e: any) { return fail("internal_error", String(e?.message ?? e)); }
@@ -105,7 +114,7 @@ export function createServer(db: DB) {
     profile.budget = effectiveLimits(db);
     return { ok: true, profile };
   });
-  tool("profile_set", "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_headful, browser_mode (\"standard\"|\"personal\").",
+  tool("profile_set", "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_headful, browser_mode (\"standard\"|\"personal\"). Only set browser_headful when the user explicitly asks to watch the browser; it makes background browsing show a Chrome window.",
     { key: z.string(), value: z.any() }, ({ key, value }) => {
       if (!(PROFILE_KEYS as readonly string[]).includes(key)) return { ok: false, error: "bad_key", message: `Allowed keys: ${PROFILE_KEYS.join(", ")}` };
       if (key === "browser_mode" && value !== null && value !== "" && value !== "standard" && value !== "personal")
@@ -135,7 +144,7 @@ export function createServer(db: DB) {
       const { ok, ...rest } = r.out;
       return { ok: true, fetch_ok: ok, ...rest };
     });
-  tool("browser_search_google", "Google search (first page only) via meso's Chrome. Returns organic results with real target URLs. Never solves CAPTCHAs.",
+  tool("browser_search_google", "Google search (first page only) via meso's Chrome; a user-initiated search, so robots.txt does not apply. Returns organic results with real target URLs. Never solves CAPTCHAs.",
     { run_id: z.string(), query: z.string() }, async (a) => {
       const r = await browserSearchGoogle(db, a);
       return "error" in r ? { ok: false, ...r.error } : r.out;
@@ -146,7 +155,7 @@ export function createServer(db: DB) {
     });
   tool("browser_session_status", "Report which sites the meso Chrome profile looks logged in to (login-cookie names only, never values). Default domains: reddit.com, facebook.com, x.com, instagram.com, linkedin.com, olx.in.",
     { domains: z.array(z.string()).optional() }, ({ domains }) => browserSessionStatus(db, domains));
-  tool("browser_close", "Close meso's Chrome instance (it also closes itself after 5 minutes idle).", {}, async () => ({ ok: true, closed: await closeBrowser() }));
+  tool("browser_close", "Close meso's Chrome instance. Call it to finish logging in after browser_login_window (it also closes itself after 5 minutes idle, 30 for the login window).", {}, async () => ({ ok: true, closed: await closeBrowser() }));
 
   tool("extract_jsonld", "Extract normalized Product/Offer/Event/Place/ItemList objects from HTML or a URL.",
     { html: z.string().optional(), url: z.string().optional(), run_id: z.string().optional() }, async ({ html, url, run_id }) => {
@@ -176,7 +185,7 @@ export function createServer(db: DB) {
         const offers = normalizeJsonLd(o.jsonld).flatMap((n: any) => (n.type === "Product" ? n.offers ?? [] : n.type === "Offer" ? [n] : []));
         const cur = expect.currency?.toUpperCase();
         let ok = offers.some((f: any) => typeof f.price === "number" && Math.abs(f.price - expect.price!) < 0.01 && (!cur || !f.currency || f.currency.toUpperCase() === cur));
-        if (!ok && !offers.length) ok = new RegExp(`(?<![\\d.])${expect.price.toLocaleString("en-IN").replace(/[.,]/g, "[.,]?")}(?![\\d])`).test(o.text) || o.text.replace(/,/g, "").includes(String(expect.price));
+        if (!ok && !offers.length) ok = textHasPrice(o.text, expect.price);
         matches.price = ok;
       }
       return { ok: true, status: o.status, final_url: o.final_url, blocked: o.blocked, matches, checked_at: o.fetched_at };

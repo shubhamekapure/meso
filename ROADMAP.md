@@ -1,6 +1,6 @@
 # Roadmap
 
-meso is early (v0.1.3). Rough priorities, not promises. Want one of these? See [CONTRIBUTING.md](CONTRIBUTING.md).
+meso is early (v0.1.8). Rough priorities, not promises. Want one of these? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - **Beyond India:** non-India cities and locales (currency, language, local sites and subreddits).
 - **More site cards:** broader coverage of local marketplaces, rental sites and service directories.

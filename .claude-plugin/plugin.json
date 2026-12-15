@@ -1,8 +1,8 @@
 {
   "name": "meso",
   "displayName": "meso",
-  "version": "0.1.7",
-  "description": "Budgeted, verified local-web search for India: products, events, services, people-matching and monitors, with scam and privacy checks. Uses Claude in Chrome for browsing and a local MCP server for budgets, site memory, safety and results.",
+  "version": "0.1.8",
+  "description": "Budgeted, verified local-web search for India: products, events, services, people-matching and monitors, with scam and privacy checks. Browses with its own Chrome (Claude in Chrome is optional) and uses a local MCP server for budgets, site memory, safety and results.",
   "author": { "name": "meso" },
   "keywords": ["search", "local", "india", "shopping", "events", "safety", "monitor"],
   "license": "MIT"

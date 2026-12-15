@@ -36,7 +36,7 @@ Delete the directory to reset.
 
 ## Browser tiers
 
-1. **HTTP** (`http_fetch`): desktop UA, 20 s timeout, 2 s per-domain minimum interval, robots.txt honored, JSON-LD extraction. Returns `suggest_browser` when blocked or JS-rendered.
+1. **HTTP** (`http_fetch`): desktop UA, 20 s timeout, 2 s per-domain minimum interval, robots.txt honored (`browser_search_google` is a user-initiated search like typing in the browser and is exempt), JSON-LD extraction. Returns `suggest_browser` when blocked or JS-rendered.
 2. **Your Chrome via Claude in Chrome** (preferred on paid plans): driven by the main Claude session in your default profile, with your logins. Each navigation is preceded by `budget_check`.
 3. **meso's own Chrome** (`browser_open`): your installed Chrome via `puppeteer-core` on a dedicated profile, headless by default, never your default profile. Closed after 5 minutes idle.
 

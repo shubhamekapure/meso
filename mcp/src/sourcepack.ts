@@ -277,7 +277,8 @@ export function sourcePack(input: { query: string; intent: Intent; city?: string
     } else if (f.key === "facebook") addM(facebookSource(forcedWhy, q, city, intent, notes, country));
     else if (f.key.startsWith("site:")) {
       const d = f.key.slice(5);
-      addM(SITES[d] ? site(d, forcedWhy, q, city) : { domain: d, why: forcedWhy, login_likely: false, urls: [`https://www.google.com/search?q=${enc(`site:${d} ${q}`)}`] });
+      addM(SITES[d] ? site(d, forcedWhy, q, city) : { domain: d, why: forcedWhy, login_likely: false, urls: [`https://${d}/`] });
+      if (!SITES[d]) notes.push(`No search template for ${d}: open its home page and use the site's own search, or run browser_search_google with "site:${d} ${q}" (counts against google_searches).`);
     } else if (f.key === "x.com") addM(xSource(forcedWhy, q, city));
     else addM(site(f.key, forcedWhy, q, city));
   }

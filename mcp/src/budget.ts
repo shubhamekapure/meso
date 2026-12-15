@@ -84,7 +84,7 @@ export interface CheckArgs { run_id: string; kind: Kind; url: string; depth?: nu
 
 export function budgetCheck(db: DB, a: CheckArgs):
   | { ok: false; error: string; message: string }
-  | { ok: true; allowed: boolean; reason?: string; remaining: ReturnType<typeof remaining> } {
+  | { ok: true; allowed: boolean; reason?: string; usage_id?: number; remaining: ReturnType<typeof remaining> } {
   const limits = runLimits(db, a.run_id);
   if (!limits) return { ok: false, error: "unknown_run", message: `No run ${a.run_id}` };
   let url: URL;
@@ -93,6 +93,9 @@ export function budgetCheck(db: DB, a: CheckArgs):
   const depth = a.kind === "site_query" ? 1 : a.depth ?? 1; // site_query is always a depth-1 load
   const deny = (reason: string) => ({ ok: true as const, allowed: false, reason, remaining: remaining(db, a.run_id, limits, a.kind === "google_search" ? undefined : domain) });
   const u = usage(db, a.run_id);
+
+  if (a.kind !== "google_search" && isGoogleSearchUrl(url))
+    return deny("Google search URLs cannot be opened as pages; use browser_search_google (counts against google_searches)");
 
   if (a.kind === "google_search") {
     const p = hasPagingParam(a.url);
@@ -108,9 +111,18 @@ export function budgetCheck(db: DB, a: CheckArgs):
     if ((s?.pages ?? 0) >= limits.pages_per_site) return deny(`pages_per_site limit reached for ${domain} (${limits.pages_per_site})`);
     if (u.pages_per_run >= limits.pages_per_run) return deny(`pages_per_run limit reached (${limits.pages_per_run})`);
   }
-  db.prepare("INSERT INTO budget_usage (run_id, kind, domain, url, depth, at) VALUES (?,?,?,?,?,?)")
+  const ins = db.prepare("INSERT INTO budget_usage (run_id, kind, domain, url, depth, at) VALUES (?,?,?,?,?,?)")
     .run(a.run_id, a.kind, a.kind === "google_search" ? "google" : domain, a.url, a.kind === "google_search" ? null : depth, now());
-  return { ok: true, allowed: true, remaining: remaining(db, a.run_id, limits, a.kind === "google_search" ? undefined : domain) };
+  return { ok: true, allowed: true, usage_id: Number(ins.lastInsertRowid), remaining: remaining(db, a.run_id, limits, a.kind === "google_search" ? undefined : domain) };
+}
+
+/** Undo a recorded usage row (the action could not run: browser unavailable, login window open, ...). */
+export function refundUsage(db: DB, id: number | undefined): void {
+  if (id !== undefined) db.prepare("DELETE FROM budget_usage WHERE id=?").run(id);
+}
+
+export function isGoogleSearchUrl(url: URL): boolean {
+  return /(^|\.)google\.[a-z.]+$/i.test(url.hostname) && /^\/search\/?$/.test(url.pathname);
 }
 
 export function budgetStatus(db: DB, runId: string) {

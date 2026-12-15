@@ -128,7 +128,7 @@ describe("browser_search_google with mocked loader", () => {
     const db = openDb(":memory:"); newRun(db);
     const calls: any[] = [];
     const r: any = await browserSearchGoogle(db, { run_id: "r1", query: "cartoon hoodie india" }, loaderOf({ html: fx("google-serp.html") }, calls));
-    expect(calls[0].url).toBe("https://www.google.com/search?q=cartoon%20hoodie%20india&gl=in&hl=en-IN");
+    expect(calls[0].url).toBe("https://www.google.com/search?q=cartoon%20hoodie%20india&hl=en");
     expect(r.out).toMatchObject({ ok: true, blocked: null, serp_status: "ok", tier: "browser" });
     expect(r.out.results).toHaveLength(3);
     expect(db.prepare("SELECT kind FROM budget_usage").all()).toEqual([{ kind: "google_search" }]);

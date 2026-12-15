@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/shubhamekapure/meso/ci.yml?branch=main&label=CI)](https://github.com/shubhamekapure/meso/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.1.3-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.8-informational.svg)](CHANGELOG.md)
 [![Claude plugin](https://img.shields.io/badge/Claude-plugin-d97757.svg)](INSTALL.md)
 [![Node >=22](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](https://nodejs.org)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -43,15 +43,15 @@ meso is a Claude plugin, usable by anyone anywhere. It runs on your machine insi
 | Depth | Result snippets | Opened pages, verified |
 | Passes | Single pass | In-site search, then depth-4 follow-through (site, post, comments, one more) |
 | Location | Asked, or ignored | Detected (saved city, else IP) |
-| Social sources | Optional, if you ask | Always searched for social queries (Reddit, Facebook; X for events, flats, people) |
+| Social sources | Optional, if you ask | Always attempted for social queries (Reddit, Facebook; X for events, flats, people), readable via Claude in Chrome or personal browser mode |
 | Limits | No budget | Enforced budget: 2 Google searches, 5 sites |
-| Links | Unverified | Checked: canonical, price, stock, dates |
+| Links | Unverified | Checked: canonical, price, live status, dates |
 
 ## Why meso?
 
 - **Local by default.** It detects your city (saved city, else IP location) instead of asking, and puts "near me" first.
-- **Links that work.** Canonical links, price and stock checks, event dates and listing freshness are verified. In our India-local benchmark, 90% of meso's links opened vs 54% for plain Claude.
-- **Social sources included.** For rentals, flatmates, events, used goods, vouchers and services, Reddit and Facebook are always searched, and X for events, flats and people.
+- **Links that work.** Canonical links, price checks, live link status, event dates and listing freshness are verified. In our India-local benchmark, 90% of meso's links opened vs 54% for plain Claude.
+- **Social sources included.** For rentals, flatmates, events, used goods, vouchers and services, Reddit and Facebook are always attempted (readable via Claude in Chrome or personal browser mode), and X for events, flats and people.
 - **Bounded and safe.** A server-enforced browsing budget, scam screening (rules deepest for India), personal data redacted by default, read-only behavior, and everything runs locally.
 
 ## Quickstart (30 seconds)
@@ -72,8 +72,8 @@ For a permanent install, Desktop and other options see [Install](#install) and [
 | "used road bike under $400 in Berlin" | Searches Reddit, Facebook Marketplace and X plus Google, reads listings, checks price against the budget and flags scam patterns |
 | "tech meetups in London next week" | Searches Meetup, Luma and Google plus Reddit, Facebook events and X, and lists dated events with venues and links |
 | "apartment near Shoreditch under £1,800 with a flatmate" | Searches Reddit, Facebook groups and X plus Google, extracts rent, area, move-in date and preferences, and drafts messages *you* can send |
-| "best price for Sony WH-1000XM5 in stock" | Searches retailers, opens product pages, checks price and stock, strips tracking params, and returns exact product links |
-| "winter hoodie with a cartoon print, size M, under ₹1500" | Searches Myntra, Amazon, Souled Store, Bewakoof, checks price and size availability, returns exact product links |
+| "best price for Sony WH-1000XM5 in stock" | Searches retailers, opens product pages, checks price, strips tracking params, and returns exact product links |
+| "winter hoodie with a cartoon print, size M, under ₹1500" | Searches Myntra, Amazon, Souled Store, Bewakoof, checks price, returns exact product links |
 | "house parties and networking events near me this weekend" | Detects your city, searches District, AllEvents, Luma and Meetup, plus **Reddit, Facebook events and X** |
 | "used iPhone 14 under ₹35k near me" | Searches OLX, Cashify, **Facebook Marketplace and Reddit**, and flags scams (advance payment, "army officer" sellers, QR "receive money") |
 | "find Air India voucher that someone is selling" | Searches **Reddit, Facebook, X** and voucher exchanges, and warns about issuer T&Cs and voucher-resale scams |
@@ -110,7 +110,7 @@ flowchart LR
 3. **Fetch, cheapest first:** plain HTTP plus structured data (JSON-LD) where sites allow it. Otherwise a browser:
    - **Your own Chrome via Claude in Chrome** (preferred on paid plans): your logins, so Facebook groups and X work.
    - **meso's own headless Chrome** (any plan): separate profile, never touches yours. `browser_login_window` lets you log in to a site once.
-4. **Extract, verify, dedupe:** canonical links, price and stock checks, event dates, listing freshness.
+4. **Extract, verify, dedupe:** canonical links, price checks, event dates, listing freshness.
 5. **Safety:** scam signals (rules deepest for India, Hinglish-aware), personal data redacted by default, off-limits categories refused.
 6. **Answer:** ranked results with *why it matches*, verified links, timestamps, risk flags, near-misses, drafted outreach messages (never sent), and a **coverage report** of what was searched, what was blocked and what was skipped.
 
@@ -177,7 +177,7 @@ claude plugin validate .
 
 **Is it private?** meso runs locally. Its data (SQLite DB, meso's Chrome profile, exports) lives in `$CLAUDE_PLUGIN_DATA` (plugin) or `~/.meso` (extension); delete it to reset. meso's own Chrome uses a separate profile and never uses your Chrome profile unless you connect Claude in Chrome. The only plain request it makes for location is an IP lookup (ipinfo.io, falling back to ipapi.co) when you have no saved city. Personal data in results is redacted by default.
 
-**Is this allowed by site terms?** meso is read-only: it honors robots.txt, rate-limits per domain, and never logs in for you, posts, messages or buys. You are responsible for following the terms of the sites you use it on. It is a personal-use tool; a commercial version would need DPDP Act compliance work.
+**Is this allowed by site terms?** meso is read-only: it honors robots.txt for page fetches (`browser_search_google` is a user-initiated search, like typing into the browser, and is exempt), rate-limits per domain, and never logs in for you, posts, messages or buys. You are responsible for following the terms of the sites you use it on. It is a personal-use tool; a commercial version would need DPDP Act compliance work.
 
 **What is personal browser mode?** An opt-in setting (`browser_mode: personal`; say "meso: enable personal browser mode") for reading Reddit, Facebook, X, OLX and similar sites with meso's own Chrome. robots.txt is a convention for crawlers; in personal mode meso acts as your own browser: each page load is triggered by your request, low-volume and human-paced under the hard budget, in a dedicated profile where you log in yourself (`browser_login_window`; check with `browser_session_status`). It is off by default, read-only (no posting, forms, CAPTCHA solving), and `http_fetch` still respects robots.txt. You are responsible for complying with each site's terms.
 
@@ -188,7 +188,7 @@ claude plugin validate .
 **Why the name?** The mesosphere sits above the troposphere and stratosphere. meso goes a layer beyond ordinary search: past snippets (troposphere) and opened pages (stratosphere) into sites, posts and comments.
 
 **Known gaps:**
-- v0.1.3, early.
+- v0.1.8, early.
 - Unverified: Facebook Marketplace city slugs and Facebook/X search URL formats; NoBroker/MagicBricks/99acres search URL templates.
 - Google sometimes returns opaque result links. Those are marked `url_approx` and meso falls back to the site's own search.
 - Scam rules are regex-based (Devanagari and paraphrases are only partly covered).

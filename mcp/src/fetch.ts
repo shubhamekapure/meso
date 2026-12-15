@@ -1,6 +1,6 @@
 import type { DB } from "./db.js";
 import { now } from "./db.js";
-import { budgetCheck } from "./budget.js";
+import { budgetCheck, runLimits } from "./budget.js";
 import { registrableDomain } from "./domain.js";
 import { classifyBlock, parsePage, type Blocked } from "./extract.js";
 import { recordOutcome } from "./sitecards.js";
@@ -10,7 +10,7 @@ const MIN_INTERVAL_MS = 2000;
 const TIMEOUT_MS = 20000;
 
 const lastHit = new Map<string, number>();
-const robotsCache = new Map<string, { rules: RobotRule[]; at: number }>();
+export const robotsCache = new Map<string, { rules: RobotRule[]; at: number }>();
 export interface RobotRule { allow: boolean; path: string }
 
 export async function throttle(domain: string, interval = MIN_INTERVAL_MS) {
@@ -95,16 +95,16 @@ export async function rawGet(url: string): Promise<{ status: number; final_url: 
 
 export async function httpFetch(db: DB, a: { run_id: string; url: string; depth?: number }, keepHtml = false):
   Promise<{ error: { error: string; message: string } } | { out: FetchOut }> {
-  const chk = budgetCheck(db, { run_id: a.run_id, kind: "page", url: a.url, depth: a.depth ?? 1 });
-  if (!chk.ok) return { error: { error: chk.error, message: chk.message } };
-  if (!chk.allowed) return { error: { error: "budget_denied", message: chk.reason ?? "denied" } };
-  const u = new URL(a.url);
+  if (!runLimits(db, a.run_id)) return { error: { error: "unknown_run", message: `No run ${a.run_id}` } };
+  let u: URL;
+  try { u = new URL(a.url); } catch { return { error: { error: "bad_url", message: "Invalid URL" } }; }
   const domain = registrableDomain(u.hostname);
   const log = (o: FetchOut) => {
     db.prepare("INSERT INTO fetch_log (run_id, domain, url, depth, status, blocked, at, tier) VALUES (?,?,?,?,?,?,?,?)")
       .run(a.run_id, domain, a.url, a.depth ?? 1, o.status, o.blocked, o.fetched_at, "http");
     recordOutcome(db, domain, o.blocked);
   };
+  // robots.txt is checked BEFORE budget is recorded: a refused fetch consumes no site, page or Google slot.
   const rules = await robotsFor(u.origin);
   if (!robotsAllows(rules, u.pathname + u.search)) {
     const o = empty(a.url, 0, "forbidden");
@@ -113,6 +113,9 @@ export async function httpFetch(db: DB, a: { run_id: string; url: string; depth?
     log(o);
     return { out: o };
   }
+  const chk = budgetCheck(db, { run_id: a.run_id, kind: "page", url: a.url, depth: a.depth ?? 1 });
+  if (!chk.ok) return { error: { error: chk.error, message: chk.message } };
+  if (!chk.allowed) return { error: { error: "budget_denied", message: chk.reason ?? "denied" } };
   await throttle(domain);
   const r = await rawGet(a.url);
   if (r.timeout || r.network) {

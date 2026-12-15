@@ -106,6 +106,7 @@ export function monitorDiff(db: DB, name: string, runId: string) {
 const csvCell = (v: any) => { const s = v === undefined || v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 
 export function exportRun(db: DB, runId: string, format: "md" | "csv" | "json"): string {
+  if (!/^[A-Za-z0-9_-]+$/.test(runId)) throw new Error("invalid run_id");
   const items = queryItems(db, runId);
   const dir = join(dataDir(), "exports");
   mkdirSync(dir, { recursive: true });

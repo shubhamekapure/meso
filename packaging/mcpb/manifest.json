@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "meso",
   "display_name": "meso",
-  "version": "0.1.0",
+  "version": "0.1.8",
   "description": "Local MCP server for meso: run budgets, site memory, safety checks, results and monitors for local-web search in India.",
   "long_description": "meso's local server. Provides budgeting, polite HTTP fetching, a built-in browser tier (your installed Google Chrome on a dedicated meso profile, read-only), URL normalisation and verification, site cards, scam and PII checks, result storage and monitors. Data is stored locally in ~/.meso.",
   "author": {
@@ -63,7 +63,7 @@
     },
     {
       "name": "profile_set",
-      "description": "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language."
+      "description": "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_mode, browser_headful. Only set browser_headful when the user explicitly asks to watch the browser."
     },
     {
       "name": "http_fetch",
@@ -75,15 +75,19 @@
     },
     {
       "name": "browser_search_google",
-      "description": "Google search (first page only) via meso's Chrome. Returns organic results with real target URLs. Never solves CAPTCHAs."
+      "description": "Google search (first page only) via meso's Chrome (a user-initiated search; robots.txt does not apply). Returns organic results with real target URLs. Never solves CAPTCHAs."
     },
     {
       "name": "browser_login_window",
       "description": "Open a visible Chrome window on meso's profile so the user can log in themselves. Never types credentials."
     },
     {
+      "name": "browser_session_status",
+      "description": "Report which sites the meso Chrome profile looks logged in to (login-cookie names only, never values)."
+    },
+    {
       "name": "browser_close",
-      "description": "Close meso's Chrome instance (auto-closes after 5 minutes idle)."
+      "description": "Close meso's Chrome instance. Call it to finish logging in after browser_login_window (auto-closes after 5 minutes idle)."
     },
     {
       "name": "extract_jsonld",

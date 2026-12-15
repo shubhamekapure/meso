@@ -24166,8 +24166,8 @@ var init_NetworkManager = __esm({
         this.#platform = platform;
         await this.#applyToAllClients(this.#applyUserAgent.bind(this));
       }
-      async setAcceptLanguage(acceptLanguage) {
-        this.#acceptLanguage = acceptLanguage;
+      async setAcceptLanguage(acceptLanguage2) {
+        this.#acceptLanguage = acceptLanguage2;
         await this.#applyToAllClients(this.#applyUserAgent.bind(this));
       }
       async #applyUserAgent(client) {
@@ -41580,8 +41580,8 @@ var init_BrowsingContextImpl = __esm({
       async setScriptingEnabled(scriptingEnabled) {
         await Promise.all(this.#getAllRelatedCdpTargets().map(async (cdpTarget) => await cdpTarget.setScriptingEnabled(scriptingEnabled)));
       }
-      async setUserAgentAndAcceptLanguage(userAgent, acceptLanguage, clientHints) {
-        await Promise.all(this.#getAllRelatedCdpTargets().map(async (cdpTarget) => await cdpTarget.setUserAgentAndAcceptLanguage(userAgent, acceptLanguage, clientHints)));
+      async setUserAgentAndAcceptLanguage(userAgent, acceptLanguage2, clientHints) {
+        await Promise.all(this.#getAllRelatedCdpTargets().map(async (cdpTarget) => await cdpTarget.setUserAgentAndAcceptLanguage(userAgent, acceptLanguage2, clientHints)));
       }
       async setEmulatedNetworkConditions(networkConditions) {
         await Promise.all(this.#getAllRelatedCdpTargets().map(async (cdpTarget) => await cdpTarget.setEmulatedNetworkConditions(networkConditions)));
@@ -43870,7 +43870,7 @@ var init_CdpTarget = __esm({
           headers
         });
       }
-      async setUserAgentAndAcceptLanguage(userAgent, acceptLanguage, clientHints) {
+      async setUserAgentAndAcceptLanguage(userAgent, acceptLanguage2, clientHints) {
         const userAgentMetadata = clientHints ? {
           brands: clientHints.brands?.map((b2) => ({
             brand: b2.brand,
@@ -43889,7 +43889,7 @@ var init_CdpTarget = __esm({
         await this.cdpClient.sendCommand("Emulation.setUserAgentOverride", {
           // `userAgent` is required if `userAgentMetadata` is provided.
           userAgent: userAgent || (userAgentMetadata ? this.#defaultUserAgent : ""),
-          acceptLanguage: acceptLanguage ?? void 0,
+          acceptLanguage: acceptLanguage2 ?? void 0,
           // We need to provide the platform to enable platform emulation.
           // Note that the value might be different from the one expected by the
           // legacy `navigator.platform` (e.g. `Win32` vs `Windows`).
@@ -72945,9 +72945,9 @@ var asciiTabOrNewline = /[\t\n\r]/g;
 function stripTabAndNewline(value) {
   return value.replace(asciiTabOrNewline, "");
 }
-function urlHostnameOk(url2, hostname3) {
-  hostname3.lastIndex = 0;
-  return hostname3.test(url2.hostname);
+function urlHostnameOk(url2, hostname4) {
+  hostname4.lastIndex = 0;
+  return hostname4.test(url2.hostname);
 }
 function urlProtocolOk(url2, protocol) {
   protocol.lastIndex = 0;
@@ -99772,6 +99772,8 @@ function budgetCheck(db2, a2) {
   const depth = a2.kind === "site_query" ? 1 : a2.depth ?? 1;
   const deny = (reason) => ({ ok: true, allowed: false, reason, remaining: remaining(db2, a2.run_id, limits, a2.kind === "google_search" ? void 0 : domain2) });
   const u = usage(db2, a2.run_id);
+  if (a2.kind !== "google_search" && isGoogleSearchUrl(url2))
+    return deny("Google search URLs cannot be opened as pages; use browser_search_google (counts against google_searches)");
   if (a2.kind === "google_search") {
     const p = hasPagingParam(a2.url);
     if (p) return deny(`google_search is first page only (paging param '${p}' rejected)`);
@@ -99786,8 +99788,14 @@ function budgetCheck(db2, a2) {
     if ((s?.pages ?? 0) >= limits.pages_per_site) return deny(`pages_per_site limit reached for ${domain2} (${limits.pages_per_site})`);
     if (u.pages_per_run >= limits.pages_per_run) return deny(`pages_per_run limit reached (${limits.pages_per_run})`);
   }
-  db2.prepare("INSERT INTO budget_usage (run_id, kind, domain, url, depth, at) VALUES (?,?,?,?,?,?)").run(a2.run_id, a2.kind, a2.kind === "google_search" ? "google" : domain2, a2.url, a2.kind === "google_search" ? null : depth, now());
-  return { ok: true, allowed: true, remaining: remaining(db2, a2.run_id, limits, a2.kind === "google_search" ? void 0 : domain2) };
+  const ins = db2.prepare("INSERT INTO budget_usage (run_id, kind, domain, url, depth, at) VALUES (?,?,?,?,?,?)").run(a2.run_id, a2.kind, a2.kind === "google_search" ? "google" : domain2, a2.url, a2.kind === "google_search" ? null : depth, now());
+  return { ok: true, allowed: true, usage_id: Number(ins.lastInsertRowid), remaining: remaining(db2, a2.run_id, limits, a2.kind === "google_search" ? void 0 : domain2) };
+}
+function refundUsage(db2, id) {
+  if (id !== void 0) db2.prepare("DELETE FROM budget_usage WHERE id=?").run(id);
+}
+function isGoogleSearchUrl(url2) {
+  return /(^|\.)google\.[a-z.]+$/i.test(url2.hostname) && /^\/search\/?$/.test(url2.pathname);
 }
 function budgetStatus(db2, runId) {
   const limits = runLimits(db2, runId);
@@ -105337,10 +105345,13 @@ async function rawGet(url2) {
   }
 }
 async function httpFetch(db2, a2, keepHtml = false) {
-  const chk = budgetCheck(db2, { run_id: a2.run_id, kind: "page", url: a2.url, depth: a2.depth ?? 1 });
-  if (!chk.ok) return { error: { error: chk.error, message: chk.message } };
-  if (!chk.allowed) return { error: { error: "budget_denied", message: chk.reason ?? "denied" } };
-  const u = new URL(a2.url);
+  if (!runLimits(db2, a2.run_id)) return { error: { error: "unknown_run", message: `No run ${a2.run_id}` } };
+  let u;
+  try {
+    u = new URL(a2.url);
+  } catch {
+    return { error: { error: "bad_url", message: "Invalid URL" } };
+  }
   const domain2 = registrableDomain(u.hostname);
   const log = (o) => {
     db2.prepare("INSERT INTO fetch_log (run_id, domain, url, depth, status, blocked, at, tier) VALUES (?,?,?,?,?,?,?,?)").run(a2.run_id, domain2, a2.url, a2.depth ?? 1, o.status, o.blocked, o.fetched_at, "http");
@@ -105354,6 +105365,9 @@ async function httpFetch(db2, a2, keepHtml = false) {
     log(o);
     return { out: o };
   }
+  const chk = budgetCheck(db2, { run_id: a2.run_id, kind: "page", url: a2.url, depth: a2.depth ?? 1 });
+  if (!chk.ok) return { error: { error: chk.error, message: chk.message } };
+  if (!chk.allowed) return { error: { error: "budget_denied", message: chk.reason ?? "denied" } };
   await throttle(domain2);
   const r = await rawGet(a2.url);
   if (r.timeout || r.network) {
@@ -105383,8 +105397,8 @@ async function httpFetch(db2, a2, keepHtml = false) {
 }
 
 // src/browser.ts
-import { existsSync as existsSync4, mkdtempSync } from "node:fs";
-import { tmpdir as tmpdir2 } from "node:os";
+import { existsSync as existsSync4, lstatSync, mkdtempSync, readlinkSync, rmSync as rmSync2 } from "node:fs";
+import { hostname as hostname3, tmpdir as tmpdir2 } from "node:os";
 import { join as join6 } from "node:path";
 var NAV_TIMEOUT_MS = 3e4;
 var IDLE_MS = 5 * 6e4;
@@ -105406,8 +105420,12 @@ var profileDir = () => join6(dataDir(), "chrome-profile");
 var browser = null;
 var browserHeadful = false;
 var browserTemp = false;
+var browserTempDir = null;
 var launching = null;
+var launchingHeadful = false;
 var idleTimer = null;
+var browserLang = "en";
+var launcher = (h, s) => launch3(h, s);
 function armIdle(ms = IDLE_MS) {
   if (idleTimer) clearTimeout(idleTimer);
   idleTimer = setTimeout(() => {
@@ -105415,26 +105433,59 @@ function armIdle(ms = IDLE_MS) {
   }, ms);
   idleTimer.unref?.();
 }
+function rmTemp(dir) {
+  if (!dir) return;
+  try {
+    rmSync2(dir, { recursive: true, force: true });
+  } catch {
+  }
+}
 async function closeBrowser() {
   if (idleTimer) {
     clearTimeout(idleTimer);
     idleTimer = null;
   }
-  const b2 = browser;
+  const b2 = browser, tmp = browserTempDir;
   browser = null;
   launching = null;
-  if (!b2) return false;
+  browserTempDir = null;
+  browserTemp = false;
+  if (!b2) {
+    rmTemp(tmp);
+    return false;
+  }
   try {
     await b2.close();
   } catch {
   }
+  rmTemp(tmp);
   return true;
 }
 var PROFILE_LOCKED_MSG = "meso personal browser mode needs the main meso Chrome profile, but it is in use: close the other meso session or the visible login window, then retry.";
 function browserMode(db2) {
   return getProfile(db2, "browser_mode") === "personal" ? "personal" : "standard";
 }
-var LOGIN_OPEN_MSG = "login_window_open: the meso login window is still open. Finish logging in, close that window, then retry.";
+var LOGIN_OPEN_MSG = "login_window_open: the meso login window is still open. Finish logging in, then call browser_close (or close the window), then retry.";
+function profileLocked(dir) {
+  const lock = join6(dir, "SingletonLock");
+  try {
+    lstatSync(lock);
+  } catch {
+    return false;
+  }
+  try {
+    const m = /^(.*)-(\d+)$/.exec(readlinkSync(lock));
+    if (m && m[1] === hostname3()) {
+      try {
+        process.kill(Number(m[2]), 0);
+      } catch (e) {
+        if (e?.code === "ESRCH") return false;
+      }
+    }
+  } catch {
+  }
+  return true;
+}
 async function launch3(headful, strict = false) {
   const exe = chromePath();
   if (!exe) throw new Error("Google Chrome not found. Install Chrome or set MESO_CHROME_PATH.");
@@ -105445,47 +105496,85 @@ async function launch3(headful, strict = false) {
     userDataDir: dir,
     defaultViewport: headful ? null : { width: 1366, height: 900 },
     ignoreDefaultArgs: ["--enable-automation"],
-    args: ["--no-first-run", "--no-default-browser-check", "--disable-blink-features=AutomationControlled", "--lang=en-IN", ...headful ? [] : ["--hide-scrollbars"]]
+    args: ["--no-first-run", "--no-default-browser-check", "--disable-blink-features=AutomationControlled", `--lang=${browserLang}`, ...headful ? [] : ["--hide-scrollbars"]]
   });
   const pp = puppeteer2.default ?? puppeteer2;
-  let b2, temp = false;
-  try {
-    b2 = await pp.launch(opts(profileDir()));
-  } catch (e) {
-    if (strict) throw new Error(PROFILE_LOCKED_MSG + ` (${String(e.message).slice(0, 100)})`);
+  let b2, temp = false, tmpDir;
+  const useTemp = async (why) => {
     temp = true;
-    const tmp = mkdtempSync(join6(tmpdir2(), "meso-chrome-"));
-    process.stderr.write(`meso: main Chrome profile unavailable (${String(e.message).slice(0, 120)}); using temporary profile ${tmp}
+    tmpDir = mkdtempSync(join6(tmpdir2(), "meso-chrome-"));
+    process.stderr.write(`meso: main Chrome profile unavailable (${why.slice(0, 120)}); using temporary profile ${tmpDir}
 `);
-    b2 = await pp.launch(opts(tmp));
+    b2 = await pp.launch(opts(tmpDir));
+  };
+  if (profileLocked(profileDir())) {
+    if (strict) throw new Error(PROFILE_LOCKED_MSG + " (profile lock present)");
+    await useTemp("profile lock present");
+  } else {
+    try {
+      b2 = await pp.launch(opts(profileDir()));
+    } catch (e) {
+      if (strict) throw new Error(PROFILE_LOCKED_MSG + ` (${String(e.message).slice(0, 100)})`);
+      await useTemp(String(e.message));
+    }
   }
+  const myTmp = tmpDir;
   b2.on("disconnected", () => {
     if (browser === b2) {
       browser = null;
       launching = null;
+      browserTempDir = null;
+      browserTemp = false;
     }
+    rmTemp(myTmp ?? null);
   });
-  return { b: b2, temp };
+  return { b: b2, temp, tmpDir };
+}
+async function openPageCount(b2) {
+  try {
+    return (await b2.pages()).filter((p) => {
+      try {
+        return p.url() !== "about:blank";
+      } catch {
+        return true;
+      }
+    }).length;
+  } catch {
+    return 1;
+  }
 }
 async function getBrowser(headful, force = false, strict = false) {
-  if (browser && browser.connected !== false) {
-    const okProfile = !(strict && browserTemp);
-    if (okProfile && browserHeadful === headful) return browser;
-    if (browserHeadful && !headful && !force) throw new Error(LOGIN_OPEN_MSG);
-    await closeBrowser();
-  }
-  if (!launching) {
-    launching = launch3(headful, strict).then(({ b: b2, temp }) => {
+  for (; ; ) {
+    if (launching) {
+      const sameMode = launchingHeadful === headful;
+      try {
+        await launching;
+      } catch (e) {
+        if (sameMode) throw e;
+      }
+      continue;
+    }
+    if (browser && browser.connected !== false) {
+      const okProfile = !(strict && browserTemp);
+      if (okProfile && browserHeadful === headful) return browser;
+      if (browserHeadful && !headful && !force && await openPageCount(browser) > 0) throw new Error(LOGIN_OPEN_MSG);
+      await closeBrowser();
+      continue;
+    }
+    browser = null;
+    launchingHeadful = headful;
+    const p = launcher(headful, strict).then(({ b: b2, temp, tmpDir }) => {
       browser = b2;
       browserHeadful = headful;
       browserTemp = temp;
+      browserTempDir = tmpDir ?? null;
       return b2;
-    }, (e) => {
-      launching = null;
-      throw e;
+    }).finally(() => {
+      if (launching === p) launching = null;
     });
+    launching = p;
+    return p;
   }
-  return launching;
 }
 function wantHeadful(db2) {
   return process.env.MESO_HEADFUL === "1" || getProfile(db2, "browser_headful") === true;
@@ -105493,10 +105582,22 @@ function wantHeadful(db2) {
 function wantHeadfulFor(db2, _mode) {
   return wantHeadful(db2);
 }
-function makeChromeLoader(headful, personal = false) {
+function profileLang(db2) {
+  const l = getProfile(db2, "language");
+  return typeof l === "string" && /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(l) ? l : "en";
+}
+function acceptLanguage(lang) {
+  const base = lang.split("-")[0];
+  const parts = [lang];
+  if (base !== lang) parts.push(base);
+  if (base !== "en") parts.push("en");
+  return parts.map((x2, i) => i ? `${x2};q=${(1 - i * 0.1).toFixed(1)}` : x2).join(",");
+}
+function makeChromeLoader(headful, personal = false, lang = "en") {
   return async (url2, { wait_for, scrolls }) => {
     let page;
     try {
+      browserLang = lang;
       const b2 = await getBrowser(headful, false, personal);
       armIdle(browserHeadful && !headful ? LOGIN_IDLE_MS : IDLE_MS);
       page = await b2.newPage();
@@ -105505,7 +105606,7 @@ function makeChromeLoader(headful, personal = false) {
         });
       });
       const ua = (await b2.userAgent()).replace(/HeadlessChrome/g, "Chrome");
-      await page.setUserAgent(ua, { acceptLanguage: "en-IN,en;q=0.9" }).catch(() => page.setUserAgent(ua));
+      await page.setUserAgent(ua, { acceptLanguage: acceptLanguage(lang) }).catch(() => page.setUserAgent(ua));
       let status = 0;
       try {
         const resp = await page.goto(url2, { waitUntil: wait_for === "networkidle" ? "networkidle2" : "load", timeout: NAV_TIMEOUT_MS });
@@ -105579,9 +105680,7 @@ async function browserOpen(db2, a2, loader, opts = {}) {
   if (!/^https?:$/.test(u.protocol)) return { error: { error: "bad_url", message: "Only http(s) URLs" } };
   const kind = a2.kind ?? "page";
   const depth = a2.depth ?? 1;
-  const chk = budgetCheck(db2, { run_id: a2.run_id, kind, url: a2.url, depth });
-  if (!chk.ok) return { error: { error: chk.error, message: chk.message } };
-  if (!chk.allowed) return { error: { error: "budget_denied", message: chk.reason ?? "denied" } };
+  if (!runLimits(db2, a2.run_id)) return { error: { error: "unknown_run", message: `No run ${a2.run_id}` } };
   const domain2 = registrableDomain(u.hostname);
   const mode = browserMode(db2);
   const log = (o) => {
@@ -105595,7 +105694,7 @@ async function browserOpen(db2, a2, loader, opts = {}) {
   };
   if (!loader) {
     if (!chromePath()) return { error: { error: "chrome_not_found", message: "Google Chrome not found. Install Chrome or set MESO_CHROME_PATH." } };
-    loader = makeChromeLoader(wantHeadfulFor(db2, mode), mode === "personal");
+    loader = makeChromeLoader(wantHeadfulFor(db2, mode), mode === "personal", profileLang(db2));
   }
   if (mode !== "personal" && (!opts.skipThrottle || opts.robots)) {
     const rules = await (opts.robots ?? robotsFor)(u.origin);
@@ -105607,6 +105706,10 @@ async function browserOpen(db2, a2, loader, opts = {}) {
       return { out: o };
     }
   }
+  const chk = budgetCheck(db2, { run_id: a2.run_id, kind, url: a2.url, depth });
+  if (!chk.ok) return { error: { error: chk.error, message: chk.message } };
+  if (!chk.allowed) return { error: { error: "budget_denied", message: chk.reason ?? "denied" } };
+  const usageId = chk.usage_id;
   if (!opts.skipThrottle) await throttle(domain2);
   const scrolls = Math.max(0, Math.min(3, Math.floor(a2.scrolls ?? 0)));
   let r;
@@ -105614,7 +105717,11 @@ async function browserOpen(db2, a2, loader, opts = {}) {
     r = await loader(a2.url, { wait_for: a2.wait_for ?? "load", scrolls });
   } catch (e) {
     const l = lockedErr(e);
-    if (l) return l;
+    if (l) {
+      refundUsage(db2, usageId);
+      return l;
+    }
+    refundUsage(db2, usageId);
     throw e;
   }
   if (r.timeout || r.network) {
@@ -105744,21 +105851,43 @@ function classifyGoogle(finalUrl, html, resultCount) {
   if (/^consent\./.test(host) || /before you continue to google|consent\.google\.com\/(save|m)/.test(lower)) return resultCount ? "ok" : "consent";
   return resultCount ? "ok" : "no_results";
 }
+function googleLocale(db2, runId) {
+  const cc = (v2) => typeof v2 === "string" && /^[A-Za-z]{2}$/.test(v2.trim()) ? v2.trim().toLowerCase() : null;
+  let gl = null;
+  try {
+    const r = db2.prepare("SELECT location FROM runs WHERE id=?").get(runId);
+    if (r?.location) gl = cc(JSON.parse(r.location)?.country);
+  } catch {
+  }
+  gl ??= cc(getProfile(db2, "country"));
+  if (!gl) {
+    try {
+      const row = db2.prepare("SELECT data FROM location_cache WHERE key='ip'").get();
+      if (row) gl = cc(JSON.parse(row.data)?.country);
+    } catch {
+    }
+  }
+  return { gl, hl: profileLang(db2).split("-")[0] };
+}
 async function browserSearchGoogle(db2, a2, loader, resolver) {
   const mode = browserMode(db2);
-  const url2 = `https://www.google.com/search?q=${encodeURIComponent(a2.query)}&gl=in&hl=en-IN`;
+  if (!runLimits(db2, a2.run_id)) return { error: { error: "unknown_run", message: `No run ${a2.run_id}` } };
+  const { gl, hl } = googleLocale(db2, a2.run_id);
+  const url2 = `https://www.google.com/search?q=${encodeURIComponent(a2.query)}${gl ? `&gl=${gl}` : ""}&hl=${hl}`;
+  if (!loader) {
+    if (!chromePath()) return { error: { error: "chrome_not_found", message: "Google Chrome not found. Install Chrome or set MESO_CHROME_PATH." } };
+    loader = makeChromeLoader(wantHeadfulFor(db2, mode), mode === "personal", profileLang(db2));
+  }
   const chk = budgetCheck(db2, { run_id: a2.run_id, kind: "google_search", url: url2 });
   if (!chk.ok) return { error: { error: chk.error, message: chk.message } };
   if (!chk.allowed) return { error: { error: "budget_denied", message: chk.reason ?? "denied" } };
-  if (!loader) {
-    if (!chromePath()) return { error: { error: "chrome_not_found", message: "Google Chrome not found. Install Chrome or set MESO_CHROME_PATH." } };
-    loader = makeChromeLoader(wantHeadfulFor(db2, mode), mode === "personal");
-  }
+  const usageId = chk.usage_id;
   await throttle("google.com");
   let r;
   try {
     r = await loader(url2, { wait_for: "load", scrolls: 0 });
   } catch (e) {
+    refundUsage(db2, usageId);
     const l = lockedErr(e);
     if (l) return l;
     throw e;
@@ -106010,6 +106139,7 @@ var csvCell = (v2) => {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 function exportRun(db2, runId, format3) {
+  if (!/^[A-Za-z0-9_-]+$/.test(runId)) throw new Error("invalid run_id");
   const items = queryItems(db2, runId);
   const dir = join7(dataDir(), "exports");
   mkdirSync2(dir, { recursive: true });
@@ -106395,7 +106525,8 @@ function sourcePack(input3) {
     } else if (f.key === "facebook") addM(facebookSource(forcedWhy, q2, city, intent, notes, country));
     else if (f.key.startsWith("site:")) {
       const d = f.key.slice(5);
-      addM(SITES[d] ? site(d, forcedWhy, q2, city) : { domain: d, why: forcedWhy, login_likely: false, urls: [`https://www.google.com/search?q=${enc(`site:${d} ${q2}`)}`] });
+      addM(SITES[d] ? site(d, forcedWhy, q2, city) : { domain: d, why: forcedWhy, login_likely: false, urls: [`https://${d}/`] });
+      if (!SITES[d]) notes.push(`No search template for ${d}: open its home page and use the site's own search, or run browser_search_google with "site:${d} ${q2}" (counts against google_searches).`);
     } else if (f.key === "x.com") addM(xSource(forcedWhy, q2, city));
     else addM(site(f.key, forcedWhy, q2, city));
   }
@@ -106949,10 +107080,17 @@ function categoryCheck(text) {
 // src/server.ts
 var PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language", "browser_headful", "browser_mode"];
 var PROFILE_DEFAULTS = { browser_mode: "standard", radius_km: 10, currency: "INR", language: "en-IN" };
+function textHasPrice(text, price) {
+  const re2 = /(?<!\d[.,]?)(\d{1,3}(?:,\d{2,3})+|\d+)(\.\d+)?(?![.,]?\d)/g;
+  for (const m of text.matchAll(re2)) {
+    if (Math.abs(Number(m[1].replace(/,/g, "") + (m[2] ?? "")) - price) < 0.01) return true;
+  }
+  return false;
+}
 var reply = (o) => ({ content: [{ type: "text", text: JSON.stringify(o) }] });
 var fail = (error62, message) => reply({ ok: false, error: error62, message });
 function createServer(db2) {
-  const server = new McpServer({ name: "meso", version: "0.1.0" });
+  const server = new McpServer({ name: "meso", version: "0.1.8" });
   const tool = (name, description, shape, fn) => server.tool(name, description, shape, async (a2) => {
     try {
       return reply(await fn(a2));
@@ -107057,7 +107195,7 @@ function createServer(db2) {
   });
   tool(
     "profile_set",
-    'Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_headful, browser_mode ("standard"|"personal").',
+    'Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_headful, browser_mode ("standard"|"personal"). Only set browser_headful when the user explicitly asks to watch the browser; it makes background browsing show a Chrome window.',
     { key: external_exports.string(), value: external_exports.any() },
     ({ key, value }) => {
       if (!PROFILE_KEYS.includes(key)) return { ok: false, error: "bad_key", message: `Allowed keys: ${PROFILE_KEYS.join(", ")}` };
@@ -107101,7 +107239,7 @@ function createServer(db2) {
   );
   tool(
     "browser_search_google",
-    "Google search (first page only) via meso's Chrome. Returns organic results with real target URLs. Never solves CAPTCHAs.",
+    "Google search (first page only) via meso's Chrome; a user-initiated search, so robots.txt does not apply. Returns organic results with real target URLs. Never solves CAPTCHAs.",
     { run_id: external_exports.string(), query: external_exports.string() },
     async (a2) => {
       const r = await browserSearchGoogle(db2, a2);
@@ -107126,7 +107264,7 @@ function createServer(db2) {
     { domains: external_exports.array(external_exports.string()).optional() },
     ({ domains }) => browserSessionStatus(db2, domains)
   );
-  tool("browser_close", "Close meso's Chrome instance (it also closes itself after 5 minutes idle).", {}, async () => ({ ok: true, closed: await closeBrowser() }));
+  tool("browser_close", "Close meso's Chrome instance. Call it to finish logging in after browser_login_window (it also closes itself after 5 minutes idle, 30 for the login window).", {}, async () => ({ ok: true, closed: await closeBrowser() }));
   tool(
     "extract_jsonld",
     "Extract normalized Product/Offer/Event/Place/ItemList objects from HTML or a URL.",
@@ -107166,7 +107304,7 @@ function createServer(db2) {
         const offers = normalizeJsonLd(o.jsonld).flatMap((n) => n.type === "Product" ? n.offers ?? [] : n.type === "Offer" ? [n] : []);
         const cur = expect.currency?.toUpperCase();
         let ok = offers.some((f) => typeof f.price === "number" && Math.abs(f.price - expect.price) < 0.01 && (!cur || !f.currency || f.currency.toUpperCase() === cur));
-        if (!ok && !offers.length) ok = new RegExp(`(?<![\\d.])${expect.price.toLocaleString("en-IN").replace(/[.,]/g, "[.,]?")}(?![\\d])`).test(o.text) || o.text.replace(/,/g, "").includes(String(expect.price));
+        if (!ok && !offers.length) ok = textHasPrice(o.text, expect.price);
         matches.price = ok;
       }
       return { ok: true, status: o.status, final_url: o.final_url, blocked: o.blocked, matches, checked_at: o.fetched_at };

@@ -8,7 +8,7 @@
       "name": "meso",
       "source": "./",
       "description": "Budgeted, verified local-web search for India with scam and privacy checks.",
-      "version": "0.1.0"
+      "version": "0.1.8"
     }
   ],
   "metadata": {
