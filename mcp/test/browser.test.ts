@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { openDb } from "../src/db.js";
 import { DEFAULT_LIMITS } from "../src/budget.js";
-import { browserOpen, browserSearchGoogle, browserSessionStatus, classifyBrowserPage, classifyGoogle, parseGoogleSerp, resolveSerp, unwrapGoogleUrl, type PageLoader } from "../src/browser.js";
+import { browserOpen, browserSearchGoogle, browserSessionStatus, wantHeadfulFor, classifyBrowserPage, classifyGoogle, parseGoogleSerp, resolveSerp, unwrapGoogleUrl, type PageLoader } from "../src/browser.js";
 import { suggestBrowser } from "../src/fetch.js";
 
 const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
@@ -209,5 +209,16 @@ describe("browser_session_status cookie detection", () => {
     const r: any = await browserSessionStatus(db, ["reddit.com"], async () => [{ name: "token_v2", domain: ".reddit.com", value: "SECRET" } as any]);
     expect(r.sessions).toEqual([{ domain: "reddit.com", logged_in: true, evidence: ["token_v2"] }]);
     expect(JSON.stringify(r)).not.toContain("SECRET");
+  });
+});
+
+describe("focus safety", () => {
+  it("personal mode browses headless (never pulls the user out of Claude) unless browser_headful is explicitly true", () => {
+    const db = openDb(":memory:");
+    const set = (k: string, v: unknown) => db.prepare("INSERT OR REPLACE INTO profile (key, value) VALUES (?, ?)").run(k, JSON.stringify(v));
+    set("browser_mode", "personal");
+    expect(wantHeadfulFor(db, "personal")).toBe(false);
+    set("browser_headful", true);
+    expect(wantHeadfulFor(db, "personal")).toBe(true);
   });
 });

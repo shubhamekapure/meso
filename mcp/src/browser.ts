@@ -58,6 +58,8 @@ export const PROFILE_LOCKED_MSG = "meso personal browser mode needs the main mes
 export type BrowserMode = "standard" | "personal";
 export function browserMode(db: DB): BrowserMode { return getProfile(db, "browser_mode") === "personal" ? "personal" : "standard"; }
 
+export const LOGIN_OPEN_MSG = "login_window_open: the meso login window is still open. Finish logging in, close that window, then retry.";
+
 async function launch(headful: boolean, strict = false): Promise<{ b: any; temp: boolean }> {
   const exe = chromePath();
   if (!exe) throw new Error("Google Chrome not found. Install Chrome or set MESO_CHROME_PATH.");
@@ -65,7 +67,7 @@ async function launch(headful: boolean, strict = false): Promise<{ b: any; temp:
   const opts = (dir: string) => ({
     executablePath: exe, headless: !headful, userDataDir: dir, defaultViewport: headful ? null : { width: 1366, height: 900 },
     ignoreDefaultArgs: ["--enable-automation"],
-    args: ["--no-first-run", ...(headful && strict ? ["--start-minimized"] : []), "--no-default-browser-check", "--disable-blink-features=AutomationControlled", "--lang=en-IN", ...(headful ? [] : ["--hide-scrollbars"])],
+    args: ["--no-first-run", "--no-default-browser-check", "--disable-blink-features=AutomationControlled", "--lang=en-IN", ...(headful ? [] : ["--hide-scrollbars"])],
   });
   const pp = puppeteer.default ?? puppeteer;
   let b: any, temp = false;
@@ -85,9 +87,12 @@ async function launch(headful: boolean, strict = false): Promise<{ b: any; temp:
 
 async function getBrowser(headful: boolean, force = false, strict = false) {
   if (browser && browser.connected !== false) {
-    // Strict (personal) mode must not run on a throwaway profile; a visible window may serve headless requests too.
+    // Strict (personal) mode must not run on a throwaway profile.
     const okProfile = !(strict && browserTemp);
-    if (okProfile && (browserHeadful === headful || (browserHeadful && !force))) return browser;
+    if (okProfile && browserHeadful === headful) return browser;
+    // Never open background tabs in a visible window (that would pull the user out of Claude), and never
+    // kill a login window the user may still be using.
+    if (browserHeadful && !headful && !force) throw new Error(LOGIN_OPEN_MSG);
     await closeBrowser();
   }
   if (!launching) {
@@ -100,9 +105,9 @@ export function wantHeadful(db: DB): boolean {
   return process.env.MESO_HEADFUL === "1" || getProfile(db, "browser_headful") === true;
 }
 
-/** Personal mode defaults to a visible (minimised) window unless browser_headful is explicitly false. */
-export function wantHeadfulFor(db: DB, mode: BrowserMode): boolean {
-  if (mode === "personal") return process.env.MESO_HEADFUL === "1" || getProfile(db, "browser_headful") !== false;
+/** Background browsing never takes focus from Claude: both modes run headless (new headless Chrome, same
+ *  persistent profile, so logins from browser_login_window apply). A visible window only when explicitly asked. */
+export function wantHeadfulFor(db: DB, _mode: BrowserMode): boolean {
   return wantHeadful(db);
 }
 
@@ -136,7 +141,7 @@ export function makeChromeLoader(headful: boolean, personal = false): PageLoader
       const html: string = await page.content();
       return { status, final_url: page.url() || url, html: html.slice(0, 3_000_000) };
     } catch (e: any) {
-      if (/Google Chrome not found|meso personal browser mode needs/.test(String(e?.message))) throw e;
+      if (/Google Chrome not found|meso personal browser mode needs|login_window_open/.test(String(e?.message))) throw e;
       return { status: 0, final_url: url, html: "", network: true };
     } finally {
       try { await page?.close(); } catch { /* ignore */ }
@@ -177,7 +182,12 @@ export interface OpenArgs {
 }
 
 export interface OpenOpts { skipThrottle?: boolean; robots?: (origin: string) => Promise<RobotRule[]> }
-const lockedErr = (e: any) => /meso personal browser mode needs/.test(String(e?.message)) ? { error: { error: "profile_locked", message: String(e.message) } } : null;
+const lockedErr = (e: any) => {
+  const m = String(e?.message);
+  if (/meso personal browser mode needs/.test(m)) return { error: { error: "profile_locked", message: m } };
+  if (/login_window_open/.test(m)) return { error: { error: "login_window_open", message: m } };
+  return null;
+};
 
 export async function browserOpen(db: DB, a: OpenArgs, loader?: PageLoader, opts: OpenOpts = {}):
   Promise<{ error: { error: string; message: string } } | { out: FetchOut }> {
@@ -384,7 +394,8 @@ export async function browserSessionStatus(db: DB, domains?: string[], getCookie
     if (getCookies) cookies = await getCookies();
     else {
       if (!chromePath()) return { ok: false, error: "chrome_not_found", message: "Google Chrome not found. Install Chrome or set MESO_CHROME_PATH." };
-      const b = await getBrowser(wantHeadfulFor(db, browserMode(db)), false, true);
+      // Read cookies from whatever meso browser is already open (including the login window); else start headless.
+      const b = browser && browser.connected !== false && !browserTemp ? browser : await getBrowser(false, false, true);
       armIdle(browserHeadful ? LOGIN_IDLE_MS : IDLE_MS);
       cookies = typeof b.cookies === "function" ? await b.cookies() : await (async () => { const p = await b.newPage(); try { return await p.cookies(); } finally { await p.close().catch(() => {}); } })();
     }

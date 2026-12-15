@@ -105434,6 +105434,7 @@ var PROFILE_LOCKED_MSG = "meso personal browser mode needs the main meso Chrome 
 function browserMode(db2) {
   return getProfile(db2, "browser_mode") === "personal" ? "personal" : "standard";
 }
+var LOGIN_OPEN_MSG = "login_window_open: the meso login window is still open. Finish logging in, close that window, then retry.";
 async function launch3(headful, strict = false) {
   const exe = chromePath();
   if (!exe) throw new Error("Google Chrome not found. Install Chrome or set MESO_CHROME_PATH.");
@@ -105444,7 +105445,7 @@ async function launch3(headful, strict = false) {
     userDataDir: dir,
     defaultViewport: headful ? null : { width: 1366, height: 900 },
     ignoreDefaultArgs: ["--enable-automation"],
-    args: ["--no-first-run", ...headful && strict ? ["--start-minimized"] : [], "--no-default-browser-check", "--disable-blink-features=AutomationControlled", "--lang=en-IN", ...headful ? [] : ["--hide-scrollbars"]]
+    args: ["--no-first-run", "--no-default-browser-check", "--disable-blink-features=AutomationControlled", "--lang=en-IN", ...headful ? [] : ["--hide-scrollbars"]]
   });
   const pp = puppeteer2.default ?? puppeteer2;
   let b2, temp = false;
@@ -105469,7 +105470,8 @@ async function launch3(headful, strict = false) {
 async function getBrowser(headful, force = false, strict = false) {
   if (browser && browser.connected !== false) {
     const okProfile = !(strict && browserTemp);
-    if (okProfile && (browserHeadful === headful || browserHeadful && !force)) return browser;
+    if (okProfile && browserHeadful === headful) return browser;
+    if (browserHeadful && !headful && !force) throw new Error(LOGIN_OPEN_MSG);
     await closeBrowser();
   }
   if (!launching) {
@@ -105488,8 +105490,7 @@ async function getBrowser(headful, force = false, strict = false) {
 function wantHeadful(db2) {
   return process.env.MESO_HEADFUL === "1" || getProfile(db2, "browser_headful") === true;
 }
-function wantHeadfulFor(db2, mode) {
-  if (mode === "personal") return process.env.MESO_HEADFUL === "1" || getProfile(db2, "browser_headful") !== false;
+function wantHeadfulFor(db2, _mode) {
   return wantHeadful(db2);
 }
 function makeChromeLoader(headful, personal = false) {
@@ -105524,7 +105525,7 @@ function makeChromeLoader(headful, personal = false) {
       const html = await page.content();
       return { status, final_url: page.url() || url2, html: html.slice(0, 3e6) };
     } catch (e) {
-      if (/Google Chrome not found|meso personal browser mode needs/.test(String(e?.message))) throw e;
+      if (/Google Chrome not found|meso personal browser mode needs|login_window_open/.test(String(e?.message))) throw e;
       return { status: 0, final_url: url2, html: "", network: true };
     } finally {
       try {
@@ -105562,7 +105563,12 @@ function classifyBrowserPage(status, html, finalUrl, requestedUrl, page) {
   if (/(you must log in|log in to continue|sign in to continue|log in to see|login to view)/.test(head) && page.text.length < 2500) return "login_wall";
   return null;
 }
-var lockedErr = (e) => /meso personal browser mode needs/.test(String(e?.message)) ? { error: { error: "profile_locked", message: String(e.message) } } : null;
+var lockedErr = (e) => {
+  const m = String(e?.message);
+  if (/meso personal browser mode needs/.test(m)) return { error: { error: "profile_locked", message: m } };
+  if (/login_window_open/.test(m)) return { error: { error: "login_window_open", message: m } };
+  return null;
+};
 async function browserOpen(db2, a2, loader, opts = {}) {
   let u;
   try {
@@ -105800,7 +105806,7 @@ async function browserSessionStatus(db2, domains, getCookies) {
     if (getCookies) cookies = await getCookies();
     else {
       if (!chromePath()) return { ok: false, error: "chrome_not_found", message: "Google Chrome not found. Install Chrome or set MESO_CHROME_PATH." };
-      const b2 = await getBrowser(wantHeadfulFor(db2, browserMode(db2)), false, true);
+      const b2 = browser && browser.connected !== false && !browserTemp ? browser : await getBrowser(false, false, true);
       armIdle(browserHeadful ? LOGIN_IDLE_MS : IDLE_MS);
       cookies = typeof b2.cookies === "function" ? await b2.cookies() : await (async () => {
         const p = await b2.newPage();
