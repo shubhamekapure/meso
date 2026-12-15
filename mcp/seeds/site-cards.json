@@ -1,0 +1,1337 @@
+[
+  {
+    "domain": "amazon.in",
+    "name": "Amazon India",
+    "categories": [
+      "shopping",
+      "electronics"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.amazon.in/s?k={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Good for price checks on in-stock items. Plain HTTP returns a bot page (fetch-matrix), so use the browser. Sponsored results sit at the top; check seller and delivery pin code.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0,
+    "last_verified": "2026-12-15"
+  },
+  {
+    "domain": "flipkart.com",
+    "name": "Flipkart",
+    "categories": [
+      "shopping",
+      "electronics",
+      "fashion",
+      "marketplace"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.flipkart.com/search?q={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Large catalogue across electronics and fashion. Keep the pid param in product URLs (url_normalize keeps it). Sponsored results first; check seller rating. No response to plain HTTP in fetch-matrix (unverified).",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "myntra.com",
+    "name": "Myntra",
+    "categories": [
+      "fashion"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "http-partial",
+    "search_url_template": "https://www.myntra.com/{q}",
+    "data_locations": [
+      "jsonld:ItemList"
+    ],
+    "login_required": false,
+    "notes": "Listing pages expose JSON-LD ItemList only (no offers or sizes); use the browser for product price and size. Sponsored tiles can lead listings.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0,
+    "last_verified": "2026-12-15"
+  },
+  {
+    "domain": "ajio.com",
+    "name": "AJIO",
+    "categories": [
+      "fashion",
+      "shopping"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.ajio.com/search/?text={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Multi-brand fashion with frequent sale pages. Prices and sizes need the browser. Search URL pattern unverified. No response to plain HTTP in fetch-matrix (unverified).",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "meesho.com",
+    "name": "Meesho",
+    "categories": [
+      "marketplace",
+      "fashion",
+      "shopping"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.meesho.com/search?q={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Low-price reseller marketplace. Check seller rating, return policy and delivery time; quality varies. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "thesouledstore.com",
+    "name": "The Souled Store",
+    "categories": [
+      "fashion"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Indian D2C apparel brand (graphic tees). Own stock only, not multi-brand. Check size chart and return policy. No response to plain HTTP in fetch-matrix (unverified).",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "bewakoof.com",
+    "name": "Bewakoof",
+    "categories": [
+      "fashion"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "D2C streetwear brand. Plain HTTP returns 403 (fetch-matrix), so browser only. Frequent sale banners and sponsored tiles.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0,
+    "last_verified": "2026-12-15"
+  },
+  {
+    "domain": "redwolf.in",
+    "name": "RedWolf",
+    "categories": [
+      "fashion"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Indian D2C streetwear brand. Own stock only, not a multi-brand search. No response to plain HTTP in fetch-matrix (unverified).",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "nykaafashion.com",
+    "name": "Nykaa Fashion",
+    "categories": [
+      "fashion",
+      "shopping"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.nykaafashion.com/search/result/?q={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Multi-brand fashion from Nykaa. Sale badges and sponsored placements; check return policy. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "tatacliq.com",
+    "name": "Tata CLiQ",
+    "categories": [
+      "fashion",
+      "electronics",
+      "shopping"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.tatacliq.com/search/?searchCategory=all&text={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Multi-brand retailer (fashion, electronics, jewellery). Some items are marketplace sellers, not Tata; check seller of record. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "croma.com",
+    "name": "Croma",
+    "categories": [
+      "electronics"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.croma.com/searchB?q={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Official electronics retailer with store pickup. Stock and price can differ by city and store from the online price. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "reliancedigital.in",
+    "name": "Reliance Digital",
+    "categories": [
+      "electronics"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.reliancedigital.in/search?q={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Official electronics retailer with store pickup and EMI options. EMI and checkout are user actions only. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "google.com",
+    "name": "Google Search (Shopping and Maps)",
+    "categories": [
+      "shopping",
+      "local-directory"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "http-partial",
+    "search_url_template": "https://www.google.com/search?q={q}&gl=in&hl=en-IN",
+    "login_required": false,
+    "notes": "SERP for Shopping and Maps results; first page only. High block risk at volume, so prefer the browser for live results. Sponsored ads at the top; use the Shopping tab for price comparison.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0,
+    "last_verified": "2026-12-15"
+  },
+  {
+    "domain": "district.in",
+    "name": "District",
+    "categories": [
+      "events",
+      "nightlife"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "http",
+    "data_locations": [
+      "jsonld:Event"
+    ],
+    "login_required": false,
+    "notes": "Ticketing platform for concerts, comedy and nightlife. Plain HTTP gives JSON-LD Event with offers and availability (fetch-matrix). Check the city on each event page.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0,
+    "last_verified": "2026-12-15"
+  },
+  {
+    "domain": "allevents.in",
+    "name": "AllEvents",
+    "categories": [
+      "events"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "http",
+    "search_url_template": "https://allevents.in/{city}/all?q={q}",
+    "data_locations": [
+      "jsonld:Event"
+    ],
+    "login_required": false,
+    "notes": "Event aggregator. Plain HTTP gives JSON-LD Event (this-weekend page verified in fetch-matrix). Many listings repeat or are stale; check date and organiser. Search URL pattern unverified.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0,
+    "last_verified": "2026-12-15"
+  },
+  {
+    "domain": "lu.ma",
+    "name": "Luma",
+    "categories": [
+      "events",
+      "networking"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Tech, startup and community events; many are free with RSVP. RSVP is a user action only, never register for the user. No response to plain HTTP in fetch-matrix (unverified).",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "meetup.com",
+    "name": "Meetup",
+    "categories": [
+      "networking",
+      "events",
+      "community"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.meetup.com/find/?keywords={q}&location={city}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Interest groups and meetups in Indian cities. Check member count and last event date; many groups are dormant. Joining is a user action. No response to plain HTTP in fetch-matrix (unverified). Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "bookmyshow.com",
+    "name": "BookMyShow",
+    "categories": [
+      "events",
+      "nightlife"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Movies, concerts, sports and nightlife ticketing. City is chosen on the site, not in the URL. Show times and availability need the browser; no purchases by the agent.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "highape.com",
+    "name": "HighApe",
+    "categories": [
+      "nightlife",
+      "events"
+    ],
+    "cities": [
+      "bengaluru",
+      "mumbai",
+      "delhi",
+      "pune",
+      "hyderabad",
+      "chennai"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Nightlife, club nights and party listings in metros. Check cover charge and entry rules on each listing. City coverage approximate. No response to plain HTTP in fetch-matrix (unverified).",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "skillboxes.com",
+    "name": "Skillboxes",
+    "categories": [
+      "tutors"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Online courses and bootcamps. Check course dates, fees and refund policy; verify instructor background. Paid enrolment is a user action.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "townscript.com",
+    "name": "Townscript",
+    "categories": [
+      "events"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Self-serve ticketing for local meetups, workshops and festivals. Many small organisers; check refund policy and organiser before buying.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "unstop.com",
+    "name": "Unstop",
+    "categories": [
+      "jobs",
+      "events"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Hackathons, competitions, internships and jobs, mostly for students and freshers. Check eligibility and whether the organiser is verified; some listings carry fees.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "eventbrite.com",
+    "name": "Eventbrite",
+    "categories": [
+      "events",
+      "networking"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.eventbrite.com/d/india--{city}/{q}/",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Conferences, workshops and ticketed meetups. Some listings are international and priced in other currencies; check venue and refund policy. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "reddit.com",
+    "name": "Reddit (city subreddits)",
+    "categories": [
+      "community",
+      "local-directory",
+      "used-goods"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.reddit.com/r/{city}/search/?q={q}&restrict_sr=1&sort=new",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Good city subs (substitute the sub name for {city}): r/bangalore, r/mumbai, r/pune, r/delhi, r/hyderabad, r/chennai, r/kolkata, r/gurgaon, r/noida. Local recommendations and used-goods posts; treat as opinions. Plain JSON and RSS are blocked here (403/429), so browser only.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0,
+    "last_verified": "2026-12-15"
+  },
+  {
+    "domain": "x.com",
+    "name": "X (Twitter)",
+    "categories": [
+      "community"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "login",
+    "login_required": true,
+    "notes": "Local chatter and announcements; search is often stale. Logged-out or login-walled pages must not be worked around: stop and tell the user.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "facebook.com",
+    "name": "Facebook Groups",
+    "categories": [
+      "community",
+      "flatmates",
+      "used-goods"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "login",
+    "login_required": true,
+    "notes": "Local groups for flatmates, used goods and services are active in many cities. Group content needs login, which the agent must not do; stop at the wall and tell the user. Scam-prone (advance payment requests).",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "instagram.com",
+    "name": "Instagram",
+    "categories": [
+      "community",
+      "local-directory"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "login",
+    "login_required": true,
+    "notes": "Local business and brand discovery by location tag or hashtag. Contact details on profiles are self-reported; treat as unverified. Most views need login.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "linkedin.com",
+    "name": "LinkedIn",
+    "categories": [
+      "networking",
+      "jobs"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "login",
+    "login_required": true,
+    "notes": "Professional networking and job listings. Most profiles and jobs need login; the agent must not log in or message anyone. Some public job pages may load without login. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "olx.in",
+    "name": "OLX India",
+    "categories": [
+      "marketplace",
+      "used-goods",
+      "rentals",
+      "flatmates"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.olx.in/items/q-{q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Classifieds for used goods, rentals and flatmates. Many scam listings (advance payment, fake delivery); never pay before a visit. Listings are often broker or repost. No response to plain HTTP in fetch-matrix (unverified).",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "quikr.com",
+    "name": "Quikr",
+    "categories": [
+      "marketplace",
+      "used-goods",
+      "rentals",
+      "services"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Classifieds for used goods, rentals and local services. Listings go stale; check posting date. Many are broker or agent posts.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "cashify.in",
+    "name": "Cashify",
+    "categories": [
+      "used-goods",
+      "electronics"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Refurbished and used phones and laptops with instant quotes. Selling needs user action. Check warranty on refurbished units.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "zingoy.com",
+    "name": "Zingoy",
+    "categories": [
+      "vouchers",
+      "shopping"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Coupon and cashback aggregator. Codes expire quickly; check terms and minimum order before relying on one.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "woohoo.in",
+    "name": "Woohoo",
+    "categories": [
+      "vouchers",
+      "events"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Gift vouchers and experiences. Check expiry and whether the voucher works in your city.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "nobroker.in",
+    "name": "NoBroker",
+    "categories": [
+      "rentals",
+      "flatmates"
+    ],
+    "cities": [
+      "bengaluru",
+      "hyderabad",
+      "pune",
+      "chennai",
+      "mumbai",
+      "gurugram",
+      "noida"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Broker-free rental listings in major metros, though some brokers still post. Its paid services are upsell surfaces; avoid paying before a visit. City coverage approximate. No response to plain HTTP in fetch-matrix (unverified).",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "housing.com",
+    "name": "Housing.com",
+    "categories": [
+      "rentals"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Rental and sale listings. Broker-heavy with duplicate listings across portals; cross-check price and photos with the owner.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "99acres.com",
+    "name": "99acres",
+    "categories": [
+      "rentals"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Rental and sale listings. Heavy broker posting and duplicates across portals; sponsored project listings appear first.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "magicbricks.com",
+    "name": "MagicBricks",
+    "categories": [
+      "rentals"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Rental and sale listings. Broker-heavy with sponsored featured listings; verify ownership before sharing any contact details.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "nestaway.com",
+    "name": "NestAway",
+    "categories": [
+      "co-living",
+      "rentals"
+    ],
+    "cities": [
+      "bengaluru",
+      "hyderabad",
+      "pune",
+      "chennai",
+      "mumbai",
+      "gurugram",
+      "noida",
+      "delhi"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Managed flats and co-living stays. Price varies by room type and move-in date; check deposit and notice terms. City coverage approximate.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "stanzaliving.com",
+    "name": "Stanza Living",
+    "categories": [
+      "co-living"
+    ],
+    "cities": [
+      "bengaluru",
+      "hyderabad",
+      "pune",
+      "chennai",
+      "mumbai",
+      "delhi",
+      "gurugram",
+      "noida"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Managed PG and co-living beds in metros. Priced per bed; check lock-in period and deposit. City coverage approximate.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "zolostays.com",
+    "name": "Zolo",
+    "categories": [
+      "co-living"
+    ],
+    "cities": [
+      "bengaluru",
+      "hyderabad",
+      "pune",
+      "chennai",
+      "mumbai",
+      "delhi",
+      "gurugram",
+      "noida"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Managed co-living with bed-level pricing. Check lock-in, deposit and visit policy before paying. City coverage approximate.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "justdial.com",
+    "name": "Justdial",
+    "categories": [
+      "local-directory",
+      "services",
+      "doctors"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.justdial.com/{city}/{q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Local business directory. Many top results are paid placements; a verified badge is not a guarantee, so check recent reviews. Search URL pattern unverified.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "practo.com",
+    "name": "Practo",
+    "categories": [
+      "doctors"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Doctor and clinic discovery with ratings, plus teleconsult. Confirm consultation fee and clinic address; booking is a user action.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "urbancompany.com",
+    "name": "Urban Company",
+    "categories": [
+      "services"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Home services (cleaning, repair, beauty) by city and pin code. Prices show before booking; slot choice and booking are user actions.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "sulekha.com",
+    "name": "Sulekha",
+    "categories": [
+      "services",
+      "local-directory"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Local service provider directory and quote requests. Many leads are sponsored or lead-generation; check reviews and get quotes directly.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "zomato.com",
+    "name": "Zomato",
+    "categories": [
+      "food",
+      "nightlife"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.zomato.com/{city}/restaurants?q={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Restaurant discovery, menus and ratings. Sponsored listings and Gold offers affect ranking; check live hours and delivery radius. Ordering is a user action. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "swiggy.com",
+    "name": "Swiggy",
+    "categories": [
+      "food"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Food and grocery delivery. Serviceability depends on pin code; fees and prices vary. Ordering is a user action only.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "makemytrip.com",
+    "name": "MakeMyTrip",
+    "categories": [
+      "travel"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Flights, hotels and buses. Fares change quickly and fees are added at checkout, so the listed price can differ from the final total. Booking is a user action.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "ixigo.com",
+    "name": "ixigo",
+    "categories": [
+      "travel"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Train and flight search with fare comparison. Train availability needs a live check. Booking is a user action only.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "naukri.com",
+    "name": "Naukri",
+    "categories": [
+      "jobs"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.naukri.com/{q}-jobs-in-{city}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Largest Indian job board. Many sponsored and recruitment-agency posts; check the company name and salary field, and expect duplicates. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "sciencedirect.com",
+    "name": "ScienceDirect",
+    "categories": [
+      "research"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.sciencedirect.com/search?qs={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Elsevier journal and book search. Many full texts are paywalled; use abstracts and check institutional access. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "scholar.google.com",
+    "name": "Google Scholar",
+    "categories": [
+      "research"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://scholar.google.com/scholar?q={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Academic search across publishers. Not a complete index; follow the source link to confirm. Blocks automated queries at volume, so keep to a few queries per run.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "t.me",
+    "name": "Telegram public channels",
+    "categories": [
+      "community",
+      "jobs",
+      "used-goods"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Public previews only (t.me/s/<channel>); never join, message or log in. Many channels are spam, scams or unverified job and deal posts. Never share payment or ID details.",
+    "trust": "low",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "indiamart.com",
+    "name": "IndiaMART",
+    "categories": [
+      "marketplace",
+      "shopping",
+      "services"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://dir.indiamart.com/search.mp?ss={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "B2B supplier directory for bulk and industrial items. Supplier pages mostly show inquiry forms; verify GST and location before ordering. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "cars24.com",
+    "name": "CARS24",
+    "categories": [
+      "used-goods"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Used car marketplace with inspection reports and listed prices. Check the inspection report and RC transfer terms; keep payments on the site.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "insider.in",
+    "name": "Insider",
+    "categories": [
+      "events"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Ticketing for concerts, comedy and workshops. Check city filter and refund rules before buying; purchase is a user action.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "dineout.co.in",
+    "name": "Dineout",
+    "categories": [
+      "food",
+      "nightlife"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Restaurant reservations and dine-in offers. Deals vary by time slot and day; check whether the offer applies on weekends.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "magicpin.in",
+    "name": "magicpin",
+    "categories": [
+      "vouchers",
+      "food",
+      "local-directory"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Local deals and merchant listings. Offers are merchant-set and expire fast; confirm the offer on the merchant's own listing.",
+    "trust": "medium",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "unacademy.com",
+    "name": "Unacademy",
+    "categories": [
+      "tutors"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Exam prep and online educator listings (UPSC, JEE, NEET). Check educator ratings, batch dates and fees; enrolment is a user action.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "internshala.com",
+    "name": "Internshala",
+    "categories": [
+      "jobs"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Internships and entry-level jobs. Some listings are paid training or pay-to-apply schemes; flag any upfront payment.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "cleartrip.com",
+    "name": "Cleartrip",
+    "categories": [
+      "travel"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Flights, hotels and trains with fare comparison. Fees often appear only at checkout; booking is a user action only.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "arxiv.org",
+    "name": "arXiv",
+    "categories": [
+      "research"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://arxiv.org/search/?query={q}&searchtype=all",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Open preprint server (physics, CS, maths, more). Preprints are not peer reviewed; check version and whether a journal version exists. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  },
+  {
+    "domain": "bigbasket.com",
+    "name": "BigBasket",
+    "categories": [
+      "food",
+      "shopping"
+    ],
+    "cities": [
+      "*"
+    ],
+    "tier": "browser",
+    "search_url_template": "https://www.bigbasket.com/ps/?q={q}",
+    "data_locations": [
+      "dom"
+    ],
+    "login_required": false,
+    "notes": "Grocery delivery. Serviceability depends on pin code; prices and slots vary. Ordering is a user action only. Search URL pattern unverified.",
+    "trust": "high",
+    "block_history": [],
+    "success_count": 0,
+    "fail_count": 0
+  }
+]

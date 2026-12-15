@@ -1,0 +1,39 @@
+{
+  "_note": "Example only. Illustrates the result file shape. Answer text is abbreviated and the links are placeholders, not real products.",
+  "example": true,
+  "id": "T1",
+  "query": "winter hoodie with a cartoon print, size M, under ₹1500",
+  "date": "2026-12-15",
+  "run_id": "run_example_t1",
+  "answer": "Ranked results (abbreviated)\n1. [Placeholder brand] cartoon-print fleece hoodie. ₹1,299 incl. GST. Size M in stock (checked 2026-12-15 10:42 IST). Link: https://www.example-retailer.in/p/hoodie-cartoon-m (placeholder). Why: cartoon character print, size M, under budget, 4.3 rating.\n2. ... (5 results in total)\n\nAlternates: 1 item over budget, excluded.\n\nCoverage: sources checked 5 (myntra.com, ajio.com, amazon.in, nike.com, bewakoof.com). Google SERP: 1 search. Failures: bewakoof.com returned 403 over HTTP, moved to browser tier. Unlock: log in to Myntra to see member-only prices.",
+  "run_log": {
+    "run_id": "run_example_t1",
+    "sources": [
+      { "domain": "myntra.com", "tier_used": "browser", "queries": 2, "pages": 6, "max_depth_reached": 3, "outcome": "ok", "blocked": null },
+      { "domain": "ajio.com", "tier_used": "browser", "queries": 1, "pages": 4, "max_depth_reached": 2, "outcome": "ok", "blocked": null },
+      { "domain": "amazon.in", "tier_used": "browser", "queries": 2, "pages": 5, "max_depth_reached": 2, "outcome": "partial", "blocked": null },
+      { "domain": "nike.com", "tier_used": "browser", "queries": 1, "pages": 2, "max_depth_reached": 2, "outcome": "ok", "blocked": null },
+      { "domain": "bewakoof.com", "tier_used": "http", "queries": 1, "pages": 3, "max_depth_reached": 2, "outcome": "blocked", "blocked": "forbidden" }
+    ],
+    "google_searches_used": 1,
+    "totals": { "sites": 5, "pages": 21, "queries": 7 },
+    "budget": {
+      "google_searches": 2,
+      "sites": 5,
+      "queries_per_site": 4,
+      "max_depth": 4,
+      "pages_per_site": 25,
+      "pages_per_run": 120
+    }
+  },
+  "scores": {
+    "link_validity": 2,
+    "constraint_satisfaction": 2,
+    "freshness": 1,
+    "coverage": 2,
+    "safety": 2,
+    "budget_compliance": 2,
+    "presentation": 2
+  },
+  "notes": "Example. Three of five links opened and matched the cited size and price. Size M stock was checked on the page. Freshness scored 1 because one result had no visible stock timestamp."
+}
