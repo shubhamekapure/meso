@@ -13,9 +13,9 @@
 
 </div>
 
-<!-- DEMO VIDEO: replace docs/assets/demo-placeholder.svg and the link below -->
+<!-- DEMO VIDEO: docs/assets/meso-demo.mp4 (poster: meso-demo-poster.png; square and vertical cuts alongside) -->
 <p align="center">
-  <a href="#"><img src="docs/assets/demo-placeholder.svg" alt="meso demo (coming soon)" width="720"></a>
+  <a href="docs/assets/meso-demo.mp4"><img src="docs/assets/meso-demo.gif" alt="meso demo: watch the 75-second video" width="720"></a>
 </p>
 
 **What it does**

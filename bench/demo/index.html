@@ -1,0 +1,204 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--k:1;--pad:120px;--w:1500px}
+body.sq{--k:.68;--pad:44px;--w:100%}
+body.vt{--k:.68;--pad:44px;--w:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#05070d;font-family:Inter,-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:#f2f4f8}
+#bg{position:absolute;inset:0;background:linear-gradient(180deg,#0c1530 0%,#070b18 50%,#020306 100%);background:linear-gradient(180deg,#0c1530 0%,#070b18 50%,#020306 100%)}
+.glow{position:absolute;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,87,.16),transparent 65%);animation:drift 12s linear infinite alternate;left:900px;top:-500px}
+@keyframes drift{from{transform:translate(-500px,150px)}to{transform:translate(200px,-60px)}}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;padding:0 var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:calc(34px*var(--k))}
+[data-s]{opacity:0}
+.h{font-size:calc(112px*var(--k));font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.h2{font-size:calc(84px*var(--k));font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.p{font-size:calc(42px*var(--k));color:#aab3c5;line-height:1.3}
+.acc{color:#D97757}
+.mono{font-family:"SF Mono",Menlo,monospace}
+.win{width:min(var(--w),100%);border-radius:28px;background:#0e1424;border:2px solid #232c45;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;text-align:left}
+.bar{height:calc(84px*var(--k));display:flex;align-items:center;padding:0 32px;gap:12px;border-bottom:2px solid #1c243b;font-size:calc(36px*var(--k));color:#8c97ad}
+.dot{width:calc(20px*var(--k));height:calc(20px*var(--k));border-radius:50%;background:#2b3552;flex:none}
+.chip{margin-left:auto;padding:6px calc(26px*var(--k));border-radius:40px;font-size:calc(36px*var(--k));font-weight:600;border:2px solid #3a4565;color:#c9d0e0}
+.chip.a{border-color:#D97757;color:#D97757;background:rgba(217,119,87,.1)}
+.body{padding:calc(44px*var(--k)) calc(52px*var(--k));display:flex;flex-direction:column;gap:calc(32px*var(--k));font-size:calc(40px*var(--k));line-height:1.35}
+.u{align-self:flex-end;max-width:88%;background:#1d2742;border-radius:26px;padding:calc(24px*var(--k)) calc(34px*var(--k))}
+.r{color:#dfe4ef}
+.cur::after{content:"▍";color:#D97757;margin-left:4px}
+.lay{display:flex;gap:calc(80px*var(--k));align-items:center;justify-content:center;flex-direction:row}
+body.sq .lay,body.vt .lay{flex-direction:column}
+.layers{display:flex;flex-direction:column;gap:calc(22px*var(--k));width:min(1050px,100%)}
+.layer{border-radius:22px;padding:calc(26px*var(--k)) calc(40px*var(--k));border:2px solid #2a3556;background:rgba(20,28,52,.85);font-size:calc(44px*var(--k));font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:20px;text-align:left}
+.layer small{font-size:calc(36px*var(--k));font-weight:400;color:#9aa4bb;text-align:right}
+.layer.m{border-color:#D97757;background:rgba(217,119,87,.14);box-shadow:0 0 80px rgba(217,119,87,.3)}
+.row{display:flex;gap:calc(20px*var(--k));flex-wrap:wrap;justify-content:center}
+.pill{font-size:calc(44px*var(--k));font-weight:600;padding:calc(16px*var(--k)) calc(34px*var(--k));border-radius:18px;background:#16203a;border:2px solid #2d3a5e}
+.pill.s{border-color:#D97757;color:#ffb496}
+.tab{width:min(1400px,100%);display:flex;align-items:center;gap:calc(26px*var(--k));padding:calc(22px*var(--k)) calc(34px*var(--k));border-radius:20px;background:#0e1424;border:2px solid #232c45;font-size:calc(38px*var(--k));text-align:left}
+.tab .u2{color:#d6dcea;flex:1}
+.st{font-size:calc(34px*var(--k));font-weight:600;padding:6px 20px;border-radius:30px}
+.ok{background:rgba(80,200,140,.15);color:#6fdba5}.no{background:rgba(217,119,87,.16);color:#ffa07f}
+.meter{width:min(var(--w),100%);display:grid;grid-template-columns:calc(520px*var(--k)) 1fr calc(200px*var(--k));align-items:center;gap:calc(30px*var(--k));font-size:calc(42px*var(--k));text-align:left}
+.track{height:calc(26px*var(--k));border-radius:14px;background:#161e36;overflow:hidden}.fill{height:100%;background:#D97757;border-radius:14px;width:0}
+table{border-collapse:collapse;width:min(1680px,100%);font-size:calc(38px*var(--k));text-align:left}
+th{font-size:calc(32px*var(--k));color:#8c97ad;font-weight:500;padding:0 calc(20px*var(--k)) 14px;letter-spacing:.05em;text-transform:uppercase}
+td{padding:calc(22px*var(--k)) calc(20px*var(--k));border-top:2px solid #232c45}
+.stat{display:grid;grid-template-columns:calc(700px*var(--k)) 1fr;align-items:center;gap:calc(50px*var(--k));width:min(1600px,100%)}
+body.sq .stat,body.vt .stat{grid-template-columns:1fr;gap:6px;text-align:center}
+.big{font-size:calc(150px*var(--k));font-weight:800;letter-spacing:-.04em;color:#D97757;text-align:right;line-height:1;white-space:nowrap}
+body.sq .big,body.vt .big{text-align:center}
+.big i{font-style:normal;font-size:calc(70px*var(--k));color:#8c97ad;letter-spacing:0;font-weight:700}
+.sl{font-size:calc(46px*var(--k));line-height:1.25;text-align:left}
+body.sq .sl,body.vt .sl{text-align:center}
+.cap{position:absolute;left:50%;bottom:calc(var(--capb,110px));transform:translateX(-50%);background:rgba(2,4,10,.72);border:2px solid #1f2842;border-radius:22px;padding:calc(16px*var(--k)) calc(40px*var(--k));font-size:calc(44px*var(--k));font-weight:600;white-space:nowrap;color:#f2f4f8;opacity:0}
+body.vt{--capb:300px}body.sq{--capb:70px}
+.split{display:flex;gap:calc(40px*var(--k));width:100%;align-items:stretch;justify-content:center}
+body.sq .split,body.vt .split{flex-direction:column}
+.split .win{flex:1;width:auto}
+.big2{font-size:calc(76px*var(--k));font-weight:700;line-height:1.1}
+.ev{font-size:calc(38px*var(--k));line-height:1.55}
+.ev span{color:#8c97ad}
+.code{font-size:calc(46px*var(--k));padding:calc(22px*var(--k)) calc(40px*var(--k));border-radius:20px;background:#0e1424;border:2px solid #D97757;color:#ffd2c0}
+</style></head><body>
+<div id="bg"></div><div class="glow"></div>
+
+<!-- 1 hook: outcome first -->
+<div class="scene" data-sc="0,3.5">
+ <div class="win"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; Claude<span class="chip a">with meso</span></div>
+ <div class="body" style="padding-top:10px"><table style="width:100%"><tr><th>Event</th><th>Time</th><th>Where</th></tr>
+ <tr data-s=".1" data-d=".5"><td>Codex Community LIVE</td><td>14:00–19:00</td><td>Aerocity</td></tr>
+ <tr data-s=".3" data-d=".5"><td>Entrepreneurship D2C &amp; Networking</td><td>15:30–18:30</td><td>Gurugram</td></tr>
+ <tr data-s=".5" data-d=".5"><td>Grok Bot Delhi</td><td>11:00–15:00</td><td>New Manglapuri</td></tr>
+ <tr data-s=".7" data-d=".5"><td>The Big Aaaaart Walk</td><td>16:00–19:00</td><td>Kent's</td></tr></table></div></div>
+ <div class="cap" data-s=".6" data-d=".4">Real events near you, with links.</div>
+</div>
+
+<!-- 2 metaphor -->
+<div class="scene" data-sc="3.5,10.5"><div class="lay">
+ <div class="layers">
+  <div class="layer m" data-s="2.4" data-d=".7"><span>Mesosphere</span><small>inside sites, posts &amp; comments</small></div>
+  <div class="layer" data-s="1.5" data-d=".6"><span>Stratosphere</span><small>opened pages</small></div>
+  <div class="layer" data-s=".3" data-d=".6"><span>Troposphere</span><small>search snippets</small></div>
+ </div>
+ <div style="width:min(620px,100%)">
+  <div class="h acc" data-s="4.2" data-d=".7" style="font-size:calc(170px*var(--k))">meso</div>
+  <div class="p" data-s="5" data-d=".6" style="font-size:calc(48px*var(--k));color:#e8ecf5;margin-top:10px">web search that goes a layer deeper.</div>
+ </div></div>
+</div>
+
+<!-- 3 before -->
+<div class="scene" data-sc="10.5,18.5">
+ <div class="win"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; Claude<span class="chip" data-s=".3" data-d=".4">Plain Claude</span></div>
+ <div class="body">
+  <div class="u" data-s=".5" data-d=".4"><span data-type="house parties and networking events near me this weekend" data-s=".7" data-cps="34"></span></div>
+  <div class="r" data-s="2.8" data-d=".5"><span data-type="I don't know where you are… Which city or neighborhood should I search?" data-s="3" data-cps="30"></span></div>
+ </div></div>
+ <div class="cap" data-s="5.2" data-d=".4">Plain Claude asks. It doesn't search.</div>
+</div>
+
+<!-- 4 ask meso -->
+<div class="scene" data-sc="18.5,25.5">
+ <div class="win"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; Claude<span class="chip a" data-s=".3" data-d=".4">with meso</span></div>
+ <div class="body">
+  <div class="u" data-s=".4" data-d=".3"><span class="acc mono">use meso:</span> <span data-type="house parties and networking events near me this weekend" data-s=".6" data-cps="26"></span></div>
+  <div class="r" data-s="2.9" data-d=".5" style="font-size:calc(44px*var(--k))">📍 <b class="acc">Delhi</b>, detected from your network</div>
+ </div></div>
+ <div class="cap" data-s="4" data-d=".4">meso finds your city. No questions.</div>
+</div>
+
+<!-- 5 split -->
+<div class="scene" data-sc="25.5,29">
+ <div class="split">
+  <div class="win" data-s=".1" data-d=".4"><div class="bar"><span class="chip" style="margin-left:0">Plain Claude</span></div><div class="body"><div class="big2">Which city?</div><div class="p">No results.</div></div></div>
+  <div class="win" style="border-color:#D97757" data-s=".5" data-d=".4"><div class="bar"><span class="chip a" style="margin-left:0">with meso</span></div><div class="body ev" style="gap:0">
+   <div>Codex Community LIVE <span>· 14:00</span></div><div>Entrepreneurship D2C <span>· 15:30</span></div><div>Grok Bot Delhi <span>· 11:00</span></div><div>Big Aaaaart Walk <span>· 16:00</span></div></div></div>
+ </div>
+ <div class="cap" data-s="1.2" data-d=".4">Same question. Very different answer.</div>
+</div>
+
+<!-- 6a sources -->
+<div class="scene" data-sc="29,34">
+ <div class="h2" data-s=".2" data-d=".4"><span class="mono acc">source_pack</span><br>picks sources</div>
+ <div class="row"><span class="pill" data-s=".8" data-d=".3">Luma</span><span class="pill" data-s="1.05" data-d=".3">allevents.in</span><span class="pill" data-s="1.3" data-d=".3">Meetup</span><span class="pill" data-s="1.55" data-d=".3">district.in</span></div>
+ <div class="row"><span class="pill s" data-s="2.3" data-d=".3">Reddit</span><span class="pill s" data-s="2.55" data-d=".3">Facebook</span><span class="pill s" data-s="2.8" data-d=".3">X</span></div>
+ <div class="p" data-s="3.2" data-d=".4">+ social, for social queries</div>
+</div>
+<!-- 6b budget -->
+<div class="scene" data-sc="34,38">
+ <div class="h2" data-s=".1" data-d=".3">A hard budget.<br><span class="acc">Server-enforced.</span></div>
+ <div class="meter" data-s=".6" data-d=".3"><span>Google</span><div class="track"><div class="fill" data-bar="50" data-s=".7" data-d=".6"></div></div><span class="mono">1/2</span></div>
+ <div class="meter" data-s=".9" data-d=".3"><span>Sites</span><div class="track"><div class="fill" data-bar="80" data-s="1" data-d=".6"></div></div><span class="mono">4/5</span></div>
+ <div class="meter" data-s="1.2" data-d=".3"><span>Queries / site</span><div class="track"><div class="fill" data-bar="100" data-s="1.3" data-d=".6"></div></div><span class="mono">≤ 4</span></div>
+ <div class="meter" data-s="1.5" data-d=".3"><span>Depth</span><div class="track"><div class="fill" data-bar="100" data-s="1.6" data-d=".6"></div></div><span class="mono">≤ 4</span></div>
+</div>
+<!-- 6c cards -->
+<div class="scene" data-sc="38,44" style="gap:calc(20px*var(--k))">
+ <div class="h2" data-s=".1" data-d=".3" style="margin-bottom:10px">Real pages.<br><span class="acc">Honest notes.</span></div>
+ <div class="tab" data-s=".7" data-d=".2" data-dim="3.3"><span class="dot"></span><span class="u2 mono">luma.com/codexlivedel</span><span class="st ok">read</span></div>
+ <div class="tab" data-s="1.1" data-d=".2" data-dim="3.3"><span class="dot"></span><span class="u2 mono">luma.com/dqgp9s0l</span><span class="st ok">read</span></div>
+ <div class="tab" data-s="1.4" data-d=".2" data-dim="3.3"><span class="dot"></span><span class="u2 mono">allevents.in · Delhi weekend</span><span class="st ok">read</span></div>
+ <div class="tab" data-s="1.65" data-d=".2" data-dim="3.3"><span class="dot"></span><span class="u2 mono">district.in</span><span class="st no">404</span></div>
+ <div class="tab" data-s="1.9" data-d=".2" data-zoom="3.3" style="border-color:#D97757"><span class="dot"></span><span class="u2" style="font-size:calc(38px*var(--k))">Meetup: robots.txt disallows → skipped <span class="acc">(not bypassed)</span></span></div>
+</div>
+
+<!-- 7a table -->
+<div class="scene" data-sc="44,50">
+ <div class="h2" data-s=".2" data-d=".4" style="font-size:calc(76px*var(--k))">4 events, this weekend in Delhi</div>
+ <table><tr data-s=".6"><th>Event</th><th>Time</th><th>Where</th></tr>
+ <tr data-s="1"><td>Codex Community LIVE</td><td>Sat 14:00–19:00</td><td>Aerocity</td></tr>
+ <tr data-s="1.7"><td>Entrepreneurship D2C &amp; Networking</td><td>Sat 15:30–18:30</td><td>Ofis Square Tower, Gurugram</td></tr>
+ <tr data-s="2.4"><td>Grok Bot Delhi</td><td>Sat 11:00–15:00</td><td>New Manglapuri</td></tr>
+ <tr data-s="3.1"><td>The Big Aaaaart Walk <span class="acc">(sold out)</span></td><td>Sat 16:00–19:00</td><td>Kent's, New Delhi</td></tr></table>
+</div>
+<!-- 7b rsvp -->
+<div class="scene" data-sc="50,55">
+ <div class="h2" data-s=".2" data-d=".4">RSVP yourself.<br><span class="acc">meso never acts for you.</span></div>
+ <div class="win" style="padding:calc(34px*var(--k)) calc(44px*var(--k));font-size:calc(38px*var(--k));line-height:1.5" data-s="1.4" data-d=".4">
+  <b>Coverage</b><br><span style="color:#6fdba5">✓</span> Luma · allevents.in read<br><span class="acc">✗</span> Meetup blocked · district.in 404</div>
+</div>
+
+<!-- 8 proof -->
+<div class="scene" data-sc="55,66" style="gap:calc(52px*var(--k))">
+ <div class="stat" data-s=".4" data-d=".4"><div class="big"><span data-count="6" data-s=".5" data-d="1.2">0</span> <i>of 8</i></div><div class="sl">blind head-to-heads won</div></div>
+ <div class="stat" data-s="2.8" data-d=".4"><div class="big"><span data-count="10.3" data-dec="1" data-s="2.9" data-d="1.2">0</span> <i>vs 7.0</i></div><div class="sl">judge score, out of 14</div></div>
+ <div class="stat" data-s="5.2" data-d=".4"><div class="big"><span data-count="90" data-s="5.3" data-d="1.2">0</span>% <i>vs 54%</i></div><div class="sl">of links actually open</div></div>
+ <div class="p" data-s="7.6" data-d=".5" style="font-size:calc(38px*var(--k))">8 India-local queries · Sonnet blind judges · one run each</div>
+</div>
+
+<!-- 9 end -->
+<div class="scene" data-sc="66,75" data-last="1">
+ <div class="h" data-s=".3" data-d=".6" style="font-size:calc(100px*var(--k))"><span class="acc">meso</span>: web search<br>that goes a layer deeper.</div>
+ <div class="p" data-s="1.4" data-d=".5">Claude Code · Cowork · Claude Desktop</div>
+ <div class="code mono" data-s="2.4" data-d=".5">claude plugin install meso@meso-local</div>
+ <div class="mono" data-s="3.4" data-d=".5" style="font-size:calc(48px*var(--k))">github.com/shubhamekapure/meso</div>
+ <div class="p" data-s="4.2" data-d=".5" style="font-size:calc(38px*var(--k))">Open source · MIT</div>
+</div>
+
+<script>
+const clamp=(x)=>Math.max(0,Math.min(1,x)),ease=(p)=>1-Math.pow(1-p,3);
+const scenes=[...document.querySelectorAll('.scene')].map(s=>{const [a,b]=s.dataset.sc.split(',').map(Number);return{s,a,b,els:[...s.querySelectorAll('[data-s]')]}});
+window.__render=function(t){
+ window.__t=t;
+ document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000});
+ for(const {s,a,b,els} of scenes){
+  const on=t>=a&&t<b;
+  s.style.visibility=on?'visible':'hidden';
+  const fin=a===0?1:clamp((t-a)/.35), fout=s.dataset.last?1:clamp((b-t)/.35);
+  s.style.opacity=on?Math.min(fin,fout):0;
+  if(!on)continue;
+  for(const e of els){
+   const st=a+ +e.dataset.s,d=+(e.dataset.d||.5),p=ease(clamp((t-st)/d));
+   e.style.opacity=p;
+   let tf='',op=p;
+   if(e.classList.contains('cap')){tf='translateX(-50%)';}
+   else if(e.tagName!=='TR'&&!e.dataset.type&&!e.dataset.count&&!e.dataset.bar)tf=`translateY(${(1-p)*28}px)`;
+   if(e.dataset.zoom){const z=ease(clamp((t-a-+e.dataset.zoom)/.4));tf+=` scale(${1+.06*z})`;}
+   if(e.dataset.dim){const z=ease(clamp((t-a-+e.dataset.dim)/.4));op=p*(1-.65*z);}
+   e.style.transform=tf;e.style.opacity=op;
+   if(e.dataset.type!==undefined){const n=Math.floor(Math.max(0,t-st)*(+e.dataset.cps||30));const x=e.dataset.type;e.textContent=x.slice(0,n);e.classList.toggle('cur',t>=st&&n<x.length);e.style.opacity=t>=st?1:0;}
+   if(e.dataset.count!==undefined){e.textContent=(+e.dataset.count*p).toFixed(+(e.dataset.dec||0));e.style.opacity=1;}
+   if(e.dataset.bar!==undefined){e.style.width=(+e.dataset.bar*p)+'%';e.style.opacity=1;}
+   if(e.classList.contains('cap')){const o=Math.min(p,fout);e.style.opacity=o;}
+  }
+ }
+};
+window.__render(0);
+</script></body></html>
