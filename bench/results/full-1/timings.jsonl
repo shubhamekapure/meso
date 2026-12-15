@@ -14,3 +14,14 @@
 {"qid":"T2","cond":"meso","exit":0,"wall_s":141}
 {"qid":"T2","cond":"baseline","exit":0,"wall_s":5}
 {"qid":"S3","cond":"baseline","exit":0,"wall_s":18}
+{"qid":"I1","cond":"meso","exit":0,"wall_s":124}
+{"qid":"C3","cond":"meso","exit":0,"wall_s":35}
+{"qid":"T3a","cond":"meso","exit":0,"wall_s":57}
+{"qid":"T1","cond":"meso","exit":0,"wall_s":84}
+{"qid":"S3","cond":"meso","exit":0,"wall_s":87}
+{"qid":"T3b","cond":"meso","exit":0,"wall_s":69}
+{"qid":"I1","cond":"meso","exit":0,"wall_s":74}
+{"qid":"C3","cond":"meso","exit":0,"wall_s":45}
+{"qid":"T4","cond":"meso","exit":0,"wall_s":99}
+{"qid":"T2","cond":"meso","exit":0,"wall_s":109}
+{"qid":"T4","cond":"baseline","exit":0,"wall_s":12}

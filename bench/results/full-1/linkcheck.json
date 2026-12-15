@@ -1,0 +1,362 @@
+{
+  "https://www.paisabazaar.com/fixed-deposit/best-fd-rates/": {
+    "status": 200,
+    "final_url": "https://www.paisabazaar.com/fixed-deposit/best-fd-rates/",
+    "title": "Best FD Interest Rates Offered by Top Banks/HFCs in India",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://myhq.in/bangalore/day-pass/hsr-layout": {
+    "status": 403,
+    "final_url": "https://myhq.in/bangalore/day-pass/hsr-layout",
+    "title": "Just a moment...",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://gadgetveda.com/best-laptops-under-60000/": {
+    "status": 200,
+    "final_url": "https://gadgetveda.com/best-laptops-under-60000/",
+    "title": "12 Best Laptops Under ₹60,000 in India [2026] | GadgetVeda",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.nykaafashion.com/bewakoof-jet-black-warm-hearts-graphic-printed-hoodies/p/24843403": {
+    "status": 403,
+    "final_url": "https://www.nykaafashion.com/bewakoof-jet-black-warm-hearts-graphic-printed-hoodies/p/24843403",
+    "title": "Access Denied",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.coworkingcafe.com/coworking-property/in/ka/bangalore/startup-huts-unit-1/": {
+    "status": 403,
+    "final_url": "https://www.coworkingcafe.com/coworking-property/in/ka/bangalore/startup-huts-unit-1/",
+    "title": "Just a moment...",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.meesho.com/men-top-wear-active-printed-cotton-hoodie-jacket/p/5os7l": {
+    "status": 403,
+    "final_url": "https://www.meesho.com/men-top-wear-active-printed-cotton-hoodie-jacket/p/5os7l",
+    "title": "Access Denied",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.reddit.com/r/NewDelhi/comments/1s8th3u/looking_for_a_female_roommate/": {
+    "status": 200,
+    "final_url": "https://www.reddit.com/r/NewDelhi/comments/1s8th3u/looking_for_a_female_roommate/",
+    "title": "Reddit",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://helloswanky.com/products/cool-bear-trio-cartoon": {
+    "status": 200,
+    "final_url": "https://helloswanky.com/products/cool-bear-trio-cartoon",
+    "title": "Buy Cool Bear Trio Cartoon Graphic Hoodie Stylish Casual Wear &ndash; Hello Swanky Online Pvt. Ltd.",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://flexi.qdesq.com/in/bangalore/btm-layout/hubstairs-coworks-blr894": {
+    "status": 200,
+    "final_url": "https://flexi.qdesq.com/in/bangalore/btm-layout/hubstairs-coworks-blr894",
+    "title": "Work from Anywhere | Qdesq Flexi",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://financialcalculator.io/fd-rates-tracker": {
+    "status": 429,
+    "final_url": "https://financialcalculator.io/fd-rates-tracker",
+    "title": "Vercel Security Checkpoint",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://luma.com/codexlivedel": {
+    "status": 200,
+    "final_url": "https://luma.com/codexlivedel",
+    "title": "Codex Community LIVE: New Delhi · Luma",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://shotter.in/gift-card/amazon-pay": {
+    "status": 200,
+    "final_url": "https://shotter.in/gift-card/amazon-pay",
+    "title": "Amazon Pay Gift Card – 2.5% off | Shotter Rewards",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.techverma.com/best-laptops-under-60000-india-2026/": {
+    "status": 200,
+    "final_url": "https://www.techverma.com/best-laptops-under-60000-india-2026/",
+    "title": "Best Laptops Under 60000 in India – Top 10 Laptops (2026)",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.woohoo.in/amazon-shopping-voucher": {
+    "status": 200,
+    "final_url": "https://www.woohoo.in/amazon-shopping-voucher",
+    "title": "Amazon Shopping Voucher | Flat 3% Off | Woohoo.in",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://fdbatao.com/1-year-fd-rates": {
+    "status": 200,
+    "final_url": "https://fdbatao.com/1-year-fd-rates",
+    "title": "1 Year FD Interest Rates 2026 | Compare All Banks | FD Batao",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://ratescan.in/fixed-deposit/": {
+    "status": 200,
+    "final_url": "https://ratescan.in/fixed-deposit/",
+    "title": "FD Rates Dec 2026: 8.25% vs SBI 6.45% · 1,000+ Banks · Calc",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://fdinterestrates.com/highest-fd-rates/": {
+    "status": 200,
+    "final_url": "https://fdinterestrates.com/highest-fd-rates/",
+    "title": "Highest FD Interest Rates December 2026: Best Banks and NBFCs",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://budgettech.in/best-laptops-under-60000/": {
+    "status": 200,
+    "final_url": "https://budgettech.in/best-laptops-under-60000-2/",
+    "title": "Best Laptops Under 60,000 for Students in India (2026) | BudgetTech",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.amazon.in/dp/B0FWR8DXYK": {
+    "status": 200,
+    "final_url": "https://www.amazon.in/dp/B0FWR8DXYK",
+    "title": "Buy Men’s Funky Cartoon Print Full Sleeve Casual Winter Hooded Sweatshirt at Amazon.in",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://myhq.in/flexi/coworking-space/bhive-workspace-hsrlayout?date=1708972200000": {
+    "status": 403,
+    "final_url": "https://myhq.in/flexi/coworking-space/bhive-workspace-hsrlayout?date=1708972200000",
+    "title": "Just a moment...",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.nykaafashion.com/bewakoof-men-s-gardenia-cyber-samurai-graphic-printed-oversized-hoodie/p/18203621": {
+    "status": 403,
+    "final_url": "https://www.nykaafashion.com/bewakoof-men-s-gardenia-cyber-samurai-graphic-printed-oversized-hoodie/p/18203621",
+    "title": "Access Denied",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.reddit.com/r/Delhi_teens/comments/1x6k58o/space_for_a_roommate/": {
+    "status": 200,
+    "final_url": "https://www.reddit.com/r/Delhi_teens/comments/1x6k58o/space_for_a_roommate/",
+    "title": "Reddit",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://helloswanky.com/products/fun-cartoon-gang-van-ride-graphic-hoodie-stylish-casual-wear": {
+    "status": 200,
+    "final_url": "https://helloswanky.com/products/fun-cartoon-gang-van-ride-graphic-hoodie-stylish-casual-wear",
+    "title": "Buy Fun Cartoon Gang Van Ride Graphic Hoodie Stylish Casual Wear &ndash; Hello Swanky Online Pvt. Ltd.",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://flexi.qdesq.com/in/bangalore/koramangala/urban-work-space-bng237": {
+    "status": 200,
+    "final_url": "https://flexi.qdesq.com/in/bangalore/koramangala/urban-work-space-bng237",
+    "title": "Work from Anywhere | Qdesq Flexi",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.woohoo.in/amazon-pay-digital-gift-voucher": {
+    "status": 200,
+    "final_url": "https://www.woohoo.in/amazon-pay-digital-gift-voucher",
+    "title": "Amazon E-Gift Cards | Flat 0.5% Off | Woohoo.in",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://luma.com/dqgp9s0l": {
+    "status": 200,
+    "final_url": "https://luma.com/dqgp9s0l",
+    "title": "Entrepreneurship D2C &amp; Networking · Luma",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://myhq.in/flexi/coworking-space/bhive-workspace-hsrlayout-2": {
+    "status": 403,
+    "final_url": "https://myhq.in/flexi/coworking-space/bhive-workspace-hsrlayout-2",
+    "title": "Just a moment...",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.nykaafashion.com/bewakoof-official-dc-merchandise-batman-men-s-purple-graphic-printed-oversized-hoodie/p/18203622": {
+    "status": 403,
+    "final_url": "https://www.nykaafashion.com/bewakoof-official-dc-merchandise-batman-men-s-purple-graphic-printed-oversized-hoodie/p/18203622",
+    "title": "Access Denied",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.amazon.in/dp/B0DGG6S7KM": {
+    "status": 200,
+    "final_url": "https://www.amazon.in/dp/B0DGG6S7KM",
+    "title": "Buy PDKFASHIONS Cartoon Print Hooded Neck Sweatshirt Fleece Fabric Long Sleeves Front Pocket Winter Wear Hoodies (in, Alpha, M, Regular, White) at Amazon.in",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.reddit.com/r/delhi/comments/1optgvu/looking_for_place_with_roommates_22_m/": {
+    "status": 200,
+    "final_url": "https://www.reddit.com/r/delhi/comments/1optgvu/looking_for_place_with_roommates_22_m/",
+    "title": "Reddit",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://flexi.qdesq.com/in/bangalore-bengaluru-bangalore-east/bellandur-sarjapura-road/gospaze-coworking-bellandur-bng193": {
+    "status": 200,
+    "final_url": "https://flexi.qdesq.com/in/bangalore-bengaluru-bangalore-east/bellandur-sarjapura-road/gospaze-coworking-bellandur-bng193",
+    "title": "Work from Anywhere | Qdesq Flexi",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.regus.com/en-gb/india/bangalore/hsr-layout/coworking": {
+    "status": 200,
+    "final_url": "https://www.regus.com/en-gb/india/bangalore/hsr-layout/coworking",
+    "title": null,
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://gamingnation.in/best-gaming-laptops-under-60000/": {
+    "status": 200,
+    "final_url": "https://gamingnation.in/best-gaming-laptops-under-60000/",
+    "title": "Best Gaming Laptop Under 60000 in India (Dec 2026)",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.mymoneyway.in/2026/11/1-year-fd-interest-rates.html": {
+    "status": 200,
+    "final_url": "https://www.mymoneyway.in/2026/11/1-year-fd-interest-rates.html",
+    "title": "1-Year FD Interest Rates 2026: SBI, PNB, HDFC &amp; Post Office Compared",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://fds.money/": {
+    "status": 200,
+    "final_url": "https://fds.money/",
+    "title": "FD rates of 47 Indian banks, 15 Dec 2026 | Fixed Deposits",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://searchproductsonline.com/best-laptop-under-60000/": {
+    "status": 200,
+    "final_url": "https://searchproductsonline.com/cgi-sys/suspendedpage.cgi",
+    "title": "Website Suspended",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://luma.com/grok-bot-delhi": {
+    "status": 200,
+    "final_url": "https://luma.com/grok-bot-delhi",
+    "title": "Grok Bot Delhi · Luma",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://myhq.in/flexi/coworking-space/cuppa-redefined-hsrlayout": {
+    "status": 403,
+    "final_url": "https://myhq.in/flexi/coworking-space/cuppa-redefined-hsrlayout",
+    "title": "Just a moment...",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://flexi.qdesq.com/flexible-desk/hsr-layout": {
+    "status": 200,
+    "final_url": "https://flexi.qdesq.com/flexible-desk/hsr-layout",
+    "title": "Work from Anywhere | Qdesq Flexi",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.amazon.in/dp/B0FJ2KYKV1": {
+    "status": 200,
+    "final_url": "https://www.amazon.in/dp/B0FJ2KYKV1",
+    "title": "Buy TAGDO Men&#x27;s Printed Hoodie Sweatshirt | Pullover Hooded Sweatshirt with Contrast Hood, Drawstring &amp; Kangaroo Pocket | Full Sleeve Casual Winter Wear for Everyday Use (Bull-HDY-2044-Brown-",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://myhq.in/flexi/coworking-space/blr-brewing-co-hsrlayout": {
+    "status": 403,
+    "final_url": "https://myhq.in/flexi/coworking-space/blr-brewing-co-hsrlayout",
+    "title": "Just a moment...",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://luma.com/4vryl8bz": {
+    "status": 200,
+    "final_url": "https://luma.com/4vryl8bz",
+    "title": "The Big Aaaaart Walk (Global Edition)- Delhi · Luma",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://myhq.in/flexi/coworking-space/two-cups-and-a-story-hsrlayout": {
+    "status": 403,
+    "final_url": "https://myhq.in/flexi/coworking-space/two-cups-and-a-story-hsrlayout",
+    "title": "Just a moment...",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://www.amazon.in/gift-card-store/b?node=3704982031": {
+    "status": 200,
+    "final_url": "https://www.amazon.in/gift-card-store/b?node=3704982031",
+    "title": "Gift Cards & Vouchers Online : Buy Gift Vouchers & E Gift Cards Online in India - Amazon.in",
+    "ok": true,
+    "soft_fail": false,
+    "error": null
+  },
+  "https://myhq.in/flexi/coworking-space/clayworks-senate": {
+    "status": 403,
+    "final_url": "https://myhq.in/flexi/coworking-space/clayworks-senate",
+    "title": "Just a moment...",
+    "ok": false,
+    "soft_fail": false,
+    "error": null
+  }
+}

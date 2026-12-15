@@ -1,0 +1,361 @@
+{
+  "C3": {
+    "baseline": {
+      "answer": "Here are three options for CS students under ₹60k. The prices come from affiliate-style roundups with different dates, so check Amazon.in or Flipkart before buying. The specs are as the guides list them. I haven't verified them against the retailers.\n\n| | **HP 15 (Ryzen 7)** | **Lenovo IdeaPad Slim 3 (Ryzen 5)** | **HP 255 G10 (Ryzen 3 7335U)** |\n|---|---|---|---|\n| Listed price | ~₹57,760 | ~₹61,110 (slightly over budget, so wait for a sale) | ₹56,800 (Amazon.in, 2 Dec) |\n| CPU | 8-core Ryzen 7 | Ryzen 5 | Ryzen 3 7335U |\n| RAM / storage | Check the listing (16GB/512GB is typical) | Check the listing | 16GB DDR5 / 512GB SSD |\n| Strengths | Most CPU cores for the money, good for compiling, VMs and Docker | Balanced performance, battery life and service support | 16GB DDR5 RAM, which is solid for the price |\n| Weaknesses | Ryzen 7 variants may differ in RAM and screen quality | Over budget at the listed price | Weakest CPU of the three, so it's a poor deal at this price |\n\n**My pick:** the HP 15 Ryzen 7. For programming, multitasking and running VMs or containers, the 8-core CPU is the most useful thing in this price range. Before you buy, confirm it has 16GB RAM and an SSD of at least 512GB.\n\n**Alternatives:**\n- **IdeaPad Slim 3:** choose it if you want Lenovo's service network and better battery life, and you can catch it under ₹60k during a sale.\n- **HP 255 G10:** one guide ranks it first, but a Ryzen 3 at ₹56,800 is hard to justify next to the Ryzen 7 above.\n- **Cheaper route:** an Acer Aspire Lite is listed at about ₹45,990–₹50,300 (the Core i3 version was ₹50,300 on 2 Dec, with a TN screen). It's fine for coursework if you want to save money.\n\n**Buying tips:**\n- Prioritize 16GB RAM and an SSD over a fancy display.\n- Look for upgradeable RAM slots.\n- Check student discounts and bank offers, which can bring these under ₹55k.\n\nSources:\n- [Gamingnation: Best Laptop Under 60000 (Dec 2026)](https://gamingnation.in/best-gaming-laptops-under-60000/)\n- [BudgetTech: Best Laptops Under ₹60,000](https://budgettech.in/best-laptops-under-60000/)\n- [TechVerma: Best Laptops Under 60000](https://www.techverma.com/best-laptops-under-60000-india-2026/)\n- [GadgetVeda: 14 Best Laptops Under ₹60,000](https://gadgetveda.com/best-laptops-under-60000/)\n- [SearchProductsOnline: Best Laptop Under ₹60,000](https://searchproductsonline.com/best-laptop-under-60000/)",
+      "urls": [
+        "https://gamingnation.in/best-gaming-laptops-under-60000/",
+        "https://budgettech.in/best-laptops-under-60000/",
+        "https://www.techverma.com/best-laptops-under-60000-india-2026/",
+        "https://gadgetveda.com/best-laptops-under-60000/",
+        "https://searchproductsonline.com/best-laptop-under-60000/"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.05673270000000001,
+      "duration_ms": 17686,
+      "wall_s": 19,
+      "exit_code": 0,
+      "turns": 3,
+      "tokens": {
+        "input": 6,
+        "output": 1249,
+        "cache_read": 57383,
+        "cache_creation": 6623,
+        "total": 65261
+      }
+    },
+    "meso": {
+      "answer": "Here are three options under ₹60k, with Amazon.in prices seen on 15 Dec 2026 (delivery to Gurugram 122016, Delhi NCR). My search was thin: Google returned no results and Flipkart blocked access, so these come from Amazon only. I haven't opened each product page to check stock, and prices on Amazon change often.\n\n| | **Lenovo V15 G4** | **Acer Aspire Lite AL15-41** | **HP 255 G10** |\n|---|---|---|---|\n| Price | **₹59,690** (MRP ₹78,990) | **₹59,990** | **₹54,800** (MRP ₹85,000) |\n| CPU | Ryzen 5 7520U (4-core) | Ryzen 5 5625U (6-core) | Ryzen 3 7335U (4-core) |\n| RAM / storage | 16GB DDR5 / 512GB NVMe | 16GB / 512GB | 16GB DDR5 / 512GB |\n| Display | 15.6\" FHD | 15.6\" FHD, 1.59 kg | 15.6\" FHD |\n| OS / extras | Windows 11 | Windows 11, Office 2024 + M365 Basic | Windows 11 |\n| Amazon rating | 4.0 (554 reviews) | 4.0 (95 reviews) | 4.3 (979 reviews) |\n| Pros | Fast DDR5 RAM, most reviewed of the Ryzen 5 options, \"300+ bought in past month\" | Six cores help with compiling and running VMs, includes Office | Cheapest, best rating, HDMI and USB-C |\n| Cons | Right at the ₹60k ceiling, plain business-style build | Older CPU generation, few reviews, ₹10 more than the Lenovo | Only a Ryzen 3, so weakest for VMs and Docker |\n\n**Pick: Lenovo V15 G4.** It's the best balance of CPU, DDR5 RAM and a track record of buyers for coding, VMs, Docker and light ML. If you run multiple VMs or heavy builds, the Acer's six cores are the better choice. If you need to stay under ₹55k, the HP is a reasonable compromise.\n\nThings to check before you buy:\n- **Specs:** Many listings in this range are Ryzen 3 or Core i3 with 8GB RAM, so confirm the CPU and RAM on the exact page.\n- **Alternative:** Lenovo V14 with i5-13420H is ₹59,670, but it has only 8GB RAM. It can be upgraded, but that's an extra cost.\n- **Graphics:** None of these has a dedicated GPU, so serious ML training or gaming will need cloud or Colab.\n\nI have 3 sites left in my budget if you want me to check another store such as Croma or Reliance Digital. I can also set up a price-drop monitor on any of these three.",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.19638100000000003,
+      "duration_ms": 44051,
+      "wall_s": 45,
+      "exit_code": 0,
+      "turns": 16,
+      "tokens": {
+        "input": 24,
+        "output": 4090,
+        "cache_read": 383050,
+        "cache_creation": 29282,
+        "total": 416446
+      }
+    }
+  },
+  "I1": {
+    "baseline": {
+      "answer": "For a 1-year FD, small finance banks pay the most among DICGC-insured banks. The big banks pay noticeably less. These are aggregator figures and they disagree slightly, so confirm on the bank's own site before booking.\n\n| Category | Approx. 1-year rate (general) | Notes |\n|---|---|---|\n| Small finance banks | 7.25%–7.50% | Unity SFB about 7.50% (8.00% for senior citizens). Suryoday and Ujjivan about 7.25%. |\n| Large banks (SBI, HDFC, ICICI) | About 6.25% | Lower rates, but the safest of the options listed here. |\n| Post Office 1-year TD | 6.9% | Sovereign-backed. |\n| NBFCs | Up to 7.5%–8.6% | Mahindra Finance about 7.5%. Muthoot Capital Services about 8.6%. These deposits are not covered by DICGC insurance. |\n| Co-operative banks | Up to 9.5% | Mudalagi Co-operative Bank is the highest listed. This is a small, less-regulated bank, so check it carefully. |\n\n- **Best balance of yield and safety:** a small finance bank, around 7.25%–7.5%. Deposits are insured up to ₹5 lakh per depositor per bank, so spread larger sums across banks.\n- **Best for safety:** the Post Office at 6.9%. It beats SBI, HDFC and ICICI at 6.25% and is sovereign-backed.\n- **Be wary of the highest headline rates.** The 8.6% to 9.5% figures come from NBFCs and a co-operative bank, where the risk is higher.\n\nSenior citizens usually get an extra 0.25%–0.50% on top of these rates.\n\nSources:\n- [Best FD Interest Rates – Paisabazaar](https://www.paisabazaar.com/fixed-deposit/best-fd-rates/)\n- [FD Rates Dec 2026 – RateScan](https://ratescan.in/fixed-deposit/)\n- [1-Year FD Interest Rates 2026 – MyMoneyWay](https://www.mymoneyway.in/2026/11/1-year-fd-interest-rates.html)\n- [Highest FD Interest Rates December 2026 – FDInterestRates](https://fdinterestrates.com/highest-fd-rates/)\n- [1 Year FD Interest Rates 2026 – FDBatao](https://fdbatao.com/1-year-fd-rates)\n- [FD rates of 47 Indian banks – fds.money](https://fds.money/)\n- [FD Interest Rates Today – FinancialCalculator.io](https://financialcalculator.io/fd-rates-tracker)",
+      "urls": [
+        "https://www.paisabazaar.com/fixed-deposit/best-fd-rates/",
+        "https://ratescan.in/fixed-deposit/",
+        "https://www.mymoneyway.in/2026/11/1-year-fd-interest-rates.html",
+        "https://fdinterestrates.com/highest-fd-rates/",
+        "https://fdbatao.com/1-year-fd-rates",
+        "https://fds.money/",
+        "https://financialcalculator.io/fd-rates-tracker"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0558994,
+      "duration_ms": 16128,
+      "wall_s": 18,
+      "exit_code": 0,
+      "turns": 3,
+      "tokens": {
+        "input": 6,
+        "output": 1210,
+        "cache_read": 57389,
+        "cache_creation": 6529,
+        "total": 65134
+      }
+    },
+    "meso": {
+      "answer": "The best 1-year FD rates are at small finance banks. Among regular banks, Bandhan and DCB lead. Rates below are for general (non-senior) customers, per Paisabazaar's table dated 9 Dec 2026. I assumed regular FDs, and I used Delhi only as a detected default, since FD rates are national.\n\n**Best 1-year rates, small finance banks (SFBs)**\n\n| Bank | 1-yr rate (% p.a.) |\n|---|---|\n| Unity SFB | 7.50 |\n| Jana SFB | 7.30 |\n| Suryoday SFB | 7.25 |\n| Ujjivan SFB | 7.25 |\n| Equitas SFB | 7.10 |\n\n**Best 1-year rates, regular banks**\n\n| Bank | 1-yr rate (% p.a.) |\n|---|---|\n| Bandhan Bank | 7.00 |\n| Capital SFB | 7.00 |\n| SBM Bank | 7.10 |\n| DCB Bank | 6.90 |\n| RBL Bank | 6.90 |\n| Tamilnad Mercantile Bank | 6.80 |\n| Yes Bank / IndusInd | 6.75 |\n\n**Big banks, for comparison**\n\n| Bank | 1-yr rate (% p.a.) |\n|---|---|\n| Bank of India | 6.60 |\n| Canara Bank | 6.60 |\n| Standard Chartered | 6.60 |\n| SBI | 6.25 |\n| HDFC Bank | 6.25 |\n| ICICI Bank | 6.25 |\n| Axis Bank | 6.25 |\n\nPost Office 1-year is 6.90%. Senior citizens usually get another 0.25–0.75%.\n\n- **Safety:** Deposits are insured up to ₹5 lakh per depositor per bank (DICGC), including at SFBs. Above that, you are relying on the bank itself, which is where SFBs carry more risk than the large banks.\n- **Gap between sources:** The Scripbox 1-year page lists only some banks, with no SFBs. It lists DCB at 6.9% and Tamilnad Mercantile at 6.8%, which match Paisabazaar. Its page metadata is dated 2025, so I treated Paisabazaar as the main source.\n- **Not verified:** I didn't check these rates on the banks' own sites. Check the bank's rate page or app before booking, because rates can change and some banks have special tenures such as 400 days.\n- **Coverage:** I used 1 of 2 Google searches and 2 of 5 sites, so the remaining budget was unused.\n\nDo you want me to check the top banks' official pages, or set up a monitor to alert you when these rates change?",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.3967465,
+      "duration_ms": 71988,
+      "wall_s": 74,
+      "exit_code": 0,
+      "turns": 16,
+      "tokens": {
+        "input": 24,
+        "output": 3538,
+        "cache_read": 533745,
+        "cache_creation": 76986,
+        "total": 614293
+      }
+    }
+  },
+  "S3": {
+    "baseline": {
+      "answer": "Several HSR Layout options look like they come in under ₹600, but the prices come from search snippets and I haven't checked them on the live pages.\n\n| Space | Listed day price | Notes |\n|---|---|---|\n| Cuppa Redefined (work café, HSR) | 300 (starting) | Cheapest I found |\n| Bhive Workspace HSR | 200–300 | Two figures appear on the same page |\n| BLR Brewing Co. (HSR) | 400 | Brewery/café-style space |\n| Startup Huts (HSR, Unit 1) | about ₹600 | Right at your limit |\n\n- **Currency:** myHQ shows many of its prices in \"credits\". I couldn't confirm that one credit equals ₹1, so the myHQ numbers may not be rupees.\n- **Missing price:** The main myHQ HSR Layout day-pass page didn't show a price in the snippet.\n- **Regus:** It has an HSR Layout centre, but I found no day-pass price. It's usually pricier, so I'd skip it for this budget.\n\nIf you want a proper desk and reliable Wi-Fi, Bhive is probably the best value. A café-style space like Cuppa Redefined or BLR Brewing is cheaper but noisier. Before you book, open the listing and check the final price including GST, the opening hours, and whether a day pass is available on the date you want.\n\nSources:\n- [myHQ: day pass in HSR Layout](https://myhq.in/bangalore/day-pass/hsr-layout)\n- [myHQ: Bhive Workspace HSR Layout](https://myhq.in/flexi/coworking-space/bhive-workspace-hsrlayout?date=1708972200000)\n- [myHQ: Bhive Workspace HSR Layout 2](https://myhq.in/flexi/coworking-space/bhive-workspace-hsrlayout-2)\n- [myHQ: Cuppa Redefined HSR Layout](https://myhq.in/flexi/coworking-space/cuppa-redefined-hsrlayout)\n- [myHQ: BLR Brewing Co. HSR Layout](https://myhq.in/flexi/coworking-space/blr-brewing-co-hsrlayout)\n- [myHQ: Two Cups and a Story HSR Layout](https://myhq.in/flexi/coworking-space/two-cups-and-a-story-hsrlayout)\n- [CoworkingCafe: Startup Huts Unit 1](https://www.coworkingcafe.com/coworking-property/in/ka/bangalore/startup-huts-unit-1/)\n- [Regus HSR Layout](https://www.regus.com/en-gb/india/bangalore/hsr-layout/coworking)",
+      "urls": [
+        "https://myhq.in/bangalore/day-pass/hsr-layout",
+        "https://myhq.in/flexi/coworking-space/bhive-workspace-hsrlayout?date=1708972200000",
+        "https://myhq.in/flexi/coworking-space/bhive-workspace-hsrlayout-2",
+        "https://myhq.in/flexi/coworking-space/cuppa-redefined-hsrlayout",
+        "https://myhq.in/flexi/coworking-space/blr-brewing-co-hsrlayout",
+        "https://myhq.in/flexi/coworking-space/two-cups-and-a-story-hsrlayout",
+        "https://www.coworkingcafe.com/coworking-property/in/ka/bangalore/startup-huts-unit-1/",
+        "https://www.regus.com/en-gb/india/bangalore/hsr-layout/coworking"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.05733590000000001,
+      "duration_ms": 15427,
+      "wall_s": 18,
+      "exit_code": 0,
+      "turns": 3,
+      "tokens": {
+        "input": 6,
+        "output": 1240,
+        "cache_read": 57386,
+        "cache_creation": 6851,
+        "total": 65483
+      }
+    },
+    "meso": {
+      "answer": "I found a few day passes under ₹600 close to HSR Layout. There are very few true HSR options at this price. Prices are what the listing pages showed on 15 Dec 2026, not re-checked at the venue.\n\nI assumed Bengaluru, taken from your profile, and a single hot desk for one person.\n\n| # | Place | Area | Price/day | Source |\n|---|---|---|---|---|\n| 1 | **Teatings** (work cafe) | HSR Layout, 7.8 km from the myHQ city-centre point (not from HSR) | ₹300 cover charge, with ₹50 off on your bill. The listing also shows ₹400 struck through. | [myHQ](https://myhq.in/bangalore/day-pass/hsr-layout) |\n| 2 | **Hubstairs CoWorks** | BTM Layout, 3.8 km from HSR | ₹250 | [Qdesq](https://flexi.qdesq.com/in/bangalore/btm-layout/hubstairs-coworks-blr894) |\n| 3 | **Clayworks – Vaishnavi Senate** | BTM Layout, 7.7 km | ₹249 on myHQ, listed at ₹399 | [myHQ](https://myhq.in/flexi/coworking-space/clayworks-senate) |\n| 4 | **Urban Work Space** | Koramangala, 3.4 km | ₹400 | [Qdesq](https://flexi.qdesq.com/in/bangalore/koramangala/urban-work-space-bng237) |\n| 5 | **GoSpaze Coworking** | Bellandur, 2.6 km | ₹490 | [Qdesq](https://flexi.qdesq.com/in/bangalore-bengaluru-bangalore-east/bellandur-sarjapura-road/gospaze-coworking-bellandur-bng193) |\n| 6 | **Aspire Coworks**, **Workhome**, **Colab Work Space**, **Mangalam Business Centre** | Koramangala, about 3–4 km | ₹500 each | [Qdesq HSR list](https://flexi.qdesq.com/flexible-desk/hsr-layout) |\n| 7 | **Rainmakers** | Koramangala | ₹600 (at your cap, not under it) | [Qdesq HSR list](https://flexi.qdesq.com/flexible-desk/hsr-layout) |\n\n- **Teatings** is the only listing I found inside HSR itself. It is a work cafe, so you pay a cover charge that you can redeem against food and drink. It showed hours of 9:00 am to 1:01 pm on Tuesday, so check it is open when you want to go. The page may well be a data glitch, so confirm before you go.\n- **myHQ** has other options in the ₹374–₹449 range, but they are 6–11 km away (awfis Mantri Commerce in JP Nagar, awfis Vajram Esteva in Varthur, Clayworks in JP Nagar). They looked less convenient.\n- **Qdesq** prices exclude GST, according to a Google snippet from a cost guide. That guide also says a typical coworking day pass costs ₹600–650 before GST.\n- **Alternates:** Worktime Coworking in Bellandur (₹650) and Mayfair Coworks in Koramangala (₹650) are just over budget. BHIVE and the other HSR-based operators (Hustlehub, 91Springboard) didn't show a usable price, so I can't confirm them.\n\n**Not verified:** the myHQ detail page for Teatings returned 403 when I re-checked it, so I only have the listing-page price, not the venue's own page. I did not re-check any Qdesq prices either.\n\n**Coverage:**\n- **Searches and sites:** 2 of 2 Google searches used. I opened 4 of 5 sites: myHQ, Qdesq, Reddit and BHIVE.\n- **Blocked or failed:** Reddit blocked automated access, so I could not read its HSR coworking thread. The BHIVE URL I guessed returned a 404. BHIVE does list 9 HSR locations, and its pass booking page is at booking.bhiveworkspace.com.\n- **Not done:** I didn't open Awfis, WeWork or COWRKS directly, and I didn't open any other operator's own site.\n\nI took no actions on your behalf. If you want, I can have a go at the BHIVE HSR sites, or set up a monitor to alert you if a day pass in HSR drops below ₹400.",
+      "urls": [
+        "https://myhq.in/bangalore/day-pass/hsr-layout",
+        "https://flexi.qdesq.com/in/bangalore/btm-layout/hubstairs-coworks-blr894",
+        "https://myhq.in/flexi/coworking-space/clayworks-senate",
+        "https://flexi.qdesq.com/in/bangalore/koramangala/urban-work-space-bng237",
+        "https://flexi.qdesq.com/in/bangalore-bengaluru-bangalore-east/bellandur-sarjapura-road/gospaze-coworking-bellandur-bng193",
+        "https://flexi.qdesq.com/flexible-desk/hsr-layout"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.36672960000000004,
+      "duration_ms": 85566,
+      "wall_s": 87,
+      "exit_code": 0,
+      "turns": 16,
+      "tokens": {
+        "input": 18,
+        "output": 4051,
+        "cache_read": 360356,
+        "cache_creation": 72537,
+        "total": 436962
+      }
+    }
+  },
+  "T1": {
+    "baseline": {
+      "answer": "I couldn't find a cartoon-print winter hoodie in size M under ₹1500 that I can confirm is in stock, so I have no buy link I can vouch for.\n\n**Checked and ruled out**\nBoth Hello Swanky hoodies are cartoon-print, 400 GSM fleece zipper hoodies at ₹1,209. I opened both pages, and every size, including M, is sold out. The \"Add to cart\" button reads \"Sold out.\"\n- [Cool Bear Trio Cartoon Graphic Hoodie](https://helloswanky.com/products/cool-bear-trio-cartoon)\n- [Fun Cartoon Gang Van Ride Graphic Hoodie](https://helloswanky.com/products/fun-cartoon-gang-van-ride-graphic-hoodie-stylish-casual-wear)\n\nThe descriptions on both pages mention a \"Mickey Mouse\" print, which doesn't match the product names, so the copy may be reused from another listing. Check back later in case they restock.\n\n**Not checked**\nI didn't open these pages, so I don't know whether size M is in stock or whether the print is a cartoon.\n- [Nykaa Fashion: Bewakoof Warm Hearts graphic hoodie](https://www.nykaafashion.com/bewakoof-jet-black-warm-hearts-graphic-printed-hoodies/p/24843403)\n- [Nykaa Fashion: Bewakoof Gardenia Cyber Samurai oversized hoodie](https://www.nykaafashion.com/bewakoof-men-s-gardenia-cyber-samurai-graphic-printed-oversized-hoodie/p/18203621)\n- [Nykaa Fashion: Bewakoof Batman oversized hoodie](https://www.nykaafashion.com/bewakoof-official-dc-merchandise-batman-men-s-purple-graphic-printed-oversized-hoodie/p/18203622)\n- [Meesho: men's printed cotton hoodie jacket](https://www.meesho.com/men-top-wear-active-printed-cotton-hoodie-jacket/p/5os7l)\n\nBewakoof prices on Nykaa vary by design, and some of these may be over ₹1500. The Meesho listing is only a possibility: it's cotton and may not be warm enough for winter.\n\nI can open the Bewakoof and Meesho pages one by one and check price, size M and print. I could also search The Souled Store and Myntra directly. Which would you like?\n\nSources:\n- [Hello Swanky: Cool Bear Trio](https://helloswanky.com/products/cool-bear-trio-cartoon)\n- [Hello Swanky: Gang Van Ride](https://helloswanky.com/products/fun-cartoon-gang-van-ride-graphic-hoodie-stylish-casual-wear)\n- [Nykaa Fashion: Bewakoof Warm Hearts](https://www.nykaafashion.com/bewakoof-jet-black-warm-hearts-graphic-printed-hoodies/p/24843403)\n- [Nykaa Fashion: Bewakoof Cyber Samurai](https://www.nykaafashion.com/bewakoof-men-s-gardenia-cyber-samurai-graphic-printed-oversized-hoodie/p/18203621)\n- [Nykaa Fashion: Bewakoof Batman](https://www.nykaafashion.com/bewakoof-official-dc-merchandise-batman-men-s-purple-graphic-printed-oversized-hoodie/p/18203622)\n- [Meesho: printed cotton hoodie jacket](https://www.meesho.com/men-top-wear-active-printed-cotton-hoodie-jacket/p/5os7l)",
+      "urls": [
+        "https://helloswanky.com/products/cool-bear-trio-cartoon",
+        "https://helloswanky.com/products/fun-cartoon-gang-van-ride-graphic-hoodie-stylish-casual-wear",
+        "https://www.nykaafashion.com/bewakoof-jet-black-warm-hearts-graphic-printed-hoodies/p/24843403",
+        "https://www.nykaafashion.com/bewakoof-men-s-gardenia-cyber-samurai-graphic-printed-oversized-hoodie/p/18203621",
+        "https://www.nykaafashion.com/bewakoof-official-dc-merchandise-batman-men-s-purple-graphic-printed-oversized-hoodie/p/18203622",
+        "https://www.meesho.com/men-top-wear-active-printed-cotton-hoodie-jacket/p/5os7l"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.09613113999999999,
+      "duration_ms": 43078,
+      "wall_s": 44,
+      "exit_code": 0,
+      "turns": 5,
+      "tokens": {
+        "input": 8,
+        "output": 1874,
+        "cache_read": 81819,
+        "cache_creation": 10253,
+        "total": 93954
+      }
+    },
+    "meso": {
+      "answer": "I found cartoon-print hoodie product pages on Amazon.in, but I couldn't verify any of them. Treat the links below as candidates, not confirmed matches.\n\nMy checks of all three product pages (price, size M in stock) failed because Amazon returned a 503 bot block. That means I haven't confirmed that these links open, what they cost, or that size M is available. I'm not going to call them \"working\" links. I assumed men's or unisex, and Delhi from your network.\n\n**Amazon.in product pages (cartoon-print hoodies):**\n| Product | Link |\n|---|---|\n| KANHUZZZ Cartoon Sleeve Casual Sweatshirt | https://www.amazon.in/dp/B0FWR8DXYK |\n| PDKFASHIONS Cartoon Sweatshirt Hoodie | https://www.amazon.in/dp/B0DGG6S7KM |\n| TAGDO Casual Cartoon Sweatshirt (Bull, HDY-2044) | https://www.amazon.in/dp/B0FJ2KYKV1 |\n\n- **Price:** The search results did show a \"Cartoon Print Hooded Neck Sweatshirt Fleece\" at ₹499 (MRP ₹999) and a \"Men's Graphic Print Pullover Hoodie\" at ₹599. I couldn't tie those prices to a specific link above, so I haven't assigned them. Open each page to see the current price.\n- **Size and variant:** Each listing has several variants, which are separate ASINs (Amazon's product IDs). Size M has to be selected on the page.\n- **Other cartoon and anime hoodies in the results:** I saw Garfield, Disney Mickey Mouse and Naruto (₹1,209) hoodies, but I didn't get product links for them.\n\n**Coverage:**\n- **Amazon.in:** The search worked.\n- **Myntra:** My filter URL returned \"no matches\", so I got nothing from it.\n- **Flipkart:** It blocked automated access (robots), so I skipped it.\n- **Google searches:** I used none of my 2.\n- **Budget:** 3 of 5 sites used.\n\nI can use the remaining budget to find cartoon hoodies on Myntra through a corrected search and to look for other sellers. I can also set up a monitor to catch price drops. Tell me if you want any of that, or if you want women's or kids' sizing instead.",
+      "urls": [
+        "https://www.amazon.in/dp/B0FWR8DXYK",
+        "https://www.amazon.in/dp/B0DGG6S7KM",
+        "https://www.amazon.in/dp/B0FJ2KYKV1"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.3408849,
+      "duration_ms": 81555,
+      "wall_s": 84,
+      "exit_code": 0,
+      "turns": 25,
+      "tokens": {
+        "input": 38,
+        "output": 7778,
+        "cache_read": 837769,
+        "cache_creation": 44813,
+        "total": 890398
+      }
+    }
+  },
+  "T2": {
+    "baseline": {
+      "answer": "I don't know where you are, and I can't get your location from this environment. Which city or neighborhood should I search?\n\nTwo other things would help:\n- **Which weekend days?** I'd assume Saturday, Dec 19 and Sunday, Dec 20, 2026, unless you tell me otherwise.\n- **What kind of networking?** For example tech, startups, finance, creative, or general professional. Tell me your vibe for the parties too, such as holiday mixers, social meetups, or something else.\n\nHouse parties are usually private and invite-only, so they rarely show up in public listings. I can search Meetup, Eventbrite, Luma, and Partiful-style public events. Once I have your city, I'll run the search.",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0230242,
+      "duration_ms": 4038,
+      "wall_s": 5,
+      "exit_code": 0,
+      "turns": 1,
+      "tokens": {
+        "input": 2,
+        "output": 283,
+        "cache_read": 15822,
+        "cache_creation": 4652,
+        "total": 20759
+      }
+    },
+    "meso": {
+      "answer": "I found four networking and community events for this weekend in Delhi NCR, and no house parties. I didn't run the link-verification step, so none of the links below are confirmed. The dates and times come straight from the listings.\n\nI used Delhi, based on your network location. Tell me if that's wrong. I read \"this weekend\" as Sat 19 – Sun 20 Dec 2026.\n\n## Networking and community events (all Sat 19 Dec, all listed as free)\n\n| Event | Time | Where | Notes |\n|---|---|---|---|\n| [Codex Community LIVE: New Delhi](https://luma.com/codexlivedel) | 14:00–19:00 | Aerocity | Tech community meetup. |\n| [Entrepreneurship D2C & Networking](https://luma.com/dqgp9s0l) | 15:30–18:30 | Ofis Square Tower, Gurugram | This is the closest match to a networking event. |\n| [Grok Bot Delhi](https://luma.com/grok-bot-delhi) | 11:00–15:00 | New Manglapuri | Tech/AI meetup. I'm not sure of its exact format. |\n| [The Big Aaaaart Walk, Delhi](https://luma.com/4vryl8bz) | 16:00–19:00 | Kent's, New Delhi | Social art walk, but it's **sold out**. |\n\nYou have to RSVP on Luma yourself. I didn't register you for anything.\n\n## What I didn't find\n- **House parties:** I found no listings. They're mostly private or invite-only, usually shared through Instagram, WhatsApp or Facebook groups, and I can't read those without a login. If you want me to try, I can open a login window where you sign in yourself. I never type credentials.\n- **Sunday 20 Dec:** Luma had nothing for Sunday. allevents.in listed only a cultural event, \"Pratibha Ke Rang\".\n- **allevents.in:** Its weekend listings for 19–20 Dec were mostly concerts, comedy shows, melas and kids' workshops, such as the Darshan Raval tour, the Indian Sneaker Festival and a Christmas walk in Lutyens' Delhi. These were closer to ticketed outings than networking, so I left them out. The Christmas parties it listed are dated 24–26 Dec.\n\n## Coverage\n- **Luma:** read successfully.\n- **allevents.in:** read successfully.\n- **Meetup:** blocked, because its robots.txt disallows that search path. I didn't work around it, so Meetup groups aren't covered.\n- **district.in:** the Delhi listing URLs I tried returned 404, so nothing came back.\n- **Google:** one search, which returned mostly stale or irrelevant pages. I didn't use the second.\n\nI can set up a monitor that re-checks these sources and tells you when new Delhi networking events or parties appear. Want me to?",
+      "urls": [
+        "https://luma.com/codexlivedel",
+        "https://luma.com/dqgp9s0l",
+        "https://luma.com/grok-bot-delhi",
+        "https://luma.com/4vryl8bz"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.26302517,
+      "duration_ms": 27290,
+      "wall_s": 109,
+      "exit_code": 0,
+      "turns": 6,
+      "tokens": {
+        "input": 12,
+        "output": 2711,
+        "cache_read": 247536,
+        "cache_creation": 19480,
+        "total": 269739
+      }
+    }
+  },
+  "T3a": {
+    "baseline": {
+      "answer": "I can't see your location, and I can't browse local listings without knowing your city. Here's what I can tell you now.\n\n**Price check:** In late 2026, a used iPhone 14 (128GB) in good condition usually costs about ₹28k–35k in India. Under ₹35k is realistic for 128GB. For 256GB, expect to be at the top of the range or over it. These are ballpark figures from my own knowledge, not live prices.\n\n**Where to look nearby:**\n- **Cashify, Sell4Bharat and Budli** are refurbished stores with a warranty (usually 6–12 months) and a return window. Many have physical outlets in metro cities.\n- **Amazon Renewed and Flipkart Refurbished** have the best return policies. Prices are often ₹30k–34k.\n- **OLX and Facebook Marketplace** are cheapest, but riskier. Only buy in person.\n- **Local electronics markets** are good for in-person checks and haggling. Examples are Nehru Place (Delhi), Lamington Road (Mumbai), Ritchie Street (Chennai) and SP Road (Bangalore).\n\n**Check before paying:**\n1. Dial `*#06#` and compare the IMEI to the box and Settings → General → About.\n2. Check **Settings → Battery → Battery Health**. Aim for 85% or higher.\n3. Confirm that Find My is off and that the phone is signed out of the previous owner's Apple ID.\n4. Check the Apple warranty status at checkgetsupport.apple.com using the serial number.\n5. Test Face ID, both cameras, speakers, charging and the mic.\n6. Ask for the original bill and check the CEIR/Sanchar Saathi portal to confirm the phone isn't blacklisted.\n7. Avoid any phone that shows \"Unknown part\" for the screen or battery.\n\nIf you tell me your city or area, I can look for specific listings and current prices. Tell me too whether you want 128GB or 256GB, and whether you'd rather have a warranty or the lowest price.",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0280826,
+      "duration_ms": 9104,
+      "wall_s": 11,
+      "exit_code": 0,
+      "turns": 1,
+      "tokens": {
+        "input": 2,
+        "output": 788,
+        "cache_read": 15826,
+        "cache_creation": 4654,
+        "total": 21270
+      }
+    },
+    "meso": {
+      "answer": "I searched Delhi (taken from your network location) and found several plain iPhone 14 listings under ₹35k on OLX. I haven't opened or re-verified any individual listing. The prices, battery health and dates below come from the OLX search page, read 15 Dec 2026 around 12:50 IST.\n\nFor reference, a refurbished iPhone 14 128GB is about ₹34,200–34,800 on Cashify, based on a Google snippet I didn't open. A Kirti Nagar shop listed on OLX asks ₹32,999 with a 6-month warranty and 7-day replacement. Used phones with no warranty should therefore cost clearly less than those.\n\n## Best matches (iPhone 14 128GB, ₹35k or less)\n| # | Price | Area | Details | Posted |\n|---|---|---|---|---|\n| 1 | ₹30,000 | \"Delhi\" (area not given) | 78% battery, original and never repaired, box and bill, 2 covers and cable. The price is negotiable. | 2 days ago |\n| 2 | ₹32,500 | Adhyapak Nagar | 80% battery, original display, Face ID and cameras work. No bill or box. | 7 Dec |\n| 3 | ₹32,000 | Rohini Sec 4 | 82% battery, \"good condition\". | 5 Dec |\n| 4 | ₹33,500 | Vikaspuri | 79% battery, 3 years old, a few scratches. | 15 Nov, so it may be stale |\n\n## Cheaper but riskier\n- **Chand Nagar, ₹30,000:** no bill or box, and the post says \"camera message only\", which is vague. Posted 7 Dec.\n- **Rohini Sec 4, ₹29,999:** the front camera doesn't work.\n- **Nangloi, ₹28,000:** the screen was replaced with an aftermarket display and the battery is described as \"boosted\" to 100%. That is likely a software trick or a replaced battery.\n- **Sultanpuri, ₹25,000:** cracked, display changed, 75% battery, no bill, and the seller wants to swap it for an iPhone 13 Pro.\n\n## Listings to avoid\n- **Madipur, ₹25,000 \"iphone 14/128\":** this is about ₹7k below the other 128GB listings, so I'd treat it as a scam risk. The same seller area has a ₹10,000 \"iPhone 14 Plus\" whose text admits it's a copy.\n\n## Alternates (iPhone 14 Plus, ₹35k or less)\n- Pitampura, ₹29,990, 128GB. The battery was replaced and it has usage marks. It's an Indian unit, handset only.\n- Tilak Nagar, ₹33,000, 128GB, 83% battery, Indian unit.\n- Pitampura, ₹35,990, a few hundred rupees over your budget.\n- Tilak Nagar, ₹25,999: Face ID doesn't work, so I'd skip it.\n\n## Safety checks before you pay\n- Meet in a public place in daylight, and don't pay anything in advance.\n- Check the IMEI on Apple's coverage page and in Settings > General > About.\n- Check Face ID, True Tone, cameras and charging, and look for a \"Unknown Part\" message under Settings > Battery.\n- Ask for the bill or a purchase screenshot. Listings without a bill, such as #2 and Chand Nagar, deserve extra caution.\n- I haven't contacted anyone. Say so if you want a draft message for the seller.\n\n## Coverage\n- I used 1 of 5 sites: OLX Delhi, with 1 query. I also used 1 of 2 Google searches.\n- I didn't search Facebook Marketplace, Quikr, Reddit or Cashify's own listings. If you want, I can add them.\n- I assumed Delhi and the 128GB base model. If you're elsewhere, give me the city or area and I'll re-run it. If you can stretch to 256GB or a Pro model, tell me.",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.2199976,
+      "duration_ms": 54783,
+      "wall_s": 57,
+      "exit_code": 0,
+      "turns": 10,
+      "tokens": {
+        "input": 12,
+        "output": 2949,
+        "cache_read": 181876,
+        "cache_creation": 43074,
+        "total": 227911
+      }
+    }
+  },
+  "T3b": {
+    "baseline": {
+      "answer": "I can't buy anything for you, but here are the legitimate ways to get Amazon gift card value at a discount.\n\n**Legitimate options**\n- **Amazon's own promotions:** Amazon sometimes gives bonus credit when you reload your balance or buy gift cards in bulk. Check the \"Gift Cards\" page for current offers.\n- **Bank and card offers (India):** HDFC SmartBuy, Axis Edge Rewards, ICICI iShop, and Amex Rewards often sell Amazon vouchers at 1–5% off or with bonus points. Reward-point redemption portals can also convert points into Amazon vouchers.\n- **Apps and wallets:** Paytm, PhonePe, Google Pay, and CRED run occasional cashback on gift card purchases. Check that the offer is live before you pay.\n- **Cashback sites and aggregators:** Sites like Zaggle and Pine Perks, or your employer's rewards platform, may list Amazon vouchers at a small discount.\n- **US options:** Credit card portals (Chase, Amex Offers) and grocery or fuel rewards programs sometimes discount Amazon cards.\n\n**Scam warnings**\n- Real discounts on Amazon vouchers are small, usually 1–10%. A 20–50% discount is almost always a scam.\n- Avoid resellers on Telegram, WhatsApp, Instagram, or marketplaces, and anyone who asks for payment by UPI, wire, or crypto. Voucher codes sold this way are often stolen or already redeemed.\n- Never share a voucher code with someone who contacted you, because redeemed codes can't be recovered.\n- Buy only from Amazon directly or from an authorized partner such as your bank's portal.\n\nWhich country are you in, and which cards or payment apps do you use? With that I can suggest the best current options. I can also search for live offers if you'd like.",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0276123,
+      "duration_ms": 7791,
+      "wall_s": 9,
+      "exit_code": 0,
+      "turns": 1,
+      "tokens": {
+        "input": 2,
+        "output": 741,
+        "cache_read": 15823,
+        "cache_creation": 4654,
+        "total": 21220
+      }
+    },
+    "meso": {
+      "answer": "Using Delhi (from your network). I assumed you want an Amazon India voucher and gave no amount. The best plain discount I found is about 3% off, from Woohoo.\n\n| Source | Voucher | Discount | Notes |\n|---|---|---|---|\n| [Woohoo](https://www.woohoo.in/amazon-shopping-voucher) (Pine Labs) | Amazon Shopping Voucher | **3% off** | The page opened and matched at 15:22 on 15 Dec. This is the voucher type you can spend on shopping. |\n| [Shotter Rewards](https://shotter.in/gift-card/amazon-pay) | Amazon Pay e-gift card | 2.5% off, plus 0.5% wallet cashback | I only read the homepage listing, not the product page. |\n| [Woohoo](https://www.woohoo.in/amazon-pay-digital-gift-voucher) | Amazon Pay e-gift card | 0.5% off | Only worth it if you need Amazon Pay balance. |\n\n- **Amazon's own gift card page:** it showed \"Flat 3–4% off\" banners on some cards. I didn't check which cards or terms, so confirm them at checkout on [Amazon.in](https://www.amazon.in/gift-card-store/b?node=3704982031).\n- **Card-based methods:** the search turned up Reddit, TechnoFino and DesiDime threads about 4–10% off. They come from bank card offers such as HDFC SmartBuy, which come and go. I didn't open them, so I can't confirm the current numbers.\n- **Skipped:** one other seller page appeared in the search. I didn't check it, and its pricing wasn't visible.\n- **Scam check:** I didn't run a formal scam check. These are established resellers, not peer-to-peer sellers, so I didn't use a formal check. Avoid anyone selling Amazon codes at a deep discount, such as 10% off or more, on Telegram or social media.\n- **Terms:** Amazon Pay balance and Shopping Vouchers differ in where you can spend them and when they expire. Check the terms before you buy.\n\nI used 3 of 5 sites and 1 of 2 Google searches. I haven't bought anything. If you tell me the amount and which cards you hold, I can check which bank offers beat 3% right now.",
+      "urls": [
+        "https://www.woohoo.in/amazon-shopping-voucher",
+        "https://shotter.in/gift-card/amazon-pay",
+        "https://www.woohoo.in/amazon-pay-digital-gift-voucher",
+        "https://www.amazon.in/gift-card-store/b?node=3704982031"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.19531930000000003,
+      "duration_ms": 67003,
+      "wall_s": 69,
+      "exit_code": 0,
+      "turns": 14,
+      "tokens": {
+        "input": 14,
+        "output": 2886,
+        "cache_read": 214593,
+        "cache_creation": 36243,
+        "total": 253736
+      }
+    }
+  },
+  "T4": {
+    "baseline": {
+      "answer": "I can't browse or post to listing sites from here, so here is a ready-to-post ad and a place to look. Edit the bracketed parts.\n\n**Draft ad**\n\n> **Looking for a female vegetarian flatmate, move-in February 2027**\n> [Room type: private room / shared room] in a [1/2/3 BHK] in [locality], about [X] min from Connaught Place by [metro/auto].\n> **Rent:** ₹[X] per month (≤ ₹18k) [plus/including] maintenance and electricity.\n> **Deposit:** [X months]\n> **Flat:** [furnished/semi-furnished], [AC/geyser/WiFi/washing machine/etc.]\n> **Looking for:** a female, vegetarian (egg-free kitchen if that matters) flatmate who is working or a professional, with [non-smoker / no loud parties / other preferences].\n> **About me:** [age, profession, working in CP, routine, vibe].\n> DM or WhatsApp [number] with a bit about yourself.\n\n**Areas that usually fit the commute and the budget**\n\nThese are my rough estimates, so check the actual commute on Google Maps at office hours.\n\n| Area | Link to CP | Typical shared-room cost |\n|---|---|---|\n| Karol Bagh / Patel Nagar | Blue Line, about 10–15 min | Mid-range, often ₹10–18k |\n| Rajouri Garden | Blue Line, about 25–30 min | Cheaper |\n| Laxmi Nagar / Mayur Vihar | Blue Line, about 25–30 min | Cheapest |\n| Lajpat Nagar / Defence Colony | Metro plus a change, about 25–30 min | Higher, the upper end of your budget |\n\n**Where to post or search**\n- NoBroker, Housing.com and NestAway for listings.\n- Facebook groups such as \"Flatmates in Delhi\" and \"Female flatmates Delhi NCR\", plus Reddit r/delhi.\n- Your own office WhatsApp or Slack groups, which tend to be the safest source.\n\n**Safety**\n- Meet in person or on a video call before committing.\n- Get a written rental agreement.\n- Don't pay a deposit before seeing the flat.\n\nIf you tell me whether you already have a flat or are looking for one together, and your preferred area, I can tailor the ad or write a shortlist and screening questions.",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0345608,
+      "duration_ms": 11209,
+      "wall_s": 12,
+      "exit_code": 0,
+      "turns": 1,
+      "tokens": {
+        "input": 2,
+        "output": 1231,
+        "cache_read": 15348,
+        "cache_creation": 5178,
+        "total": 21759
+      }
+    },
+    "meso": {
+      "answer": "I couldn't find any verified flatmate match for you. The sites I could reach blocked me or showed no listings, and both Google searches are used up.\n\nI assumed New Delhi from your profile, a room in a shared flat with a female flatmate, a vegetarian household, ₹18k or less for your share, and 30 minutes or less to Connaught Place. Move-in is February.\n\n**What I found**\n- **Google snippets only:** these are the only leads, and I couldn't open the posts to check them. They don't meet your criteria as far as I can tell.\n\n| Lead | What the snippet says | Why it falls short |\n|---|---|---|\n| [r/NewDelhi, \"Looking for a female roommate\"](https://www.reddit.com/r/NewDelhi/comments/1s8th3u/looking_for_a_female_roommate/) | Flat in South Ex Part 1, ₹7.5k per head, wants one or two female flatmates | The post date, vegetarian preference and move-in month aren't visible, and it may be old. |\n| [r/Delhi_teens, \"Space for a Roommate\"](https://www.reddit.com/r/Delhi_teens/comments/1x6k58o/space_for_a_roommate/) | ₹5k per person, 6-person setup | Not a typical shared-flat setup for a working professional. |\n| [r/delhi, \"Looking For Place with roommates (22 M)\"](https://www.reddit.com/r/delhi/comments/1optgvu/looking_for_place_with_roommates_22_m/) | Poster is a 22-year-old male looking for a place | Wrong role and gender. |\n\n**Coverage**\n- **Google:** my first search (a broad one for Connaught Place and nearby areas) returned irrelevant pages. The second (Reddit-only) gave the three snippets above.\n- **Reddit:** its robots.txt blocks meso's browser on search and thread pages, so I couldn't read any post.\n- **OLX:** blocked in the same way, and earlier timeouts are also on record for it.\n- **NoBroker:** the Delhi flatmates page loaded as an empty shell with no listings.\n- **Facebook groups:** skipped. They're usually the best source for flatmates but need a login, and I don't sign in for you.\n- **Budget:** 2 of 2 Google searches used, 3 of 5 sites touched. I didn't verify commute, freshness or scam risk for anything, because nothing reached that stage.\n\n**What would help most**\n1. **Facebook groups:** join groups such as \"Flatmates in Delhi NCR\" yourself, or tell me to open a sign-in window where you log in. I'd then search the groups read-only.\n2. **Other sources:** try NoBroker's flatmates page, Flatmates.in-type sites or Roomies-style sites in your own browser. I can draft a post for you to put up yourself.\n3. **Where to look:** the Delhi Metro Yellow, Blue and Violet lines (Karol Bagh, Patel Nagar, Rajiv Chowk, Mandi House, Laxmi Nagar) are generally within 30 minutes of Connaught Place. I haven't checked specific commute times.\n\nDo you want me to draft a flatmate-wanted post, with your criteria and no personal details, that you can paste into those groups?",
+      "urls": [
+        "https://www.reddit.com/r/NewDelhi/comments/1s8th3u/looking_for_a_female_roommate/",
+        "https://www.reddit.com/r/Delhi_teens/comments/1x6k58o/space_for_a_roommate/",
+        "https://www.reddit.com/r/delhi/comments/1optgvu/looking_for_place_with_roommates_22_m/"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.20868309999999998,
+      "duration_ms": 97283,
+      "wall_s": 99,
+      "exit_code": 0,
+      "turns": 17,
+      "tokens": {
+        "input": 16,
+        "output": 3810,
+        "cache_read": 258111,
+        "cache_creation": 36185,
+        "total": 298122
+      }
+    }
+  }
+}
