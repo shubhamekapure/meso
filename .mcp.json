@@ -1,8 +1,10 @@
 {
   "mcpServers": {
     "meso": {
-      "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/dist/index.js"]
+      "command": "/bin/sh",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/launch.sh"
+      ]
     }
   }
 }

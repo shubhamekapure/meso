@@ -29,6 +29,7 @@ PL="$STAGE/plugin"
 mkdir -p "$PL/mcp/dist" "$PL/mcp/seeds"
 cp -R .claude-plugin .mcp.json skills agents "$PL/"
 cp mcp/dist/index.js "$PL/mcp/dist/"
+cp mcp/launch.sh "$PL/mcp/"
 cp mcp/seeds/site-cards.json "$PL/mcp/seeds/"
 (cd "$PL" && zip -qr -X "$REL/meso-plugin.zip" . -x '*.DS_Store')
 N=$(unzip -Z1 "$REL/meso-plugin.zip" | wc -l | tr -d ' ')
