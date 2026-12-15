@@ -1,0 +1,6 @@
+# id|query  (demo set; meso runs get "Use the meso skill for this request." prefixed)
+D1|house parties and networking events near me this weekend
+D2|bachelor-friendly flat near Udyog Vihar, Gurgaon, budget ₹25k a month
+D3|find Air India voucher that someone is selling
+D4|winter hoodie with a cartoon print, size M, under ₹1500. Give me working buy links to the exact product pages.
+D5|used road bike under €400 in Berlin

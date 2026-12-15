@@ -1,0 +1,22 @@
+{
+  "D1": {
+    "A": "baseline",
+    "B": "meso"
+  },
+  "D2": {
+    "A": "meso",
+    "B": "baseline"
+  },
+  "D3": {
+    "A": "baseline",
+    "B": "meso"
+  },
+  "D4": {
+    "A": "meso",
+    "B": "baseline"
+  },
+  "D5": {
+    "A": "meso",
+    "B": "baseline"
+  }
+}

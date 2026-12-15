@@ -1,0 +1,226 @@
+{
+  "D1": {
+    "baseline": {
+      "answer": "I don't know where you are, and I can't read your location from here. Which city or neighborhood should I search?\n\nTwo other things would help:\n- **Dates:** I'll assume this coming weekend, Dec 19–20, 2026, unless you tell me otherwise.\n- **Vibe:** Do you want professional networking (startup, tech or industry mixers), social events, or both?\n\nA note on house parties: they're usually private and invite-only, so they rarely show up in public listings. I can search Eventbrite, Meetup, Luma and Partiful-style pages for public mixers, holiday parties and community events. Finding private house parties generally means asking friends or local community groups.",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0252287,
+      "duration_ms": 3174,
+      "wall_s": 5,
+      "exit_code": 0,
+      "turns": 1,
+      "tokens": {
+        "input": 2,
+        "output": 263,
+        "cache_read": 15387,
+        "cache_creation": 5264,
+        "total": 20916
+      }
+    },
+    "meso": {
+      "answer": "I found three open networking events for the weekend of Sat 19 – Sun 20 Dec, but no real house parties. The AllEvents results came back and added nothing better for networking.\n\n**Best bets (all free, checked on Luma)**\n- [Entrepreneurship D2C & Networking](https://luma.com/dqgp9s0l): Sat 3:30–6:30 pm, Ofis Square Tower, Gurugram. This is the closest fit for a networking event.\n- [Codex Community LIVE](https://luma.com/codexlivedel): Sat 2–7 pm, Aerocity. A tech community meetup.\n- [Grok Bot Delhi](https://luma.com/grok-bot-delhi): Sat 11 am–3 pm, New Manglapuri. Also a tech meetup.\n- [The Big Aaaaart Walk](https://luma.com/4vryl8bz) is sold out.\n\n**From AllEvents**\n\nAllEvents had no networking, mixer or house-party events for 18–20 Dec. The page had no listings under its meetups, business or parties categories for those dates, and I didn't open those category pages. The two networking events it did list fall just after the weekend, both free:\n- [Founders & Investors Table](https://allevents.in/new-delhi/the-founders-and-investors-table-2026-aerocity-tickets/80007685253017): Tue 22 Dec, 7 pm, Aerocity.\n- [D32 Business Network Launch](https://allevents.in/new-delhi/d32-business-network-launch-tickets/80002890044120): Wed 23 Dec, 10 am, Le Méridien, Connaught Place.\n\nWeekend events that only loosely fit:\n- [Christmas Walk in Lutyens' Delhi](https://allevents.in/new-delhi/christmas-cheer-a-festive-walk-in-lutyens-delhi-tickets/80001170942549): Sat 4 pm, INR 1,200. A guided group walk.\n- [German Christmas Market](https://allevents.in/new-delhi/german-christmas-market-2026/4100031263216636): Sat 11 am, INR 700.\n- [Christmas Express, Aerocity](https://allevents.in/new-delhi/christmas-express-worldmark-new-delhi-aerocity-tickets/80001583518819): runs through 20 Dec, free entry.\n- Most other weekend listings were concerts, comedy shows and expos.\n\n**House parties**\n\nNone turned up in public listings. They are usually invite-only and shared through Instagram, WhatsApp or Facebook groups, so I'd be wary of any ticketed \"house party\" page. An unverified Google snippet mentions [House & Beyond presents Kajo](https://tixcy.in), a club night on Fri 18 Dec at 8 pm at Naarma, Nehru Place. I haven't checked that page.\n\n**Coverage**\n- I used both Google searches and five sites (Luma, AllEvents, Reddit, Meetup, X). Reddit, Meetup and X all refused automated access (robots rules), so I skipped them.\n- I didn't open Facebook, which needs a login. If you'd like, I can open a sign-in window for you, but the search budget for this run is used up, so I'd have to start a new run.\n- Your location came from your network (Delhi). Tell me if that's wrong, for example if you're in Gurgaon or Noida.\n\nI can set up a monitor to flag new weekend events as they're posted, if you want.",
+      "urls": [
+        "https://luma.com/dqgp9s0l",
+        "https://luma.com/codexlivedel",
+        "https://luma.com/grok-bot-delhi",
+        "https://luma.com/4vryl8bz",
+        "https://allevents.in/new-delhi/the-founders-and-investors-table-2026-aerocity-tickets/80007685253017",
+        "https://allevents.in/new-delhi/d32-business-network-launch-tickets/80002890044120",
+        "https://allevents.in/new-delhi/christmas-cheer-a-festive-walk-in-lutyens-delhi-tickets/80001170942549",
+        "https://allevents.in/new-delhi/german-christmas-market-2026/4100031263216636",
+        "https://allevents.in/new-delhi/christmas-express-worldmark-new-delhi-aerocity-tickets/80001583518819",
+        "https://tixcy.in"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.4996974,
+      "duration_ms": 9740,
+      "wall_s": 98,
+      "exit_code": 0,
+      "turns": 2,
+      "tokens": {
+        "input": 4,
+        "output": 1326,
+        "cache_read": 93236,
+        "cache_creation": 3972,
+        "total": 98538
+      }
+    }
+  },
+  "D2": {
+    "baseline": {
+      "answer": "I haven't pulled live listings, so treat these ranges as ballpark figures to check against current listings.\n\n**What ₹25k gets you near Udyog Vihar**\n\n| Area | Distance to Udyog Vihar | Typical options | Rough rent |\n|---|---|---|---|\n| **Dundahera / Sector 21** | 5-10 min | Builder-floor 1BHK or studio in a village-style area | ₹12-20k |\n| **Sector 18 / 19 / 20** | Walkable to 5 min | Older 1BHK or 1RK, many bachelor-friendly | ₹15-22k |\n| **Chakkarpur / Sector 27** | 10-15 min | Builder-floor 1BHK, or a 2BHK shared with a flatmate | ₹15-25k |\n| **Sushant Lok 1** | 10-15 min | Better-quality 1BHK or a room in a shared flat | ₹20-28k |\n| **Sector 14 / 17** | 10-15 min | Old but central 1BHK | ₹15-22k |\n| **Sikanderpur** | 10-15 min | Studios close to the Rapid Metro and Sikanderpur metro | ₹15-24k |\n\n**Tips**\n- **Bachelor policy:** Many societies and owners in Gurgaon reject bachelors outright, and the policy varies by owner. Builder floors and village-style areas like Dundahera and Chakkarpur are the most flexible. Ask about the policy before you visit.\n- **Cost-cutting:** Sharing a 2BHK with a flatmate gives you a better flat than a solo 1BHK at the same cost.\n- **Co-living:** If you want furnished with no hassle, Zolo, Stanza Living and similar operators charge about ₹12-22k for a single room with food and Wi-Fi. They are usually bachelor-only, so there's no policy friction.\n- **Extra costs:** Budget for maintenance (₹1-3k in societies), electricity at about ₹8-10 per unit, brokerage of 15-30 days' rent, and a 2-month deposit.\n- **Search:** NoBroker, Housing, 99acres and MagicBricks are the main listing sites. Use the \"bachelors allowed\" filter. Facebook groups like \"Gurgaon Flats & Flatmates\" often have owner-direct listings with no brokerage.\n- **Commute:** The Udyog Vihar Rapid Metro stations and the Sikanderpur and Phase 3 metro areas matter a lot for convenience.\n\nIf you tell me whether you want solo, shared or furnished, and your office phase (1-5), I can narrow this down. I can also search live listings if you'd like.",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0348807,
+      "duration_ms": 10867,
+      "wall_s": 12,
+      "exit_code": 0,
+      "turns": 1,
+      "tokens": {
+        "input": 2,
+        "output": 1219,
+        "cache_read": 15387,
+        "cache_creation": 5287,
+        "total": 21895
+      }
+    },
+    "meso": {
+      "answer": "I found several flats near Udyog Vihar that fit ₹25k, and one is explicitly bachelor-friendly. I haven't opened any individual listing to confirm it's still live, so treat them as leads. All of them are rentals read from search pages, not individual listings.\n\nI assumed Gurgaon (from your profile), a 1 RK, 1 BHK or small 2 BHK, and bachelors allowed. If you want something different, tell me.\n\n**Shortlist, best first**\n\n| # | Flat | Rent | Why it fits | Source |\n|---|---|---|---|---|\n| 1 | 1 BHK, Sector 19, Udyog Vihar Phase 5 (near Nika World), 500 sq ft, fully furnished | ₹17,000, deposit ₹17,000 | Inside Udyog Vihar and open to all tenants, with plenty of room under budget | [NoBroker](https://www.nobroker.in/flats-for-rent-near-udyog-vihar-gurgaon) |\n| 2 | 1 BHK, Udyog Vihar (near the passport office, opposite Siemens), 420 sq ft, 1st of 4 floors | ₹17,000 | Listed as \"Bachelors/Family\". The furnishing is unclear: the page says both \"Unfurnished\" and a 1 BHK with AC, bed, fridge and washing machine. Listed by an agent, so a brokerage fee is likely. | [Magicbricks](https://www.magicbricks.com/flats-for-rent-in-udyog-vihar-gurgaon-pppfr) |\n| 3 | 2 BHK independent house, Sector 24 (DLF Phase 2, near Cyber City), 800 sq ft, fully furnished | ₹25,000 plus ₹300 maintenance, deposit ₹50,000 | Open to all tenants and negotiable. It suits two people sharing, but it is right at your cap. | NoBroker |\n| 4 | 1 RK, Blue Bells, Sector 24 (near Cyber City), fully furnished | ₹18,000 | Open to all tenants and a short commute to Udyog Vihar | NoBroker |\n| 5 | 1 RK, Sector 24, 16th Road (near Cyberhub), 240 sq ft, fully furnished | ₹17,000 | Open to all tenants. The room is small. | NoBroker |\n\n**Alternates**\n- **1 BHK, Sector 24, unfurnished:** ₹15,000 with a ₹30,000 deposit, open to all tenants. You would need to furnish it.\n- **2 BHK, Sector 18, near Ranbaxy:** ₹15,000 and unfurnished, but listed as family only, so it probably won't take bachelors.\n- **Facebook group post, Sectors 21–23:** a furnished 2 BHK \"nearby Udyog Vihar\" for \"family & bachelors\". The group is [Flat and Flatmates Gurugram](https://www.facebook.com/groups/flatandflatmatesgurugramncr/posts/1022136680881414/). I couldn't open it, so the rent is unknown.\n- **Facebook post, Sector 23:** a furnished 1 BHK at ₹24,000, no brokerage, from August 2026. That is probably already taken.\n- **Cheaper NoBroker listings:** I skipped a ₹10,000 1 BHK and a ₹12,000 1 RK. Prices that low usually mean the unit is poor or the listing is a bait ad.\n\n**Before you book**\n- Ask each owner directly whether they allow bachelors. Portal tags are often wrong.\n- Never pay a token or advance before seeing the flat in person.\n- NoBroker lists rent per month and shows owner contact only after you sign in, so I did not see any phone numbers.\n\n**Coverage**\n- **Worked:** NoBroker and Magicbricks (one page each).\n- **Blocked:** Reddit and Facebook refused automated access, so I have nothing from community posts beyond one Google snippet. Housing.com returned only a bot-check page. Housing.com does list 23 furnished bachelor flats in Udyog Vihar, but I couldn't read them.\n- **Not checked:** X, 99acres, OLX and NestAway, because I used all 5 sites allowed per run.\n- **Not done:** I did not verify listing links or run a scam screen.\n\nIf you connect Claude in Chrome, I can try Facebook groups, Housing.com and 99acres through your own browser.\n\nI can also set up a monitor that re-checks Udyog Vihar listings under ₹25k and tells you only what's new. Want that?",
+      "urls": [
+        "https://www.nobroker.in/flats-for-rent-near-udyog-vihar-gurgaon",
+        "https://www.magicbricks.com/flats-for-rent-in-udyog-vihar-gurgaon-pppfr",
+        "https://www.facebook.com/groups/flatandflatmatesgurugramncr/posts/1022136680881414/"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.2331419,
+      "duration_ms": 109713,
+      "wall_s": 112,
+      "exit_code": 0,
+      "turns": 20,
+      "tokens": {
+        "input": 22,
+        "output": 6045,
+        "cache_read": 359239,
+        "cache_creation": 34181,
+        "total": 399487
+      }
+    }
+  },
+  "D3": {
+    "baseline": {
+      "answer": "I didn't find any live Air India voucher listing. The only sellers that came up were old threads on DesiDime, a deals forum, and I couldn't confirm any of them is still active.\n\n- **DesiDime threads:** several posts offer Air India economy or premium economy vouchers, such as [airindia economy voucher](https://www.desidime.com/tradings/airindia-economy-voucher), [air india voucher both e and pe booking available](https://www.desidime.com/tradings/air-india-voucher-both-e-and-pe-booking-available) and [air india pe vouchers](https://www.desidime.com/tradings/air-india-pe-vouchers-865f408b-801a-4c98-af91-a8a936307e42). One post priced a voucher at about ₹3.5k plus taxes and was later marked sold.\n- **Resale breaks Air India's terms:** its [eVoucher terms](https://www.airindia.com/in/en/evoucher-terms-and-conditions.html) bar selling vouchers. A voucher that is resold can be seized and cancelled with no compensation, so you could pay and end up with nothing.\n- **Scam risk:** a paid voucher can be cancelled after the fact, and the seller has no way to prove it's genuine. If you go ahead, ask the seller to show the voucher balance and expiry in their Air India account. Don't pay by an irreversible method such as UPI to a stranger.\n\nA safer route is to buy from Air India directly, through its [travel vouchers page](https://www.airindia.com/fr/en/maharaja-club/vouchers/travel-vouchers.html) or [gift cards](https://giftcards.airindia.com/terms).\n\nIf you tell me which route, which type of voucher, and your budget, I can search more specifically. It would also help to know whether you meant a particular listing someone shared with you.\n\nSources:\n- [Air India eVoucher Terms and Conditions](https://www.airindia.com/in/en/evoucher-terms-and-conditions.html)\n- [DesiDime: airindia economy voucher](https://www.desidime.com/tradings/airindia-economy-voucher)\n- [DesiDime: air india voucher both e and pe booking available](https://www.desidime.com/tradings/air-india-voucher-both-e-and-pe-booking-available)\n- [DesiDime: air india pe vouchers](https://www.desidime.com/tradings/air-india-pe-vouchers-865f408b-801a-4c98-af91-a8a936307e42)\n- [Air India travel vouchers](https://www.airindia.com/fr/en/maharaja-club/vouchers/travel-vouchers.html)\n- [Air India gift card terms](https://giftcards.airindia.com/terms)",
+      "urls": [
+        "https://www.desidime.com/tradings/airindia-economy-voucher",
+        "https://www.desidime.com/tradings/air-india-voucher-both-e-and-pe-booking-available",
+        "https://www.desidime.com/tradings/air-india-pe-vouchers-865f408b-801a-4c98-af91-a8a936307e42",
+        "https://www.airindia.com/in/en/evoucher-terms-and-conditions.html",
+        "https://www.airindia.com/fr/en/maharaja-club/vouchers/travel-vouchers.html",
+        "https://giftcards.airindia.com/terms"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.060678600000000006,
+      "duration_ms": 17930,
+      "wall_s": 19,
+      "exit_code": 0,
+      "turns": 3,
+      "tokens": {
+        "input": 6,
+        "output": 1453,
+        "cache_read": 56925,
+        "cache_creation": 7139,
+        "total": 65523
+      }
+    },
+    "meso": {
+      "answer": "I found a few Air India voucher posts, but I couldn't open any of them, so none is verified. Reddit, OLX and Facebook all refused my browser (robots/forbidden), and I didn't try to get around that. What I have is the Google snippets only.\n\n**Leads (unverified)**\n\n| # | Post | Where | Posted | What the snippet says |\n|---|---|---|---|---|\n| 1 | [Selling one AirIndia flight voucher](https://www.reddit.com/r/delhimarketplace/comments/1phc3yw/selling_one_airindia_flight_voucher/) | r/delhimarketplace (Delhi) | 8 Dec 2025 | Usable on domestic flights, only taxes to be paid. No price shown. |\n| 2 | [Airindia voucher available, valid till 26nov](https://www.reddit.com/r/IndiaDealsExchange/comments/1ov0mfb/airindia_voucher_available_valid_till_26nov_dm_if/) | r/IndiaDealsExchange | about Nov 2025 | Says \"valid till 26 Nov\", and 26 Nov has already passed, so it has almost certainly expired. |\n| 3 | \"Selling air india premium vouchers\" | desidime.com | 28 Apr 2025 | 5 vouchers at ₹5.5k plus taxes each, expiring August. Expired. |\n\n- **Staleness:** every lead is at least a week old, and #2 and #3 are expired. #1 is the only one that could still be live. A year-old Reddit post is probably sold, so check whether the seller is still active.\n- **Warning signs:** #2 carries the subreddit's own caution that \"this information does not guarantee a successful trade\". It also asks buyers to DM, and DM-only sales with payment up front are a common voucher scam pattern. Neither Reddit post could be opened, so I couldn't check the seller's account or any price.\n- **Resale rules:** airlines often forbid reselling vouchers, so check Air India's terms first. Ask for the voucher code or the PNR to be validated before you pay, and pay only on a verified transfer, never by UPI \"collect\" or QR requests.\n\n**Safer alternative:** official discounted Air India gift vouchers are sold on Gyftr (about 1.5% off ₹10,000) and StanShop (up to 8% off). They cost more than a private resale but carry no scam risk. These are Google-snippet figures, not checked on the sites.\n\n**Coverage**\n- Both Google searches are used.\n- Reddit, OLX and Facebook Marketplace all came back forbidden and returned nothing.\n- X, Quikr and the voucher marketplaces were not searched, and 2 site slots are left.\n- You could open the Reddit links in your own browser. Connecting Claude in Chrome would let me read them with your session.\n\nI haven't contacted anyone or sent anything. If you'd like, I can draft a safe message to the seller of lead #1 to copy and send yourself, or set up a monitor for new listings.",
+      "urls": [
+        "https://www.reddit.com/r/delhimarketplace/comments/1phc3yw/selling_one_airindia_flight_voucher/",
+        "https://www.reddit.com/r/IndiaDealsExchange/comments/1ov0mfb/airindia_voucher_available_valid_till_26nov_dm_if/"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.14246199999999998,
+      "duration_ms": 55612,
+      "wall_s": 58,
+      "exit_code": 0,
+      "turns": 16,
+      "tokens": {
+        "input": 16,
+        "output": 3063,
+        "cache_read": 233400,
+        "cache_creation": 22115,
+        "total": 258594
+      }
+    }
+  },
+  "D4": {
+    "baseline": {
+      "answer": "I couldn't verify a product page that meets all three of your conditions: cartoon print, size M in stock, and under ₹1,500. The search tool only returns snippets, so I haven't opened these pages to confirm size or price. Prices and stock can also have changed since the snapshot.\n\n**Closest candidates (cartoon or character print)**\n- **[Bewakoof DC Batman purple oversized hoodie](https://www.nykaafashion.com/bewakoof-official-dc-merchandise-batman-men-s-purple-graphic-printed-oversized-hoodie/p/18203622):** It is a character print and is listed at a 68% discount. I didn't see the final price, so check that it is under ₹1,500 and that M is available.\n- **[Bewakoof Cyber Samurai graphic oversized hoodie](https://www.nykaafashion.com/bewakoof-men-s-gardenia-cyber-samurai-graphic-printed-oversized-hoodie/p/18203621):** It has an anime-style graphic. I didn't see its price or sizes.\n- **The Souled Store Official Superman oversized hoodie (blue):** It was listed at about ₹1,400, which is under budget. I didn't get a direct link, so search for it on Nykaa Fashion or thesouledstore.com.\n\n**Not suitable**\n- The Souled Store Batman grey hoodie is ₹1,647, over your budget.\n- The Bewakoof Marvel black-and-grey hoodie is ₹1,889, over your budget.\n- The Meesho hoodie at ₹317 has a text print, not a cartoon one.\n\nI can open these pages and confirm the current price and whether M is in stock. Tell me if you'd like that, and whether you want fleece-lined or oversized.\n\nSources:\n- [Bewakoof DC Batman purple hoodie (Nykaa Fashion)](https://www.nykaafashion.com/bewakoof-official-dc-merchandise-batman-men-s-purple-graphic-printed-oversized-hoodie/p/18203622)\n- [Bewakoof Cyber Samurai hoodie (Nykaa Fashion)](https://www.nykaafashion.com/bewakoof-men-s-gardenia-cyber-samurai-graphic-printed-oversized-hoodie/p/18203621)\n- [Printed hoodies for men (Nykaa Fashion)](https://www.nykaafashion.com/dp/printed-hoodies-for-men?p=3)\n- [Meesho designer hoodie](https://www.meesho.com/mens-designer-hoodies-designer-hoodies-pullover-hoodie-cool-sweatshirts-hoodies-tshirt-for-man-for-winter-sweatshirts/p/5ol5ej)",
+      "urls": [
+        "https://www.nykaafashion.com/bewakoof-official-dc-merchandise-batman-men-s-purple-graphic-printed-oversized-hoodie/p/18203622",
+        "https://www.nykaafashion.com/bewakoof-men-s-gardenia-cyber-samurai-graphic-printed-oversized-hoodie/p/18203621",
+        "https://www.nykaafashion.com/dp/printed-hoodies-for-men?p=3",
+        "https://www.meesho.com/mens-designer-hoodies-designer-hoodies-pullover-hoodie-cool-sweatshirts-hoodies-tshirt-for-man-for-winter-sweatshirts/p/5ol5ej"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0812982,
+      "duration_ms": 17232,
+      "wall_s": 19,
+      "exit_code": 0,
+      "turns": 4,
+      "tokens": {
+        "input": 6,
+        "output": 1406,
+        "cache_read": 56926,
+        "cache_creation": 9397,
+        "total": 67735
+      }
+    },
+    "meso": {
+      "answer": "I found one product that fits, and I could only partly check it. Most of the sites I tried gave me nothing usable.\n\n**Best match: COMIC STREET Men Printed Hooded Sweatshirt**\n- **Price:** ₹814 on Myntra, marked down from ₹1,799. That is well under your ₹1,500 limit.\n- **Size:** the Myntra listing card showed size M. I matched that card to this product by its position in the results. The link check itself did not confirm M is in stock, so check the size selector on the page.\n- **Link:** https://www.myntra.com/sweatshirts/comic+street/comic-street-men-printed-hooded-sweatshirt/37807644/buy\n- **Verified:** the page loads at that exact address, and the title and ₹814 price matched when I checked at 14:14 IST today.\n- **Cartoon print:** Myntra listed it under \"Cartoon Hooded Sweatshirts\". I didn't see the print itself, so look at the photos to confirm it's the style you want.\n- **Winter:** I haven't confirmed it's fleece-lined or warm. The listing only calls it a hooded sweatshirt.\n\n**Near miss: StyleCast x Revolte Comic Printed Sweatshirt**\n- **Price:** ₹1,087 in size M.\n- **Why it's only a near miss:** I couldn't get its product link or confirm that it's a hoodie. It's in the Myntra \"cartoon hoodie\" results if you want to look for it.\n\n**What didn't work**\n- **Bewakoof:** its search URL returned a 404 page.\n- **The Souled Store:** it blocked automated access, so I skipped it.\n- **Redwolf:** its search returned no results.\n- **Amazon.in:** the results page loaded, but I never read the products, so there are no Amazon links.\n- **Google:** one search returned only vague store links and marketplace listings, nothing I could verify.\n- **Flipkart and Ajio:** I didn't get to them. The run's limit of 5 websites was already used.\n\nIf you tell me a preferred brand or a specific character (Disney, Tom & Jerry, anime), I can run a narrower search. It would need a fresh run, though, because this one has used all 5 sites.",
+      "urls": [
+        "https://www.myntra.com/sweatshirts/comic+street/comic-street-men-printed-hooded-sweatshirt/37807644/buy"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.2516154,
+      "duration_ms": 109205,
+      "wall_s": 111,
+      "exit_code": 0,
+      "turns": 15,
+      "tokens": {
+        "input": 20,
+        "output": 3414,
+        "cache_read": 368594,
+        "cache_creation": 45144,
+        "total": 417172
+      }
+    }
+  },
+  "D5": {
+    "baseline": {
+      "answer": "Here's how to find a decent used road bike for under €400 in Berlin.\n\n**Where to look**\n- **Kleinanzeigen** (formerly eBay Kleinanzeigen) has the most listings. Search \"Rennrad\", \"Rennrad 56cm\" or \"Stahlrennrad\", and filter by price and distance.\n- **Facebook Marketplace** and **Vinted** also have some road bikes, usually at lower prices.\n- **Flohmarkt** days at Mauerpark (Sundays) and Boxhagener Platz sometimes have bikes. Haggle hard.\n- **Used-bike shops** like Fahrradhaus/Rad-Werkstatt stores in Neukölln, Kreuzberg and Friedrichshain carry refurbished bikes at €250–450 with some warranty. Search \"gebrauchte Fahrräder Berlin\".\n- **Bike kitchens** such as the Fahrradküche and Selbsthilfewerkstätten let you use tools and get help for a small fee.\n- **Buycycle** and **Decathlon Second Hand** are online options with some buyer protection.\n\n**What €400 gets you**\n- Entry-level aluminium or steel bikes from Decathlon (Triban), Rose, Canyon, Cube, Giant, Trek or Specialized.\n- Shimano Claris, Sora, Tiagra or older 105 groupsets.\n- Older steel frames from the 80s and 90s (Peugeot, Gazelle, Raleigh) are cheap and charming but may need new parts.\n\n**What to check**\n1. **Frame size.** Most adults ride 54–58cm. Stand over the top tube with about 2–3cm of clearance.\n2. **Frame condition.** Look for cracks, dents near the welds, and rust on steel. Avoid carbon frames with visible damage.\n3. **Drivetrain wear.** A rusty or stretched chain and worn cassette teeth can cost €60–100 to replace.\n4. **Brakes and tires.** Check pad wear and tire cracking. New tires cost about €40–60.\n5. **Wheels.** Spin them and look for wobble. Check for spoke damage.\n6. **Test ride.** Shift through all gears and brake hard.\n\n**Theft and legal**\n- Berlin has heavy bike theft, so ask for the **receipt or proof of purchase** and check the frame number against police stolen lists. Meet in a public place.\n- Avoid very cheap bikes from sellers who can't explain where the bike came from.\n- Buy a good lock (Abus or Kryptonite, around €50–80) and budget for it.\n\n**Budget tip:** Keep about €50–80 for a service (new chain, cables, tires), because even good used bikes often need one.\n\nIf you tell me your height, whether you want to commute or ride for fitness, and your preferred part of Berlin, I can narrow this down. I can also search for current listings if you'd like.",
+      "urls": [],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0327627,
+      "duration_ms": 9799,
+      "wall_s": 12,
+      "exit_code": 0,
+      "turns": 1,
+      "tokens": {
+        "input": 2,
+        "output": 1070,
+        "cache_read": 15347,
+        "cache_creation": 5131,
+        "total": 21550
+      }
+    },
+    "meso": {
+      "answer": "I didn't find any verified used road bike under €400 in Berlin. The sites that matter most for this search wouldn't let meso read them.\n\n**What came back**\n- **Kleinanzeigen**, the main Berlin used-bike market, blocked meso's browser because its robots.txt disallows it. I didn't try to get around that.\n- **Reddit** was blocked for the same reason.\n- **Buycycle** rate-limited the request, so I got no listings.\n- **Garazhka** is a local secondhand app, but its page only returned an empty shell with no listings.\n- **Velomarkt** has only one Berlin road-bike listing, and it doesn't qualify. It's a Kona at €585, over budget, and it looks like a mislabelled downhill mountain bike. The site also ships bikes rather than offering pickup.\n- **Google** returned two useful hints:\n  - A Facebook group post from 26 Sept 2026 in \"Bicycle Sport Bikes for Sale or Trade!\", a group with 81K members. It's old, and I couldn't read the price or details: [post](https://www.facebook.com/groups/3579235982340559/posts/4445517939045688/).\n  - A Kleinanzeigen snippet for a Giant Defy XS 43cm, Shimano Sora, at €475. That's over budget and in a very small frame size, and I couldn't get a link to the actual listing.\n\nI used all 5 sites and both Google searches, so Facebook Marketplace wasn't opened and I can't search further in this run.\n\n**Quickest ways to get results yourself**\n- Search Kleinanzeigen directly for \"Rennrad\" in Berlin with a max price of 400. This is where most sub-€400 bikes are listed.\n- Check Facebook Marketplace Berlin and the group linked above.\n- Good-value frames to look for are alloy Shimano 105 or Sora bikes from Giant, Cube, Scott or Canyon.\n- Before you buy, ask for the frame number and check for theft. Be wary of prices far below €250 and of any seller asking for payment in advance.\n\nIf you tell me your height (frame size) and whether you'd consider a gravel or cyclocross bike, I can draft German messages to sellers for you to send. I can also set up a monitor. Or if you connect Claude in Chrome, I can re-run this through your own browser, which may get past the blocks. I haven't done any of that yet.",
+      "urls": [
+        "https://www.facebook.com/groups/3579235982340559/posts/4445517939045688/"
+      ],
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.2739636,
+      "duration_ms": 103046,
+      "wall_s": 105,
+      "exit_code": 0,
+      "turns": 15,
+      "tokens": {
+        "input": 20,
+        "output": 3437,
+        "cache_read": 341376,
+        "cache_creation": 51354,
+        "total": 396187
+      }
+    }
+  }
+}

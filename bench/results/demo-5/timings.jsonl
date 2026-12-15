@@ -1,0 +1,10 @@
+{"qid":"D1","cond":"meso","exit":0,"wall_s":98}
+{"qid":"D1","cond":"baseline","exit":0,"wall_s":5}
+{"qid":"D2","cond":"baseline","exit":0,"wall_s":12}
+{"qid":"D2","cond":"meso","exit":0,"wall_s":112}
+{"qid":"D3","cond":"meso","exit":0,"wall_s":58}
+{"qid":"D3","cond":"baseline","exit":0,"wall_s":19}
+{"qid":"D4","cond":"baseline","exit":0,"wall_s":19}
+{"qid":"D4","cond":"meso","exit":0,"wall_s":111}
+{"qid":"D5","cond":"meso","exit":0,"wall_s":105}
+{"qid":"D5","cond":"baseline","exit":0,"wall_s":12}

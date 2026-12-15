@@ -67,6 +67,8 @@ build_cmd() { # cond text -> sets CMD array
     if [ "$1" = meso ]; then CMD+=(--allowedTools "mcp__plugin_meso_meso" "Skill")
     else CMD+=(--settings '{"enabledPlugins":{"meso@meso-local":false}}'); fi
   else
+    # Disable any user-installed meso so only the repo copy (meso) or nothing (baseline) is loaded.
+    CMD+=(--settings '{"enabledPlugins":{"meso@meso-local":false}}')
     [ "$1" = meso ] && CMD+=(--plugin-dir "$PLUGIN_DIR" --allowedTools "mcp__plugin_meso_meso" "Skill")
   fi
 }
