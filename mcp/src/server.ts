@@ -12,7 +12,7 @@ import { locate } from "./locate.js";
 import { dedupeRun, exportRun, monitorDiff, putItems, queryItems, type Item } from "./results.js";
 import { queryCards, updateCard } from "./sitecards.js";
 import { normalizeUrl } from "./urls.js";
-import { sourcePack } from "./sourcepack.js";
+import { sourcePack, canonicalCity } from "./sourcepack.js";
 import { scamSignals, piiMinimize, categoryCheck, purgePiiVault } from "./safety/index.js";
 
 const PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language", "browser_headful"] as const;
@@ -214,8 +214,19 @@ export function createServer(db: DB) {
 
   // ---- source planning ----
   tool("source_pack", "Deterministic source plan: mandatory and recommended sites with ready-to-open search URLs for a query and intent.",
-    { query: z.string(), intent: z.enum(["buy-catalog", "compare", "p2p-listing", "rentals", "flatmates", "event", "place-service", "person-match", "information", "other"]), city: z.string().optional() },
-    (a) => sourcePack(a));
+    { query: z.string(), intent: z.enum(["buy-catalog", "compare", "p2p-listing", "rentals", "flatmates", "event", "place-service", "person-match", "information", "other"]), city: z.string().optional(), country: z.string().optional() },
+    (a) => {
+      let country = a.country;
+      if (!country && a.city && canonicalCity(a.city)) country = "IN";
+      if (!country) {
+        try {
+          const row = db.prepare("SELECT data FROM location_cache WHERE key='ip'").get() as { data: string } | undefined;
+          const c = row ? JSON.parse(row.data)?.country : null;
+          if (typeof c === "string") country = c;
+        } catch { /* ignore */ }
+      }
+      return sourcePack({ ...a, country: country || "IN" });
+    });
 
   // ---- monitors ----
   tool("monitor_add", "Create or replace a monitor.", { name: z.string(), query: z.string(), spec: z.record(z.string(), z.any()).optional() }, ({ name, query, spec }) => {

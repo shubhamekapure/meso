@@ -35,7 +35,7 @@ Write a query spec: intent family (see `intents.md`), target entity, **hard cons
 Generate the fields for this query (start from `intents.md`, extend). Each field: name, type, hard/soft, how verified. Keep it short: the schema drives extraction, verification and ranking. Tell the extractor/fetcher agents the schema verbatim.
 
 ## Step 3: Source plan (spend the 2 searches and 5 sites deliberately)
-1. **Call `source_pack({ query, intent, city })` first. Its `mandatory` sources are not optional.**
+1. **Call `source_pack({ query, intent, city, country })` (`country` = ISO code, e.g. "US"; defaults from your location) first. Its `mandatory` sources are not optional.**
    - **Social / local / marketplace intents** (p2p-listing, rentals, flatmates, event, place-service, person-match, and local "other"): **Reddit and Facebook are always among the 5 sites, and X (Twitter) too for events, flats/flatmates and finding people** (for used goods and services X is recommended). Use the ready-made `urls`: the city subreddits' search, Facebook Marketplace / groups / posts / events search, and X live search.
    - **E-commerce** (buy-catalog, compare): the retail set (Amazon, Flipkart, Myntra, category stores). Reddit and Facebook only if the user asked for them, or as an opinion source for compare.
    - **User shortcuts** in the query force a source: `reddit:` / `reddit://` / `r/<sub>`, `fb:` / `facebook:`, `olx:`, `amazon:`, `flipkart:`, `x:`, `insta:`, `linkedin:`, `nobroker:`, `site:<domain>`. `source_pack` detects and strips them.

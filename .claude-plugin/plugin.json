@@ -1,7 +1,7 @@
 {
   "name": "meso",
   "displayName": "meso",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Budgeted, verified local-web search for India: products, events, services, people-matching and monitors, with scam and privacy checks. Uses Claude in Chrome for browsing and a local MCP server for budgets, site memory, safety and results.",
   "author": { "name": "meso" },
   "keywords": ["search", "local", "india", "shopping", "events", "safety", "monitor"],

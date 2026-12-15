@@ -89,3 +89,41 @@ describe("packs", () => {
     expect(p.mandatory[0].urls[0]).toContain("q=2BHK%20%26%20pets%2Fgarden%3F");
   });
 });
+
+describe("outside India", () => {
+  it("London flat: r/london + facebook mandatory, spareroom/rightmove recommended", () => {
+    const p = sourcePack({ query: "flat near Shoreditch", intent: "rentals", city: "London", country: "GB" });
+    expect(doms(p.mandatory).slice(0, 2)).toEqual(["reddit.com", "facebook.com"]);
+    expect(p.mandatory[0].urls[0]).toContain("/r/london/");
+    expect(p.mandatory[1].urls.some((u) => u.includes("/marketplace/london/propertyrentals"))).toBe(true);
+    expect(doms(p.recommended)).toEqual(expect.arrayContaining(["spareroom.co.uk", "rightmove.co.uk"]));
+    expect(doms(p.recommended)).not.toContain("nobroker.in");
+  });
+  it("London bike: reddit + facebook mandatory, cross-reddit search", () => {
+    const p = sourcePack({ query: "used bike", intent: "p2p-listing", city: "London", country: "GB" });
+    expect(doms(p.mandatory)).toEqual(["reddit.com", "facebook.com"]);
+    expect(p.mandatory[0].urls.some((u) => u.startsWith("https://www.reddit.com/search/"))).toBe(true);
+    expect(doms(p.recommended)).toContain("gumtree.com");
+  });
+  it("US e-commerce: amazon.com mandatory, google mentions United States", () => {
+    const p = sourcePack({ query: "Sony WH-1000XM5 best price", intent: "compare", country: "US" });
+    expect(doms(p.mandatory)).toContain("amazon.com");
+    expect(doms(p.mandatory)).not.toContain("amazon.in");
+    expect(p.google_queries.every((g) => g.includes("United States"))).toBe(true);
+    expect(p.country).toBe("US");
+  });
+  it("Berlin used bike -> kleinanzeigen.de recommended", () => {
+    const p = sourcePack({ query: "used bike", intent: "p2p-listing", city: "Berlin", country: "DE" });
+    expect(doms(p.recommended)).toContain("kleinanzeigen.de");
+    expect(p.mandatory[0].urls[0]).toContain("/r/berlin/");
+  });
+  it("unknown city Tbilisi: subreddit guess noted", () => {
+    const p = sourcePack({ query: "flatmate", intent: "flatmates", city: "Tbilisi", country: "GE" });
+    expect(p.mandatory[0].urls[0]).toContain("/r/tbilisi/");
+    expect(p.notes.join(" ")).toMatch(/guess/);
+  });
+  it("New York maps to newyorkcity; Indian city implies IN", () => {
+    expect(sourcePack({ query: "sofa", intent: "p2p-listing", city: "New York", country: "US" }).mandatory[0].urls[0]).toContain("/r/newyorkcity/");
+    expect(sourcePack({ query: "sofa", intent: "p2p-listing", city: "Pune", country: "US" }).country).toBe("IN");
+  });
+});

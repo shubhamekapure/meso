@@ -105987,6 +105987,90 @@ function subredditsFor(city) {
   const k = canonicalCity(city);
   return k ? [...SUBS[k]] : [];
 }
+var WORLD_SUBS = {
+  london: ["london"],
+  berlin: ["berlin"],
+  paris: ["paris"],
+  "new york": ["newyorkcity"],
+  "new york city": ["newyorkcity"],
+  nyc: ["newyorkcity"],
+  "san francisco": ["sanfrancisco", "bayarea"],
+  "los angeles": ["losangeles"],
+  chicago: ["chicago"],
+  toronto: ["toronto"],
+  vancouver: ["vancouver"],
+  sydney: ["sydney"],
+  melbourne: ["melbourne"],
+  singapore: ["singapore"],
+  dubai: ["dubai"],
+  amsterdam: ["amsterdam"],
+  madrid: ["madrid"],
+  barcelona: ["barcelona"],
+  lisbon: ["lisboa", "lisbon"],
+  dublin: ["dublin"],
+  munich: ["munich"],
+  tokyo: ["tokyo"],
+  seoul: ["seoul"],
+  "hong kong": ["hongkong"],
+  austin: ["austin"],
+  seattle: ["seattle"],
+  boston: ["boston"]
+};
+var COUNTRY_NAMES = {
+  IN: "india",
+  US: "United States",
+  GB: "United Kingdom",
+  DE: "Germany",
+  FR: "France",
+  IT: "Italy",
+  ES: "Spain",
+  CA: "Canada",
+  AU: "Australia",
+  JP: "Japan",
+  AE: "United Arab Emirates",
+  SG: "Singapore",
+  NL: "Netherlands",
+  SE: "Sweden",
+  PL: "Poland",
+  MX: "Mexico",
+  BR: "Brazil",
+  IE: "Ireland",
+  NZ: "New Zealand",
+  PT: "Portugal",
+  KR: "South Korea",
+  HK: "Hong Kong"
+};
+var AMAZON = {
+  US: "amazon.com",
+  GB: "amazon.co.uk",
+  DE: "amazon.de",
+  FR: "amazon.fr",
+  IT: "amazon.it",
+  ES: "amazon.es",
+  CA: "amazon.ca",
+  AU: "amazon.com.au",
+  JP: "amazon.co.jp",
+  AE: "amazon.ae",
+  SG: "amazon.sg",
+  NL: "amazon.nl",
+  SE: "amazon.se",
+  PL: "amazon.pl",
+  MX: "amazon.com.mx",
+  BR: "amazon.com.br"
+};
+var EBAY = { US: "ebay.com", GB: "ebay.co.uk", DE: "ebay.de", FR: "ebay.fr", IT: "ebay.it", ES: "ebay.es", CA: "ebay.ca", AU: "ebay.com.au" };
+var EU = /* @__PURE__ */ new Set(["DE", "FR", "IT", "ES", "NL", "SE", "PL", "IE", "PT", "AT", "BE", "DK", "FI"]);
+var amazonFor = (c) => AMAZON[c] ?? "amazon.com";
+var ebayFor = (c) => EBAY[c] ?? "ebay.com";
+var sanitizeCity = (city) => city.split(",")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
+function normCountry(c) {
+  const t = c?.trim().toUpperCase();
+  return t && /^[A-Z]{2}$/.test(t) ? t === "UK" ? "GB" : t : null;
+}
+function worldSubs(city) {
+  const k = city.split(",")[0].trim().toLowerCase().replace(/\s+/g, " ");
+  return WORLD_SUBS[k] ? [...WORLD_SUBS[k]] : null;
+}
 var SITES = {
   "amazon.in": { name: "Amazon India", login: false, tmpl: "https://www.amazon.in/s?k={q}" },
   "flipkart.com": { name: "Flipkart", login: false, tmpl: "https://www.flipkart.com/search?q={q}" },
@@ -106017,10 +106101,32 @@ var SITES = {
   "practo.com": { name: "Practo", login: false },
   "urbancompany.com": { name: "Urban Company", login: false },
   "sulekha.com": { name: "Sulekha", login: false },
+  "ebay.com": { name: "eBay", login: false, tmpl: "https://www.ebay.com/sch/i.html?_nkw={q}" },
+  "bestbuy.com": { name: "Best Buy", login: false, tmpl: "https://www.bestbuy.com/site/searchpage.jsp?st={q}" },
+  "currys.co.uk": { name: "Currys", login: false, tmpl: "https://www.currys.co.uk/search?q={q}" },
+  "mediamarkt.de": { name: "MediaMarkt", login: false, tmpl: "https://www.mediamarkt.de/de/search.html?query={q}" },
+  "asos.com": { name: "ASOS", login: false, tmpl: "https://www.asos.com/search/?q={q}" },
+  "zalando.de": { name: "Zalando", login: false, tmpl: "https://www.zalando.de/catalogue/?q={q}" },
+  "craigslist.org": { name: "Craigslist", login: false, tmpl: "https://www.craigslist.org/search?query={q}" },
+  "gumtree.com": { name: "Gumtree", login: false, tmpl: "https://www.gumtree.com/search?q={q}" },
+  "gumtree.com.au": { name: "Gumtree", login: false, tmpl: "https://www.gumtree.com.au/s-{q}/k0" },
+  "kleinanzeigen.de": { name: "Kleinanzeigen", login: false, tmpl: "https://www.kleinanzeigen.de/s-suchanfrage.html?keywords={q}" },
+  "leboncoin.fr": { name: "Leboncoin", login: false, tmpl: "https://www.leboncoin.fr/recherche?text={q}" },
+  "rightmove.co.uk": { name: "Rightmove", login: false },
+  "spareroom.co.uk": { name: "SpareRoom", login: false },
+  "zillow.com": { name: "Zillow", login: false },
+  "wg-gesucht.de": { name: "WG-Gesucht", login: false },
+  "immobilienscout24.de": { name: "ImmoScout24", login: false },
+  "eventbrite.com": { name: "Eventbrite", login: false, tmpl: "https://www.eventbrite.com/search?q={q}" },
+  "yelp.com": { name: "Yelp", login: false, tmpl: "https://www.yelp.com/search?find_desc={q}&find_loc={city}", city: "title" },
+  "google.com/maps": { name: "Google Maps", login: false, tmpl: "https://www.google.com/maps/search/{q}" },
   "x.com": { name: "X (Twitter)", login: true, tmpl: "https://x.com/search?q={q}&f=live" },
   "instagram.com": { name: "Instagram", login: true, tmpl: "https://www.instagram.com/explore/search/keyword/?q={q}" },
   "linkedin.com": { name: "LinkedIn", login: true, tmpl: "https://www.linkedin.com/search/results/content/?keywords={q}" }
 };
+for (const [c, d] of Object.entries(AMAZON)) SITES[d] = { name: `Amazon ${c}`, login: false, tmpl: `https://www.${d}/s?k={q}` };
+for (const d of new Set(Object.values(EBAY))) if (d !== "ebay.com") SITES[d] = { name: "eBay", login: false, tmpl: `https://www.${d}/sch/i.html?_nkw={q}` };
+SITES["amazon.com"] = { name: "Amazon", login: false, tmpl: "https://www.amazon.com/s?k={q}" };
 var HIGHAPE_CITIES = /* @__PURE__ */ new Set(["bangalore", "mumbai", "delhi", "pune", "hyderabad", "chennai"]);
 function title(s) {
   return s.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -106043,20 +106149,35 @@ function site(domain2, why, q2, city, forceLogin) {
   if (!urls.length) urls = [`https://www.${domain2}/`];
   return { domain: domain2, why, login_likely: forceLogin ?? s.login, urls };
 }
-function redditSource(why, q2, city, intent, forcedSubs, notes) {
-  const subs = [...forcedSubs, ...subredditsFor(city).filter((s) => !forcedSubs.some((f) => f.toLowerCase() === s.toLowerCase()))];
+function redditSource(why, q2, city, intent, forcedSubs, notes, country = "IN") {
+  const foreign = country !== "IN";
+  let citySubs = subredditsFor(city);
+  if (foreign) {
+    citySubs = city ? worldSubs(city) ?? [] : [];
+    if (city && !citySubs.length) {
+      const g = sanitizeCity(city);
+      if (g) {
+        citySubs = [g];
+        notes.push(`Subreddit r/${g} is a guess for "${city}" (no known mapping); verify it exists.`);
+      }
+    }
+  }
+  const subs = [...forcedSubs, ...citySubs.filter((s) => !forcedSubs.some((f) => f.toLowerCase() === s.toLowerCase()))];
   const t = intent === "place-service" ? "year" : "month";
   const urls = subs.map((s) => `https://www.reddit.com/r/${s}/search/?q=${enc(q2)}&restrict_sr=1&sort=new&t=${t}`);
   if (intent === "flatmates" || intent === "rentals") urls.push(`https://www.reddit.com/search/?q=${enc(withCity(q2, city))}&sort=new&t=month`);
-  else if (!subs.length) {
+  else if (foreign) {
+    urls.push(`https://www.reddit.com/search/?q=${enc(withCity(q2, city))}&sort=new&t=${t}`);
+    if (!subs.length) notes.push("No city subreddit known; using site-wide Reddit search.");
+  } else if (!subs.length) {
     urls.push(`https://www.reddit.com/search/?q=${enc(withCity(q2, city))}&sort=new&t=${t}`);
     notes.push("No city subreddit known; using site-wide Reddit search.");
   }
   return { domain: "reddit.com", why, login_likely: false, urls };
 }
-function facebookSource(why, q2, city, intent, notes) {
+function facebookSource(why, q2, city, intent, notes, country = "IN") {
   const k = canonicalCity(city);
-  const slug = k && FB_SLUGS.has(k) ? k : null;
+  const slug = country !== "IN" ? city ? sanitizeCity(city) || null : null : k && FB_SLUGS.has(k) ? k : null;
   const qc = withCity(q2, city);
   const urls = [];
   const posts = `https://www.facebook.com/search/posts/?q=${enc(qc)}`;
@@ -106136,12 +106257,32 @@ var BANKS = [
 function monthYear() {
   return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", month: "long", year: "numeric" }).format(/* @__PURE__ */ new Date());
 }
+function localSites(intent, country) {
+  const out = [];
+  if (intent === "rentals" || intent === "flatmates") {
+    const m = { GB: ["rightmove.co.uk", "spareroom.co.uk"], US: ["craigslist.org", "zillow.com"], DE: ["wg-gesucht.de", "immobilienscout24.de"] };
+    for (const d of m[country] ?? []) out.push([d, "rental listings portal"]);
+  } else if (intent === "p2p-listing") {
+    const d = country === "US" || country === "CA" ? "craigslist.org" : country === "GB" ? "gumtree.com" : country === "AU" ? "gumtree.com.au" : country === "DE" ? "kleinanzeigen.de" : country === "FR" ? "leboncoin.fr" : ebayFor(country);
+    out.push([d, "used-goods marketplace"]);
+  } else if (intent === "event") {
+    for (const d of ["eventbrite.com", "meetup.com", "lu.ma"]) out.push([d, "events listing"]);
+  } else if (intent === "place-service") {
+    if (["US", "CA", "GB"].includes(country)) out.push(["yelp.com", "local services directory"]);
+    out.push(["google.com/maps", "local services map search"]);
+  } else if (intent === "person-match") {
+    for (const d of ["meetup.com", "linkedin.com"]) out.push([d, "people and groups"]);
+  }
+  return out;
+}
 function sourcePack(input3) {
   const { intent } = input3;
   const { query: q2, shortcuts, forced } = parseShortcuts(input3.query ?? "");
   const cityParam = input3.city?.trim() || null;
   const detected = canonicalCity(q2);
   const city = cityParam ?? detected;
+  const country = (cityParam ? canonicalCity(cityParam) : detected) ? "IN" : normCountry(input3.country) ?? "IN";
+  const foreign = country !== "IN";
   const notes = [];
   if (shortcuts.length) notes.push(`Shortcuts detected and stripped from search text: ${shortcuts.join(", ")}.`);
   if (!cityParam && detected) notes.push(`City "${detected}" inferred from the query.`);
@@ -106157,12 +106298,13 @@ function sourcePack(input3) {
   };
   const forcedWhy = "requested by user";
   for (const f of forced) {
-    if (f.key === "reddit") {
+    if (foreign && f.key === "amazon.in") addM(site(amazonFor(country), forcedWhy, q2, city));
+    else if (f.key === "reddit") {
       const ex = mand.find((s) => s.domain === "reddit.com");
       if (ex) {
         if (f.sub) ex.urls.unshift(`https://www.reddit.com/r/${f.sub}/search/?q=${enc(q2)}&restrict_sr=1&sort=new&t=month`);
-      } else addM(redditSource(forcedWhy, q2, city, intent, f.sub ? [f.sub] : [], notes));
-    } else if (f.key === "facebook") addM(facebookSource(forcedWhy, q2, city, intent, notes));
+      } else addM(redditSource(forcedWhy, q2, city, intent, f.sub ? [f.sub] : [], notes, country));
+    } else if (f.key === "facebook") addM(facebookSource(forcedWhy, q2, city, intent, notes, country));
     else if (f.key.startsWith("site:")) {
       const d = f.key.slice(5);
       addM(SITES[d] ? site(d, forcedWhy, q2, city) : { domain: d, why: forcedWhy, login_likely: false, urls: [`https://www.google.com/search?q=${enc(`site:${d} ${q2}`)}`] });
@@ -106174,12 +106316,14 @@ function sourcePack(input3) {
   const community = COMMUNITY.has(intent) || localish;
   let google = [];
   if (community) {
-    addM(redditSource("community posts and recommendations", q2, city, intent, [], notes));
-    addM(facebookSource("local groups, marketplace and posts", q2, city, intent, notes));
+    addM(redditSource("community posts and recommendations", q2, city, intent, [], notes, country));
+    addM(facebookSource("local groups, marketplace and posts", q2, city, intent, notes, country));
     const R2 = (d, why) => addR(site(d, why, q2, city));
     if (["event", "flatmates", "rentals", "person-match"].includes(intent)) addM(xSource("latest posts and announcements", q2, city));
     else addR(xSource("latest posts and announcements", q2, city));
-    if (intent === "rentals" || intent === "flatmates") {
+    if (foreign) {
+      for (const [d, why] of localSites(intent, country)) R2(d, why);
+    } else if (intent === "rentals" || intent === "flatmates") {
       for (const d of ["nobroker.in", "magicbricks.com", "99acres.com", "housing.com", "nestaway.com"]) R2(d, "rental listings portal");
     } else if (intent === "p2p-listing") {
       if (VOUCHER.test(q2)) for (const d of ["zingoy.com", "woohoo.in"]) R2(d, "voucher marketplace");
@@ -106201,7 +106345,18 @@ function sourcePack(input3) {
     const R2 = (d, why2) => addR(site(d, why2, q2, city));
     const M = (d, why2) => addM(site(d, why2, q2, city));
     let order;
-    if (beauty) order = ["nykaa.com", "amazon.in", "flipkart.com"];
+    if (foreign) {
+      order = [amazonFor(country), ebayFor(country)];
+      if (elec) {
+        const d = country === "US" ? "bestbuy.com" : country === "GB" ? "currys.co.uk" : country === "DE" ? "mediamarkt.de" : null;
+        if (d) order.push(d);
+      }
+      if (fashion) {
+        if (country === "GB") order.push("asos.com");
+        else if (country === "DE") order.push("zalando.de", "asos.com");
+        else if (EU.has(country)) order.push("asos.com", "zalando.de");
+      }
+    } else if (beauty) order = ["nykaa.com", "amazon.in", "flipkart.com"];
     else if (merch) order = ["thesouledstore.com", "bewakoof.com", "redwolf.in", "myntra.com", "ajio.com", "amazon.in", "flipkart.com"];
     else if (fashion) order = ["myntra.com", "ajio.com", "amazon.in", "flipkart.com", "thesouledstore.com", "bewakoof.com"];
     else if (elec) order = ["amazon.in", "flipkart.com", "croma.com", "reliancedigital.in"];
@@ -106216,16 +106371,17 @@ function sourcePack(input3) {
     }
     if (intent === "compare") {
       const lap = /laptop|gaming|ps5|console|gpu/i.test(q2);
-      const sub = fashion ? "IndianFashionAddicts" : elec ? lap ? "IndianGaming" : "IndiaTech" : null;
+      const sub = foreign ? null : fashion ? "IndianFashionAddicts" : elec ? lap ? "IndianGaming" : "IndiaTech" : null;
       const url2 = sub ? `https://www.reddit.com/r/${sub}/search/?q=${enc(q2)}&restrict_sr=1&sort=relevance&t=year` : `https://www.reddit.com/search/?q=${enc(q2)}&sort=relevance&t=year`;
       addR({ domain: "reddit.com", why: "owner opinions for comparison", login_likely: false, urls: [url2] });
     }
-    google = [`${q2} buy online india`, `${q2} price india`];
+    const cn = COUNTRY_NAMES[country] ? ` ${COUNTRY_NAMES[country]}` : "";
+    google = [`${q2} buy online${cn}`, `${q2} price${cn}`];
     notes.push(`E-commerce pack (${beauty ? "beauty" : merch ? "merch" : fashion ? "fashion" : elec ? "electronics" : "general"}); community sources not mandatory.`);
   } else {
     const bank = BANKS.filter(([re2]) => re2.test(q2)).map(([, d]) => d);
     for (const d of bank) addR({ domain: d, why: "official primary source", login_likely: false, urls: [`https://www.${d}/`] });
-    addR(redditSource("optional community opinions", q2, intent === "information" ? null : city, intent, [], notes));
+    addR(redditSource("optional community opinions", q2, intent === "information" ? null : city, intent, [], notes, country));
     google = [intent === "information" && !city ? q2 : withCity(q2, city), `${q2} ${monthYear()}`];
     if (intent === "information") notes.push("Information intent: prefer official/primary sources; social sources are optional.");
   }
@@ -106233,7 +106389,7 @@ function sourcePack(input3) {
   rec.unshift(...overflow);
   rec.splice(Math.max(0, 8 - mand.length));
   if (overflow.length) notes.push(`Mandatory capped at 3; moved to recommended: ${overflow.map((s) => s.domain).join(", ")}.`);
-  return { ok: true, intent, city: city ?? null, shortcuts, mandatory: mand, recommended: rec, google_queries: google.slice(0, 2), notes };
+  return { ok: true, intent, city: city ?? null, country, shortcuts, mandatory: mand, recommended: rec, google_queries: google.slice(0, 2), notes };
 }
 
 // src/safety/scam.ts
@@ -106984,8 +107140,20 @@ function createServer(db2) {
   tool(
     "source_pack",
     "Deterministic source plan: mandatory and recommended sites with ready-to-open search URLs for a query and intent.",
-    { query: external_exports.string(), intent: external_exports.enum(["buy-catalog", "compare", "p2p-listing", "rentals", "flatmates", "event", "place-service", "person-match", "information", "other"]), city: external_exports.string().optional() },
-    (a2) => sourcePack(a2)
+    { query: external_exports.string(), intent: external_exports.enum(["buy-catalog", "compare", "p2p-listing", "rentals", "flatmates", "event", "place-service", "person-match", "information", "other"]), city: external_exports.string().optional(), country: external_exports.string().optional() },
+    (a2) => {
+      let country = a2.country;
+      if (!country && a2.city && canonicalCity(a2.city)) country = "IN";
+      if (!country) {
+        try {
+          const row = db2.prepare("SELECT data FROM location_cache WHERE key='ip'").get();
+          const c = row ? JSON.parse(row.data)?.country : null;
+          if (typeof c === "string") country = c;
+        } catch {
+        }
+      }
+      return sourcePack({ ...a2, country: country || "IN" });
+    }
   );
   tool("monitor_add", "Create or replace a monitor.", { name: external_exports.string(), query: external_exports.string(), spec: external_exports.record(external_exports.string(), external_exports.any()).optional() }, ({ name, query, spec }) => {
     db2.prepare("INSERT INTO monitors (name, query, spec, created_at) VALUES (?,?,?,?) ON CONFLICT(name) DO UPDATE SET query=excluded.query, spec=excluded.spec").run(name, query, JSON.stringify(spec ?? {}), now());
