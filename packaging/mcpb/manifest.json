@@ -4,7 +4,7 @@
   "display_name": "meso",
   "version": "0.1.0",
   "description": "Local MCP server for meso: run budgets, site memory, safety checks, results and monitors for local-web search in India.",
-  "long_description": "meso's local server. Provides budgeting, polite HTTP fetching, URL normalisation and verification, site cards, scam and PII checks, result storage and monitors. Data is stored locally in ~/.meso. Browsing itself is done by Claude in Chrome.",
+  "long_description": "meso's local server. Provides budgeting, polite HTTP fetching, a built-in browser tier (your installed Google Chrome on a dedicated meso profile, read-only), URL normalisation and verification, site cards, scam and PII checks, result storage and monitors. Data is stored locally in ~/.meso.",
   "author": {
     "name": "meso"
   },
@@ -64,6 +64,22 @@
     {
       "name": "http_fetch",
       "description": "Polite HTTP fetch with budget, robots.txt, block detection and structured extraction."
+    },
+    {
+      "name": "browser_open",
+      "description": "Open a URL in meso's own headless Chrome (JS-heavy or bot-protected pages). Same budget and result shape as http_fetch, plus tier: browser. Read-only."
+    },
+    {
+      "name": "browser_search_google",
+      "description": "Google search (first page only) via meso's Chrome. Returns organic results with real target URLs. Never solves CAPTCHAs."
+    },
+    {
+      "name": "browser_login_window",
+      "description": "Open a visible Chrome window on meso's profile so the user can log in themselves. Never types credentials."
+    },
+    {
+      "name": "browser_close",
+      "description": "Close meso's Chrome instance (auto-closes after 5 minutes idle)."
     },
     {
       "name": "extract_jsonld",

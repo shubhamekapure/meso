@@ -1,10 +1,11 @@
 import { parse, type HTMLElement } from "node-html-parser";
 
-export type Blocked = null | "captcha" | "forbidden" | "rate_limited" | "timeout" | "challenge" | "network";
+export type Blocked = null | "captcha" | "forbidden" | "rate_limited" | "timeout" | "challenge" | "network" | "login_wall" | "consent";
 
 export interface Page {
   title: string; canonical: string | null; jsonld: any[]; embedded_json_keys: string[];
   text: string; links: { href: string; text: string }[];
+  script_count?: number;
 }
 
 const EMBED_MARKERS: [string, RegExp][] = [
@@ -45,6 +46,7 @@ export function extractJsonLdRaw(root: HTMLElement): any[] {
 export function parsePage(html: string, baseUrl: string, maxText = 40000, maxLinks = 200): Page {
   const root = parse(html, { blockTextElements: { script: true, style: true, noscript: true, pre: true } });
   const jsonld = extractJsonLdRaw(root);
+  const script_count = root.querySelectorAll("script").length;
   const embedded = new Set<string>();
   for (const [k, re] of EMBED_MARKERS) if (re.test(html)) embedded.add(k);
   for (const s of root.querySelectorAll('script[type="application/json"]')) {
@@ -70,7 +72,7 @@ export function parsePage(html: string, baseUrl: string, maxText = 40000, maxLin
   for (const sel of ["script", "style", "noscript", "svg", "template", "iframe"]) root.querySelectorAll(sel).forEach((n) => n.remove());
   const body = root.querySelector("body") ?? root;
   const text = body.structuredText.replace(/[ \t ]+/g, " ").replace(/\n\s*\n+/g, "\n").trim().slice(0, maxText);
-  return { title, canonical, jsonld, embedded_json_keys: [...embedded], text, links };
+  return { title, canonical, jsonld, embedded_json_keys: [...embedded], text, links, script_count };
 }
 
 export function classifyBlock(status: number, html: string, page?: Pick<Page, "title" | "text">): Blocked {

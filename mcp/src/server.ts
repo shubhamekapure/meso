@@ -7,13 +7,14 @@ import { budgetCheck, budgetStatus, effectiveLimits, getProfile, runLimits } fro
 import { registrableDomain } from "./domain.js";
 import { extractJsonLdFromHtml, normalizeJsonLd } from "./extract.js";
 import { httpFetch } from "./fetch.js";
+import { browserOpen, browserSearchGoogle, closeBrowser, loginWindow } from "./browser.js";
 import { locate } from "./locate.js";
 import { dedupeRun, exportRun, monitorDiff, putItems, queryItems, type Item } from "./results.js";
 import { queryCards, updateCard } from "./sitecards.js";
 import { normalizeUrl } from "./urls.js";
 import { scamSignals, piiMinimize, categoryCheck, purgePiiVault } from "./safety/index.js";
 
-const PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language"] as const;
+const PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language", "browser_headful"] as const;
 const PROFILE_DEFAULTS: Record<string, unknown> = { radius_km: 10, currency: "INR", language: "en-IN" };
 
 const reply = (o: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(o) }] });
@@ -54,7 +55,7 @@ export function createServer(db: DB) {
     const limits = runLimits(db, run_id);
     if (!limits) return null;
     const rows = db.prepare("SELECT kind, domain, depth FROM budget_usage WHERE run_id=?").all(run_id) as unknown as { kind: string; domain: string; depth: number | null }[];
-    const fl = db.prepare("SELECT domain, status, blocked, depth FROM fetch_log WHERE run_id=?").all(run_id) as unknown as { domain: string; status: number; blocked: string | null }[];
+    const fl = db.prepare("SELECT domain, status, blocked, depth, tier FROM fetch_log WHERE run_id=?").all(run_id) as unknown as { domain: string; status: number; blocked: string | null; tier: string | null }[];
     const m = new Map<string, any>();
     let google = 0;
     for (const r of rows) {
@@ -69,8 +70,8 @@ export function createServer(db: DB) {
       if (f.blocked) { s.blocked = f.blocked; s.outcome = "blocked"; }
     }
     for (const s of m.values()) {
-      const fetched = fl.some((f) => f.domain === s.domain);
-      if (!fetched) s.tier_used = "browser"; // budgeted but not fetched by http_fetch
+      const mine = fl.filter((f) => f.domain === s.domain);
+      if (!mine.length || mine.some((f) => f.tier === "browser")) s.tier_used = "browser"; // browser tier, or budgeted but not fetched by meso
     }
     const sources = [...m.values()];
     return {
@@ -103,7 +104,7 @@ export function createServer(db: DB) {
     profile.budget = effectiveLimits(db);
     return { ok: true, profile };
   });
-  tool("profile_set", "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language.",
+  tool("profile_set", "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_headful.",
     { key: z.string(), value: z.any() }, ({ key, value }) => {
       if (!(PROFILE_KEYS as readonly string[]).includes(key)) return { ok: false, error: "bad_key", message: `Allowed keys: ${PROFILE_KEYS.join(", ")}` };
       if (value === null || value === "") db.prepare("DELETE FROM profile WHERE key=?").run(key);
@@ -119,6 +120,26 @@ export function createServer(db: DB) {
       const { ok, ...rest } = r.out;
       return { ok: true, fetch_ok: ok, ...rest };
     });
+
+  // ---- browser tier (own Chrome, dedicated profile; read-only) ----
+  tool("browser_open", "Open a URL in meso's own headless Chrome (for JS-heavy or bot-protected pages). Same budget and result shape as http_fetch, plus tier:\"browser\". Read-only.",
+    { run_id: z.string(), url: z.string(), depth: z.number().optional(), wait_for: z.enum(["load", "networkidle"]).optional(),
+      scrolls: z.number().min(0).max(3).optional(), kind: z.enum(["page", "site_query"]).optional() }, async (a) => {
+      const r = await browserOpen(db, a);
+      if ("error" in r) return { ok: false, ...r.error };
+      const { ok, ...rest } = r.out;
+      return { ok: true, fetch_ok: ok, ...rest };
+    });
+  tool("browser_search_google", "Google search (first page only) via meso's Chrome. Returns organic results with real target URLs. Never solves CAPTCHAs.",
+    { run_id: z.string(), query: z.string() }, async (a) => {
+      const r = await browserSearchGoogle(db, a);
+      return "error" in r ? { ok: false, ...r.error } : r.out;
+    });
+  tool("browser_login_window", "Open a VISIBLE Chrome window on meso's profile so the user can log in themselves. Returns immediately; never types credentials.",
+    { url: z.string() }, async ({ url }) => {
+      try { return await loginWindow(url); } catch (e: any) { return { ok: false, error: "browser_error", message: String(e?.message ?? e) }; }
+    });
+  tool("browser_close", "Close meso's Chrome instance (it also closes itself after 5 minutes idle).", {}, async () => ({ ok: true, closed: await closeBrowser() }));
 
   tool("extract_jsonld", "Extract normalized Product/Offer/Event/Place/ItemList objects from HTML or a URL.",
     { html: z.string().optional(), url: z.string().optional(), run_id: z.string().optional() }, async ({ html, url, run_id }) => {

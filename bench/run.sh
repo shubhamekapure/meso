@@ -17,6 +17,8 @@ while [ $# -gt 0 ]; do
     --dry-run) DRY=1; shift;;
     --skip-checks) SKIP_CHECKS=1; shift;;
     --permission-mode) PERMISSION_MODE="$2"; shift 2;;
+    --out) BENCH_OUT="$2"; shift 2;;
+    --no-chrome) NO_CHROME=1; shift;;
     --model) MODEL="$2"; shift 2;;
     --max-budget-usd) MAX_BUDGET="$2"; shift 2;;
     --pause) PAUSE="$2"; shift 2;;
@@ -38,8 +40,10 @@ if [ "$DRY" = 0 ] && [ "$SKIP_CHECKS" = 0 ]; then
 fi
 
 TS="$(date +%Y%m%d-%H%M%S)"
-OUT="$HERE/results/$TS"
+OUT="${BENCH_OUT:-$HERE/results/$TS}"
 [ "$DRY" = 1 ] || mkdir -p "$OUT"
+# Run claude from an empty dir so the repo's .mcp.json/project settings never leak into either condition.
+WORKDIR="$(mktemp -d /tmp/meso-bench-cwd.XXXXXX)"; cd "$WORKDIR"
 
 QIDS=(); QTXT=()
 while IFS='|' read -r id text; do
@@ -50,10 +54,12 @@ done < "$HERE/queries.txt"
 [ ${#QIDS[@]} -gt 0 ] || { echo "no queries selected" >&2; exit 1; }
 
 build_cmd() { # cond text -> sets CMD array
-  CMD=("$CLAUDE_BIN" -p "$2" --chrome --output-format json --no-session-persistence
+  CMD=("$CLAUDE_BIN" -p "$2" $([ "${NO_CHROME:-0}" = 1 ] && echo --no-chrome || echo --chrome) --output-format json --no-session-persistence
        --permission-mode "$PERMISSION_MODE" --max-budget-usd "$MAX_BUDGET")
   [ -n "$MODEL" ] && CMD+=(--model "$MODEL")
-  [ "$1" = meso ] && CMD+=(--plugin-dir "$PLUGIN_DIR")
+  # Same base tools for both conditions (web search/fetch, Chrome, reading files, subagents).
+  CMD+=(--allowedTools "WebSearch" "WebFetch" "Read" "Glob" "Grep" "Agent" "mcp__claude-in-chrome")
+  [ "$1" = meso ] && CMD+=(--plugin-dir "$PLUGIN_DIR" --allowedTools "mcp__plugin_meso_meso" "Skill")
 }
 
 ORDER_MB=(meso baseline); ORDER_BM=(baseline meso)

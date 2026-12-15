@@ -60,6 +60,7 @@ Limits are stored in the profile (`budget` key) and can be changed with `profile
 
 ### Fetching (HTTP tier)
 - `http_fetch({ run_id, url, depth })` → `{ ok, status, final_url, blocked: null|"captcha"|"forbidden"|"rate_limited"|"timeout"|"challenge"|"network", title, canonical, jsonld: object[], embedded_json_keys: string[], text (cleaned, ≤ 40k chars), links: {href,text}[] (≤ 200), fetched_at }`. Desktop Chrome UA, 20s timeout, per-domain min interval 2s, honors robots.txt Disallow, calls budget internally (`kind:"page"`), records the outcome into the site card's block history.
+- `http_fetch` also returns `suggest_browser: boolean` (true when blocked, or the page looks JS-rendered: < 500 chars of text and >= 5 scripts; false for robots.txt refusals).
 - `extract_jsonld({ html?: string, url?: string, run_id? })` → normalized `Product` / `Offer` / `Event` / `Place` / `ItemList` objects.
 
 ### URLs
@@ -90,6 +91,14 @@ Limits are stored in the profile (`budget` key) and can be changed with `profile
 
 ### Coverage
 - `run_log({ run_id })` → `{ sources: [{domain, tier_used, queries, pages, max_depth_reached, outcome, blocked?}], google_searches_used, totals, budget }`.
+
+### Browser tier (meso-native)
+Self-contained: meso drives the user's **installed Google Chrome** (`/Applications/Google Chrome.app`, or `MESO_CHROME_PATH`) through `puppeteer-core` (bundled; no browser download, no Claude in Chrome needed). It uses a **dedicated persistent profile** at `${MESO_DATA_DIR}/chrome-profile` and never touches the user's default Chrome profile. One shared instance, launched lazily, closed after 5 minutes idle (30 min after `browser_login_window`). Headless by default; `MESO_HEADFUL=1` or profile key `browser_headful=true` shows the window. Read-only: it never fills forms, clicks buy/post/message/follow, logs in, or solves CAPTCHAs; prefer search URLs over typing. Honors robots.txt and the shared per-domain 2s limiter.
+- `browser_open({ run_id, url, depth?, wait_for?: "load"|"networkidle", scrolls?: 0-3, kind?: "page"|"site_query" })` -> same shape as `http_fetch` plus `tier: "browser"`. Budget kind is `kind` (default `page`; use `site_query` for in-site search result pages). 30s navigation timeout. `blocked` additionally may be `"login_wall"` (redirect to a login URL, or a password form with little content) or `"consent"`; a `login_wall` result includes `login_hint`. Outcomes go to `fetch_log` (tier `browser`) and the site card.
+- `browser_search_google({ run_id, query })` -> `{ ok, status, final_url, blocked: null|"captcha"|"consent"|"timeout"|"network", serp_status: "ok"|"consent"|"captcha"|"no_results", results: [{ title, url, snippet, url_approx? }], tier: "browser", fetched_at, message? }`. Budget kind `google_search`; loads `https://www.google.com/search?q=...&gl=in&hl=en-IN`, first page only. Google's opaque `/goto?url=` links are resolved to the real target with a plain redirect lookup (no target page is loaded); if one cannot be resolved the result carries only the site origin and `url_approx: true`. Consent and CAPTCHA pages are reported, never solved.
+- `browser_login_window({ url })` -> opens a VISIBLE window on the meso profile so the user can log in themselves (e.g. facebook.com); returns immediately; never types credentials. Later `browser_open` calls reuse that session.
+- `browser_close()` -> `{ ok, closed }`.
+- `run_log` reports `tier_used: "browser"` for domains opened through this tier. Profile key `browser_headful` (boolean) is accepted by `profile_set`.
 
 ## 5. Browser tier (Claude in Chrome)
 Browser actions are done by the main Claude session with the Claude in Chrome tools, in the **user's default Chrome profile**. Before each navigation the session calls `budget_check` with the URL and depth. **Never** solve CAPTCHAs, log in, post, message, join, follow, purchase, or enter OTP/PIN/payment details. On a login wall or CAPTCHA: stop that site, record it with `site_card_update`, and tell the user.

@@ -17,12 +17,12 @@ Tool short names below (`run_start`, `budget_check`, ...) appear as `mcp__plugin
 - Off-limits categories (`category_check` fails): stolen/IMEI-blocked phones, SIMs, weapons, drugs, accounts/data for sale, adult, counterfeit currency. Drop and say so.
 
 ## The budget (per run, enforced by the server)
-**<= 2 Google searches (first page only, never `start=`)**, **<= 5 websites** (registrable domains, any tier; Google itself is not a site), **<= 4 queries per website**, **depth <= 4** (1 site/search/listing page, 2 item/post, 3 comments/replies/sub-page, 4 one more), 25 pages per site, 120 per run. Call `budget_check` immediately before every browser navigation and before each Google search (`kind: "google_search"`; use `site_query` for every in-site search/filter results load (it counts as 1 of the 4 queries and 1 page; do not also call `page` for it), `page` for every other load, with `depth`). `http_fetch` and `url_verify` call it internally; do not double-count. If `allowed: false`, stop that action; never work around it. Because the budget is tight, plan it (Step 3) instead of wandering.
+**<= 2 Google searches (first page only, never `start=`)**, **<= 5 websites** (registrable domains, any tier; Google itself is not a site), **<= 4 queries per website**, **depth <= 4** (1 site/search/listing page, 2 item/post, 3 comments/replies/sub-page, 4 one more), 25 pages per site, 120 per run. meso's own `browser_open` and `browser_search_google` call the budget internally (like `http_fetch`). Call `budget_check` yourself only before Claude in Chrome navigations and Google searches done through it (`kind: "google_search"`; use `site_query` for every in-site search/filter results load (it counts as 1 of the 4 queries and 1 page; do not also call `page` for it), `page` for every other load, with `depth`). `http_fetch` and `url_verify` call it internally; do not double-count. If `allowed: false`, stop that action; never work around it. Because the budget is tight, plan it (Step 3) instead of wandering.
 
 ## Step 0: Start
 1. `run_start({ query })` (add `city` only if the user named one; "in Pune" overrides). It returns `run_id`, `limits`, `location` (from the profile or IP via `locate`).
 2. Say one line: "Using <city> (from your profile/network). Tell me if that's wrong." Never ask the city if it was detected. If the user corrects it, `profile_set` only if they want it kept, then `run_start` again with `city`.
-3. Check browser availability (below) once.
+3. Browser: meso has its own (`browser_open`, `browser_search_google`), which works on every Claude plan and host. Claude in Chrome is optional.
 
 ## Step 1: Understand
 Write a query spec: intent family (see `intents.md`), target entity, **hard constraints** vs **soft preferences**, geography (city/area/radius/ships-to), time window, budget, how many results the user wants (default top 5 to 8). Ask at most 2 clarifying questions, only when a missing hard constraint would waste the run (apparel size, budget+area for flats). Otherwise state your assumptions and proceed.
@@ -39,21 +39,22 @@ Generate the fields for this query (start from `intents.md`, extend). Each field
 ## Step 4: Retrieval ladder
 For each site, cheapest working tier first:
 1. **HTTP tier** only where the site card says `tier: http` or `http-partial` (e.g. district.in, allevents.in; JSON-LD events). Delegate to `meso-fetcher` subagents (below). If `blocked` comes back, fall to the browser and record it.
-2. **Browser tier** (Claude in Chrome, user's default Chrome profile) for everything else: Amazon, Flipkart, Myntra, Reddit, Facebook, X, OLX, NoBroker, Google SERPs. Most retail, Reddit and marketplaces need it.
-3. **Ask the user** when a login or group membership is needed (`tier: login`). Never bypass.
+2. **Browser tier** for everything else (Amazon, Flipkart, Myntra, Reddit, OLX, NoBroker…), and for any `http_fetch` that returns `blocked` or `suggest_browser: true`: use **`browser_open({ run_id, url, depth, kind })`** (`kind: "site_query"` for in-site search result pages, else `"page"`). It drives the user's installed Chrome with meso's own profile, and returns the same shape as `http_fetch`. Google searches: **`browser_search_google({ run_id, query })`** (first page only; results with `url_approx: true` point only to the site, so open the site's own search instead of trusting that URL).
+3. **Login-walled sites** (Facebook, Instagram, LinkedIn, X; `tier: login` or `blocked: "login_wall"`): ask the user once whether they want to sign in. If yes, `browser_login_window({ url })` opens a visible meso Chrome window where *they* log in, and later `browser_open` calls reuse that session. Never type credentials. If no, skip the site and say so in the coverage report.
+4. On `blocked: "captcha" | "challenge"`: never solve it. Record it with `site_card_update`, use the reserve site slot, and report it.
 
-Recognising Claude in Chrome: its tools have names containing "chrome" or come from the `claude-in-chrome` server (navigate, read page text, find, click, screenshot, tabs). If you can't see any, tell the user: "Browser access isn't connected. In Claude Code run `claude --chrome` (or `/chrome`); in Claude Desktop enable the Chrome connector (and the Claude in Chrome extension). I'll continue with plain-HTTP sources only, so coverage is reduced." Then run the HTTP-tier sites only and state the reduced coverage in the report. The extension may pause for per-site permission, login or CAPTCHA: relay that to the user and wait.
+Optional: if Claude in Chrome tools are present (names contain "chrome", or the `claude-in-chrome` server; paid plans only), you may use them instead of `browser_open` for sites where the user is already logged in in their own Chrome. Call `budget_check` before each navigation. If meso's browser tools are missing or fail to launch Chrome, fall back to Claude in Chrome if present, else the HTTP tier only, and state the reduced coverage.
 
 Browser etiquette: `budget_check` -> navigate -> read page text (prefer text/find over screenshots) -> extract. Don't scroll endlessly: one or two scrolls per results page. Open only the items you intend to shortlist.
 
 ## Step 5: Parallelism
-- Main session: all browser steps (permission prompts need the user), planning, ranking, final answer.
+- Main session: planning, Claude in Chrome steps (if used), login prompts, ranking, final answer. meso's own `browser_open` has no permission prompts, so browser fetching **can be delegated** to `meso-fetcher` subagents in parallel (different sites per subagent; the server paces each domain).
 - Subagents (Agent tool; names may be prefixed with the plugin name):
   - `meso-fetcher` (haiku): give it `run_id`, a list of HTTP-tier URLs with depth, and the answer schema. It runs `http_fetch`/`extract_jsonld` and `results_put`.
   - `meso-extractor` (haiku): after browser reads, paste raw page/post text + schema; it returns rows with evidence quotes and stores them. Use for messy posts (Reddit/FB/X) to keep main context small.
   - `meso-verifier` (haiku): shortlist of items; it runs `url_normalize` + `url_verify` + freshness checks.
   - `meso-safety` (sonnet): p2p, person-match and voucher shortlist; returns risk level + reason.
-  Launch independent subagents in one message. Always pass `run_id`. Subagents are read-only and never browse.
+  Launch independent subagents in one message. Always pass `run_id`. Subagents are read-only and use only meso's tools (`http_fetch`, `browser_open`), never Claude in Chrome.
 - **No subagents available** (e.g. Claude Desktop normal chat, where there is no Agent tool): do the same steps yourself, in order: fetch, then extract, then verify, then safety. Keep extracted rows compact (store them with `results_put` and keep only the shortlist in context). Results and budget are identical; only speed differs.
 - **Tool names vary by host**: plugin (`mcp__plugin_meso_meso__*`), manual MCP (`mcp__meso__*`), or the Claude Desktop extension (shown under the "meso" extension). Match on the short name.
 

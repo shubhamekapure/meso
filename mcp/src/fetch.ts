@@ -50,7 +50,7 @@ export function robotsAllows(rules: RobotRule[], pathAndQuery: string): boolean 
   return !best || best.allow;
 }
 
-async function robotsFor(origin: string): Promise<RobotRule[]> {
+export async function robotsFor(origin: string): Promise<RobotRule[]> {
   const c = robotsCache.get(origin);
   if (c && Date.now() - c.at < 3600_000) return c.rules;
   let rules: RobotRule[] = [];
@@ -66,11 +66,17 @@ async function robotsFor(origin: string): Promise<RobotRule[]> {
 export interface FetchOut {
   ok: boolean; status: number; final_url: string; blocked: Blocked; title: string; canonical: string | null;
   jsonld: any[]; embedded_json_keys: string[]; text: string; links: { href: string; text: string }[]; fetched_at: string;
-  html?: string;
+  html?: string; tier?: "http" | "browser"; suggest_browser?: boolean;
 }
 
-const empty = (url: string, status: number, blocked: Blocked): FetchOut => ({
-  ok: false, status, final_url: url, blocked, title: "", canonical: null, jsonld: [], embedded_json_keys: [], text: "", links: [], fetched_at: now(),
+/** True when a browser-tier retry is likely to help: blocked, or page looks JS-rendered (little text, many scripts). */
+export function suggestBrowser(blocked: Blocked, textLen: number, scripts: number): boolean {
+  if (blocked) return true;
+  return textLen < 500 && scripts >= 5;
+}
+
+export const empty = (url: string, status: number, blocked: Blocked): FetchOut => ({
+  ok: false, status, final_url: url, blocked, suggest_browser: blocked !== null, title: "", canonical: null, jsonld: [], embedded_json_keys: [], text: "", links: [], fetched_at: now(),
 });
 
 export async function rawGet(url: string): Promise<{ status: number; final_url: string; html: string; timeout?: boolean; network?: boolean }> {
@@ -95,14 +101,15 @@ export async function httpFetch(db: DB, a: { run_id: string; url: string; depth?
   const u = new URL(a.url);
   const domain = registrableDomain(u.hostname);
   const log = (o: FetchOut) => {
-    db.prepare("INSERT INTO fetch_log (run_id, domain, url, depth, status, blocked, at) VALUES (?,?,?,?,?,?,?)")
-      .run(a.run_id, domain, a.url, a.depth ?? 1, o.status, o.blocked, o.fetched_at);
+    db.prepare("INSERT INTO fetch_log (run_id, domain, url, depth, status, blocked, at, tier) VALUES (?,?,?,?,?,?,?,?)")
+      .run(a.run_id, domain, a.url, a.depth ?? 1, o.status, o.blocked, o.fetched_at, "http");
     recordOutcome(db, domain, o.blocked);
   };
   const rules = await robotsFor(u.origin);
   if (!robotsAllows(rules, u.pathname + u.search)) {
     const o = empty(a.url, 0, "forbidden");
     (o as any).robots_disallowed = true;
+    o.suggest_browser = false; // robots.txt is honored by every tier
     log(o);
     return { out: o };
   }
@@ -121,6 +128,7 @@ export async function httpFetch(db: DB, a: { run_id: string; url: string; depth?
     text: page.text, links: page.links, fetched_at: now(),
   };
   if (keepHtml) out.html = r.html;
+  out.suggest_browser = suggestBrowser(blocked, page.text.length, page.script_count ?? 0);
   log(out);
   return { out };
 }
