@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS monitor_runs (
 CREATE TABLE IF NOT EXISTS location_cache (key TEXT PRIMARY KEY, data TEXT, fetched_at TEXT);
 CREATE TABLE IF NOT EXISTS fetch_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT, domain TEXT, url TEXT, depth INTEGER,
-  status INTEGER, blocked TEXT, at TEXT, tier TEXT);
+  status INTEGER, blocked TEXT, at TEXT, tier TEXT, mode TEXT);
 `;
 
 export function openDb(path?: string): DB {
@@ -55,6 +55,7 @@ export function openDb(path?: string): DB {
   db.exec("PRAGMA journal_mode=WAL; PRAGMA busy_timeout=3000;");
   db.exec(SCHEMA);
   try { db.exec("ALTER TABLE fetch_log ADD COLUMN tier TEXT"); } catch { /* already present */ }
+  try { db.exec("ALTER TABLE fetch_log ADD COLUMN mode TEXT"); } catch { /* already present */ }
   return db;
 }
 

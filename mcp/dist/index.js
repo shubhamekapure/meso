@@ -91510,7 +91510,7 @@ CREATE TABLE IF NOT EXISTS monitor_runs (
 CREATE TABLE IF NOT EXISTS location_cache (key TEXT PRIMARY KEY, data TEXT, fetched_at TEXT);
 CREATE TABLE IF NOT EXISTS fetch_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT, domain TEXT, url TEXT, depth INTEGER,
-  status INTEGER, blocked TEXT, at TEXT, tier TEXT);
+  status INTEGER, blocked TEXT, at TEXT, tier TEXT, mode TEXT);
 `;
 function openDb(path14) {
   let p = path14;
@@ -91524,6 +91524,10 @@ function openDb(path14) {
   db2.exec(SCHEMA);
   try {
     db2.exec("ALTER TABLE fetch_log ADD COLUMN tier TEXT");
+  } catch {
+  }
+  try {
+    db2.exec("ALTER TABLE fetch_log ADD COLUMN mode TEXT");
   } catch {
   }
   return db2;
@@ -105401,6 +105405,7 @@ function chromePath() {
 var profileDir = () => join6(dataDir(), "chrome-profile");
 var browser = null;
 var browserHeadful = false;
+var browserTemp = false;
 var launching = null;
 var idleTimer = null;
 function armIdle(ms = IDLE_MS) {
@@ -105425,7 +105430,11 @@ async function closeBrowser() {
   }
   return true;
 }
-async function launch3(headful) {
+var PROFILE_LOCKED_MSG = "meso personal browser mode needs the main meso Chrome profile, but it is in use: close the other meso session or the visible login window, then retry.";
+function browserMode(db2) {
+  return getProfile(db2, "browser_mode") === "personal" ? "personal" : "standard";
+}
+async function launch3(headful, strict = false) {
   const exe = chromePath();
   if (!exe) throw new Error("Google Chrome not found. Install Chrome or set MESO_CHROME_PATH.");
   const puppeteer2 = await Promise.resolve().then(() => (init_puppeteer_core(), puppeteer_core_exports));
@@ -105435,13 +105444,15 @@ async function launch3(headful) {
     userDataDir: dir,
     defaultViewport: headful ? null : { width: 1366, height: 900 },
     ignoreDefaultArgs: ["--enable-automation"],
-    args: ["--no-first-run", "--no-default-browser-check", "--disable-blink-features=AutomationControlled", "--lang=en-IN", ...headful ? [] : ["--hide-scrollbars"]]
+    args: ["--no-first-run", ...headful && strict ? ["--start-minimized"] : [], "--no-default-browser-check", "--disable-blink-features=AutomationControlled", "--lang=en-IN", ...headful ? [] : ["--hide-scrollbars"]]
   });
   const pp = puppeteer2.default ?? puppeteer2;
-  let b2;
+  let b2, temp = false;
   try {
     b2 = await pp.launch(opts(profileDir()));
   } catch (e) {
+    if (strict) throw new Error(PROFILE_LOCKED_MSG + ` (${String(e.message).slice(0, 100)})`);
+    temp = true;
     const tmp = mkdtempSync(join6(tmpdir2(), "meso-chrome-"));
     process.stderr.write(`meso: main Chrome profile unavailable (${String(e.message).slice(0, 120)}); using temporary profile ${tmp}
 `);
@@ -105453,17 +105464,19 @@ async function launch3(headful) {
       launching = null;
     }
   });
-  return b2;
+  return { b: b2, temp };
 }
-async function getBrowser(headful, force = false) {
+async function getBrowser(headful, force = false, strict = false) {
   if (browser && browser.connected !== false) {
-    if (browserHeadful === headful || browserHeadful && !force) return browser;
+    const okProfile = !(strict && browserTemp);
+    if (okProfile && (browserHeadful === headful || browserHeadful && !force)) return browser;
     await closeBrowser();
   }
   if (!launching) {
-    launching = launch3(headful).then((b2) => {
+    launching = launch3(headful, strict).then(({ b: b2, temp }) => {
       browser = b2;
       browserHeadful = headful;
+      browserTemp = temp;
       return b2;
     }, (e) => {
       launching = null;
@@ -105475,11 +105488,15 @@ async function getBrowser(headful, force = false) {
 function wantHeadful(db2) {
   return process.env.MESO_HEADFUL === "1" || getProfile(db2, "browser_headful") === true;
 }
-function makeChromeLoader(headful) {
+function wantHeadfulFor(db2, mode) {
+  if (mode === "personal") return process.env.MESO_HEADFUL === "1" || getProfile(db2, "browser_headful") !== false;
+  return wantHeadful(db2);
+}
+function makeChromeLoader(headful, personal = false) {
   return async (url2, { wait_for, scrolls }) => {
     let page;
     try {
-      const b2 = await getBrowser(headful);
+      const b2 = await getBrowser(headful, false, personal);
       armIdle(browserHeadful && !headful ? LOGIN_IDLE_MS : IDLE_MS);
       page = await b2.newPage();
       page.on("dialog", (d) => {
@@ -105507,7 +105524,7 @@ function makeChromeLoader(headful) {
       const html = await page.content();
       return { status, final_url: page.url() || url2, html: html.slice(0, 3e6) };
     } catch (e) {
-      if (/Google Chrome not found/.test(String(e?.message))) throw e;
+      if (/Google Chrome not found|meso personal browser mode needs/.test(String(e?.message))) throw e;
       return { status: 0, final_url: url2, html: "", network: true };
     } finally {
       try {
@@ -105520,7 +105537,7 @@ function makeChromeLoader(headful) {
 async function loginWindow(url2) {
   const u = new URL(url2);
   if (!/^https?:$/.test(u.protocol)) throw new Error("Only http(s) URLs");
-  const b2 = await getBrowser(true, true);
+  const b2 = await getBrowser(true, true, true);
   armIdle(LOGIN_IDLE_MS);
   const page = await b2.newPage();
   page.goto(url2, { waitUntil: "domcontentloaded", timeout: NAV_TIMEOUT_MS }).catch(() => {
@@ -105545,6 +105562,7 @@ function classifyBrowserPage(status, html, finalUrl, requestedUrl, page) {
   if (/(you must log in|log in to continue|sign in to continue|log in to see|login to view)/.test(head) && page.text.length < 2500) return "login_wall";
   return null;
 }
+var lockedErr = (e) => /meso personal browser mode needs/.test(String(e?.message)) ? { error: { error: "profile_locked", message: String(e.message) } } : null;
 async function browserOpen(db2, a2, loader, opts = {}) {
   let u;
   try {
@@ -105559,20 +105577,22 @@ async function browserOpen(db2, a2, loader, opts = {}) {
   if (!chk.ok) return { error: { error: chk.error, message: chk.message } };
   if (!chk.allowed) return { error: { error: "budget_denied", message: chk.reason ?? "denied" } };
   const domain2 = registrableDomain(u.hostname);
+  const mode = browserMode(db2);
   const log = (o) => {
-    db2.prepare("INSERT INTO fetch_log (run_id, domain, url, depth, status, blocked, at, tier) VALUES (?,?,?,?,?,?,?,?)").run(a2.run_id, domain2, a2.url, depth, o.status, o.blocked, o.fetched_at, "browser");
+    db2.prepare("INSERT INTO fetch_log (run_id, domain, url, depth, status, blocked, at, tier, mode) VALUES (?,?,?,?,?,?,?,?,?)").run(a2.run_id, domain2, a2.url, depth, o.status, o.blocked, o.fetched_at, "browser", mode);
     recordOutcome(db2, domain2, o.blocked);
   };
   const stamp = (o) => {
     o.tier = "browser";
+    o.mode = mode;
     return o;
   };
   if (!loader) {
     if (!chromePath()) return { error: { error: "chrome_not_found", message: "Google Chrome not found. Install Chrome or set MESO_CHROME_PATH." } };
-    loader = makeChromeLoader(wantHeadful(db2));
+    loader = makeChromeLoader(wantHeadfulFor(db2, mode), mode === "personal");
   }
-  if (!opts.skipThrottle) {
-    const rules = await robotsFor(u.origin);
+  if (mode !== "personal" && (!opts.skipThrottle || opts.robots)) {
+    const rules = await (opts.robots ?? robotsFor)(u.origin);
     if (!robotsAllows(rules, u.pathname + u.search)) {
       const o = empty(a2.url, 0, "forbidden");
       o.robots_disallowed = true;
@@ -105580,10 +105600,17 @@ async function browserOpen(db2, a2, loader, opts = {}) {
       log(stamp(o));
       return { out: o };
     }
-    await throttle(domain2);
   }
+  if (!opts.skipThrottle) await throttle(domain2);
   const scrolls = Math.max(0, Math.min(3, Math.floor(a2.scrolls ?? 0)));
-  const r = await loader(a2.url, { wait_for: a2.wait_for ?? "load", scrolls });
+  let r;
+  try {
+    r = await loader(a2.url, { wait_for: a2.wait_for ?? "load", scrolls });
+  } catch (e) {
+    const l = lockedErr(e);
+    if (l) return l;
+    throw e;
+  }
   if (r.timeout || r.network) {
     const o = stamp(empty(a2.url, 0, r.timeout ? "timeout" : "network"));
     o.suggest_browser = false;
@@ -105605,7 +105632,7 @@ async function browserOpen(db2, a2, loader, opts = {}) {
     links: page.links,
     fetched_at: now()
   });
-  if (blocked === "login_wall") out.login_hint = "Login required. Ask the user whether to call browser_login_window so they can log in themselves.";
+  if (blocked === "login_wall") out.login_hint = mode === "personal" ? `Login required: run browser_login_window for ${domain2} once (the user logs in themselves; the session is kept in the meso profile).` : "Login required. Ask the user whether to call browser_login_window so they can log in themselves.";
   log(out);
   return { out };
 }
@@ -105712,16 +105739,24 @@ function classifyGoogle(finalUrl, html, resultCount) {
   return resultCount ? "ok" : "no_results";
 }
 async function browserSearchGoogle(db2, a2, loader, resolver) {
+  const mode = browserMode(db2);
   const url2 = `https://www.google.com/search?q=${encodeURIComponent(a2.query)}&gl=in&hl=en-IN`;
   const chk = budgetCheck(db2, { run_id: a2.run_id, kind: "google_search", url: url2 });
   if (!chk.ok) return { error: { error: chk.error, message: chk.message } };
   if (!chk.allowed) return { error: { error: "budget_denied", message: chk.reason ?? "denied" } };
   if (!loader) {
     if (!chromePath()) return { error: { error: "chrome_not_found", message: "Google Chrome not found. Install Chrome or set MESO_CHROME_PATH." } };
-    loader = makeChromeLoader(wantHeadful(db2));
+    loader = makeChromeLoader(wantHeadfulFor(db2, mode), mode === "personal");
   }
   await throttle("google.com");
-  const r = await loader(url2, { wait_for: "load", scrolls: 0 });
+  let r;
+  try {
+    r = await loader(url2, { wait_for: "load", scrolls: 0 });
+  } catch (e) {
+    const l = lockedErr(e);
+    if (l) return l;
+    throw e;
+  }
   const fetched_at = now();
   let blocked = null, status = "ok", results = [];
   if (r.timeout || r.network) {
@@ -105734,9 +105769,56 @@ async function browserSearchGoogle(db2, a2, loader, resolver) {
     if (status === "captcha") blocked = "captcha";
     else if (status === "consent") blocked = "consent";
   }
-  db2.prepare("INSERT INTO fetch_log (run_id, domain, url, depth, status, blocked, at, tier) VALUES (?,?,?,?,?,?,?,?)").run(a2.run_id, "google.com", url2, 1, r.status, blocked, fetched_at, "browser");
+  db2.prepare("INSERT INTO fetch_log (run_id, domain, url, depth, status, blocked, at, tier, mode) VALUES (?,?,?,?,?,?,?,?,?)").run(a2.run_id, "google.com", url2, 1, r.status, blocked, fetched_at, "browser", mode);
   const msg = blocked === "captcha" ? "Google showed a CAPTCHA. meso does not solve CAPTCHAs; ask the user to open the search themselves or use another source." : blocked === "consent" ? "Google showed a consent page. Retry later or ask the user to accept consent once via browser_login_window." : void 0;
-  return { out: { ok: !blocked, status: r.status, final_url: r.final_url || url2, blocked, serp_status: status, results, tier: "browser", fetched_at, ...msg ? { message: msg } : {} } };
+  return { out: { ok: !blocked, status: r.status, final_url: r.final_url || url2, blocked, serp_status: status, results, tier: "browser", mode, fetched_at, ...msg ? { message: msg } : {} } };
+}
+var DEFAULT_STATUS_DOMAINS = ["reddit.com", "facebook.com", "x.com", "instagram.com", "linkedin.com", "olx.in"];
+var LOGIN_COOKIES = {
+  "reddit.com": ["reddit_session", "token_v2"],
+  "facebook.com": ["c_user"],
+  "x.com": ["auth_token"],
+  "twitter.com": ["auth_token"],
+  "instagram.com": ["sessionid"],
+  "linkedin.com": ["li_at"]
+};
+var GENERIC_SESSION = /(session|sess|sid|token|auth|login)/i;
+function detectLogin(domain2, cookies) {
+  const d = domain2.toLowerCase().replace(/^www\./, "");
+  const nowS = Date.now() / 1e3;
+  const mine = cookies.filter((c) => {
+    const cd = c.domain.replace(/^\./, "").toLowerCase();
+    return (cd === d || cd.endsWith("." + d)) && !(typeof c.expires === "number" && c.expires > 0 && c.expires < nowS);
+  });
+  const want = LOGIN_COOKIES[d];
+  const hit = want ? mine.filter((c) => want.includes(c.name)) : mine.filter((c) => GENERIC_SESSION.test(c.name) || c.session === true);
+  return { domain: d, logged_in: hit.length > 0, evidence: [...new Set(hit.map((c) => c.name))] };
+}
+async function browserSessionStatus(db2, domains, getCookies) {
+  let cookies;
+  try {
+    if (getCookies) cookies = await getCookies();
+    else {
+      if (!chromePath()) return { ok: false, error: "chrome_not_found", message: "Google Chrome not found. Install Chrome or set MESO_CHROME_PATH." };
+      const b2 = await getBrowser(wantHeadfulFor(db2, browserMode(db2)), false, true);
+      armIdle(browserHeadful ? LOGIN_IDLE_MS : IDLE_MS);
+      cookies = typeof b2.cookies === "function" ? await b2.cookies() : await (async () => {
+        const p = await b2.newPage();
+        try {
+          return await p.cookies();
+        } finally {
+          await p.close().catch(() => {
+          });
+        }
+      })();
+    }
+  } catch (e) {
+    const l = lockedErr(e);
+    if (l) return { ok: false, ...l.error };
+    return { ok: false, error: "browser_error", message: String(e?.message ?? e) };
+  }
+  const list = domains?.length ? domains : DEFAULT_STATUS_DOMAINS;
+  return { ok: true, sessions: list.map((d) => detectLogin(d, cookies)), note: "Cookie names only; values are never read out. logged_in means a login cookie exists, not that it is still valid." };
 }
 
 // src/locate.ts
@@ -106859,8 +106941,8 @@ function categoryCheck(text) {
 }
 
 // src/server.ts
-var PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language", "browser_headful"];
-var PROFILE_DEFAULTS = { radius_km: 10, currency: "INR", language: "en-IN" };
+var PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language", "browser_headful", "browser_mode"];
+var PROFILE_DEFAULTS = { browser_mode: "standard", radius_km: 10, currency: "INR", language: "en-IN" };
 var reply = (o) => ({ content: [{ type: "text", text: JSON.stringify(o) }] });
 var fail = (error62, message) => reply({ ok: false, error: error62, message });
 function createServer(db2) {
@@ -106969,10 +107051,14 @@ function createServer(db2) {
   });
   tool(
     "profile_set",
-    "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_headful.",
+    'Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_headful, browser_mode ("standard"|"personal").',
     { key: external_exports.string(), value: external_exports.any() },
     ({ key, value }) => {
       if (!PROFILE_KEYS.includes(key)) return { ok: false, error: "bad_key", message: `Allowed keys: ${PROFILE_KEYS.join(", ")}` };
+      if (key === "browser_mode" && value !== null && value !== "" && value !== "standard" && value !== "personal")
+        return { ok: false, error: "bad_value", message: 'browser_mode must be "standard" or "personal"' };
+      if (key === "browser_headful" && value !== null && value !== "" && typeof value !== "boolean")
+        return { ok: false, error: "bad_value", message: "browser_headful must be true or false" };
       if (value === null || value === "") db2.prepare("DELETE FROM profile WHERE key=?").run(key);
       else db2.prepare("INSERT INTO profile (key, value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").run(key, JSON.stringify(value));
       return { ok: true, key, value: getProfile(db2, key) ?? null };
@@ -107027,6 +107113,12 @@ function createServer(db2) {
         return { ok: false, error: "browser_error", message: String(e?.message ?? e) };
       }
     }
+  );
+  tool(
+    "browser_session_status",
+    "Report which sites the meso Chrome profile looks logged in to (login-cookie names only, never values). Default domains: reddit.com, facebook.com, x.com, instagram.com, linkedin.com, olx.in.",
+    { domains: external_exports.array(external_exports.string()).optional() },
+    ({ domains }) => browserSessionStatus(db2, domains)
   );
   tool("browser_close", "Close meso's Chrome instance (it also closes itself after 5 minutes idle).", {}, async () => ({ ok: true, closed: await closeBrowser() }));
   tool(

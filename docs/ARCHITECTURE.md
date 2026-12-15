@@ -40,6 +40,10 @@ Delete the directory to reset.
 2. **Your Chrome via Claude in Chrome** (preferred on paid plans): driven by the main Claude session in your default profile, with your logins. Each navigation is preceded by `budget_check`.
 3. **meso's own Chrome** (`browser_open`): your installed Chrome via `puppeteer-core` on a dedicated profile, headless by default, never your default profile. Closed after 5 minutes idle.
 
+### Personal browser mode
+
+Opt-in via profile key `browser_mode: "personal"` (default `standard`). robots.txt is a convention for crawlers; in personal mode meso's own Chrome acts as the user's browser: each page load is triggered by the user's request, low-volume and human-paced under the hard budget, in a profile where the user logs in themselves. `browser_open` and `browser_search_google` skip the robots check; budget, 2 s per-domain pacing, page caps and read-only behavior are unchanged, and `http_fetch` always honors robots.txt. It always uses the main `chrome-profile` (error `profile_locked` if in use, never a temp profile), defaults to a minimised visible window, and `browser_session_status` reports login-cookie presence (names only). The mode is logged in `fetch_log.mode`. The user is responsible for complying with the sites' terms.
+
 Login walls, consent pages and CAPTCHAs are reported, never bypassed.
 
 ## Budget enforcement

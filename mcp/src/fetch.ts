@@ -11,7 +11,7 @@ const TIMEOUT_MS = 20000;
 
 const lastHit = new Map<string, number>();
 const robotsCache = new Map<string, { rules: RobotRule[]; at: number }>();
-interface RobotRule { allow: boolean; path: string }
+export interface RobotRule { allow: boolean; path: string }
 
 export async function throttle(domain: string, interval = MIN_INTERVAL_MS) {
   const prev = lastHit.get(domain) ?? 0;

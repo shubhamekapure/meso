@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { openDb } from "../src/db.js";
 import { DEFAULT_LIMITS } from "../src/budget.js";
-import { browserOpen, browserSearchGoogle, classifyBrowserPage, classifyGoogle, parseGoogleSerp, resolveSerp, unwrapGoogleUrl, type PageLoader } from "../src/browser.js";
+import { browserOpen, browserSearchGoogle, browserSessionStatus, classifyBrowserPage, classifyGoogle, parseGoogleSerp, resolveSerp, unwrapGoogleUrl, type PageLoader } from "../src/browser.js";
 import { suggestBrowser } from "../src/fetch.js";
 
 const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
@@ -141,5 +141,73 @@ describe("browser_search_google with mocked loader", () => {
     await browserSearchGoogle(db, { run_id: "r1", query: "b" }, l);
     const third: any = await browserSearchGoogle(db, { run_id: "r1", query: "c" }, l);
     expect(third.error.error).toBe("budget_denied");
+  });
+});
+
+describe("personal browser mode", () => {
+  const page = html("Thread", "<p>" + "post ".repeat(100) + "</p>");
+  const disallow = async () => [{ allow: false, path: "/" }];
+  const setMode = (db: any, v: string) => db.prepare("INSERT INTO profile (key, value) VALUES ('browser_mode', ?)").run(JSON.stringify(v));
+
+  it("standard mode (default) keeps the robots check", async () => {
+    const db = openDb(":memory:"); newRun(db);
+    const calls: any[] = [];
+    const r: any = await browserOpen(db, { run_id: "r1", url: "https://www.reddit.com/r/pune" }, loaderOf({ html: page }, calls), { skipThrottle: true, robots: disallow });
+    expect(r.out.blocked).toBe("forbidden"); expect(r.out.robots_disallowed).toBe(true); expect(r.out.mode).toBe("standard");
+    expect(calls).toHaveLength(0);
+  });
+  it("personal mode skips robots but keeps budget; logs and returns mode", async () => {
+    const db = openDb(":memory:"); newRun(db, "r1", { ...DEFAULT_LIMITS, sites: 1 }); setMode(db, "personal");
+    const calls: any[] = [];
+    let robotsCalled = false;
+    const robots = async () => { robotsCalled = true; return [{ allow: false, path: "/" }]; };
+    const r: any = await browserOpen(db, { run_id: "r1", url: "https://www.reddit.com/r/pune" }, loaderOf({ html: page }, calls), { skipThrottle: true, robots });
+    expect(robotsCalled).toBe(false); expect(r.out.ok).toBe(true); expect(r.out.mode).toBe("personal"); expect(calls).toHaveLength(1);
+    expect((db.prepare("SELECT mode FROM fetch_log").get() as any).mode).toBe("personal");
+    const d: any = await browserOpen(db, { run_id: "r1", url: "https://other.com/" }, loaderOf({ html: page }, calls), { skipThrottle: true });
+    expect(d.error.error).toBe("budget_denied");
+  });
+  it("personal login wall gives site-specific hint", async () => {
+    const db = openDb(":memory:"); newRun(db); setMode(db, "personal");
+    const r: any = await browserOpen(db, { run_id: "r1", url: "https://www.facebook.com/groups/1" },
+      loaderOf({ final_url: "https://www.facebook.com/login/?next=1", html: html("Log in to Facebook", '<input type="password"> Log in to continue') }), nowait);
+    expect(r.out.blocked).toBe("login_wall"); expect(r.out.login_hint).toMatch(/browser_login_window for facebook\.com once/);
+  });
+  it("profile-lock error surfaces as profile_locked", async () => {
+    const db = openDb(":memory:"); newRun(db); setMode(db, "personal");
+    const l: PageLoader = async () => { throw new Error("meso personal browser mode needs the main meso Chrome profile, but it is in use: close the other meso session or the visible login window, then retry."); };
+    const r: any = await browserOpen(db, { run_id: "r1", url: "https://x.com/search?q=a" }, l, nowait);
+    expect(r.error.error).toBe("profile_locked"); expect(r.error.message).toMatch(/close the other meso session or the visible login window/);
+    const g: any = await browserSearchGoogle(db, { run_id: "r1", query: "a" }, l);
+    expect(g.error.error).toBe("profile_locked");
+  });
+  it("google result carries mode", async () => {
+    const db = openDb(":memory:"); newRun(db); setMode(db, "personal");
+    const r: any = await browserSearchGoogle(db, { run_id: "r1", query: "a" }, loaderOf({ html: fx("google-serp.html") }));
+    expect(r.out.mode).toBe("personal");
+  });
+});
+
+describe("browser_session_status cookie detection", () => {
+  const ck = (name: string, domain: string, extra: any = {}) => ({ name, domain, ...extra });
+  it("detects known login cookies, ignores others and expired", async () => {
+    const db = openDb(":memory:");
+    const cookies = [ck("reddit_session", ".reddit.com"), ck("c_user", ".facebook.com"), ck("auth_token", ".x.com", { expires: 1 }),
+      ck("sessionid", ".instagram.com"), ck("li_at", ".www.linkedin.com"), ck("fr", ".facebook.com"), ck("PHPSESSID", "www.olx.in")];
+    const r: any = await browserSessionStatus(db, undefined, async () => cookies);
+    const by = Object.fromEntries(r.sessions.map((s: any) => [s.domain, s]));
+    expect(by["reddit.com"].logged_in).toBe(true);
+    expect(by["facebook.com"]).toMatchObject({ logged_in: true, evidence: ["c_user"] });
+    expect(by["x.com"].logged_in).toBe(false);
+    expect(by["instagram.com"].logged_in).toBe(true);
+    expect(by["linkedin.com"].logged_in).toBe(true);
+    expect(by["olx.in"].logged_in).toBe(true);
+    expect(r.sessions).toHaveLength(6);
+  });
+  it("respects domains arg and never exposes values", async () => {
+    const db = openDb(":memory:");
+    const r: any = await browserSessionStatus(db, ["reddit.com"], async () => [{ name: "token_v2", domain: ".reddit.com", value: "SECRET" } as any]);
+    expect(r.sessions).toEqual([{ domain: "reddit.com", logged_in: true, evidence: ["token_v2"] }]);
+    expect(JSON.stringify(r)).not.toContain("SECRET");
   });
 });

@@ -7,7 +7,7 @@ import { budgetCheck, budgetStatus, effectiveLimits, getProfile, runLimits } fro
 import { registrableDomain } from "./domain.js";
 import { extractJsonLdFromHtml, normalizeJsonLd } from "./extract.js";
 import { httpFetch } from "./fetch.js";
-import { browserOpen, browserSearchGoogle, closeBrowser, loginWindow } from "./browser.js";
+import { browserOpen, browserSearchGoogle, browserSessionStatus, closeBrowser, loginWindow } from "./browser.js";
 import { locate } from "./locate.js";
 import { dedupeRun, exportRun, monitorDiff, putItems, queryItems, type Item } from "./results.js";
 import { queryCards, updateCard } from "./sitecards.js";
@@ -15,8 +15,8 @@ import { normalizeUrl } from "./urls.js";
 import { sourcePack, canonicalCity } from "./sourcepack.js";
 import { scamSignals, piiMinimize, categoryCheck, purgePiiVault } from "./safety/index.js";
 
-const PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language", "browser_headful"] as const;
-const PROFILE_DEFAULTS: Record<string, unknown> = { radius_km: 10, currency: "INR", language: "en-IN" };
+const PROFILE_KEYS = ["home_city", "home_area", "office_location", "radius_km", "budget", "currency", "language", "browser_headful", "browser_mode"] as const;
+const PROFILE_DEFAULTS: Record<string, unknown> = { browser_mode: "standard", radius_km: 10, currency: "INR", language: "en-IN" };
 
 const reply = (o: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(o) }] });
 const fail = (error: string, message: string) => reply({ ok: false, error, message });
@@ -105,9 +105,13 @@ export function createServer(db: DB) {
     profile.budget = effectiveLimits(db);
     return { ok: true, profile };
   });
-  tool("profile_set", "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_headful.",
+  tool("profile_set", "Set a profile key: home_city, home_area, office_location, radius_km, budget, currency, language, browser_headful, browser_mode (\"standard\"|\"personal\").",
     { key: z.string(), value: z.any() }, ({ key, value }) => {
       if (!(PROFILE_KEYS as readonly string[]).includes(key)) return { ok: false, error: "bad_key", message: `Allowed keys: ${PROFILE_KEYS.join(", ")}` };
+      if (key === "browser_mode" && value !== null && value !== "" && value !== "standard" && value !== "personal")
+        return { ok: false, error: "bad_value", message: 'browser_mode must be "standard" or "personal"' };
+      if (key === "browser_headful" && value !== null && value !== "" && typeof value !== "boolean")
+        return { ok: false, error: "bad_value", message: "browser_headful must be true or false" };
       if (value === null || value === "") db.prepare("DELETE FROM profile WHERE key=?").run(key);
       else db.prepare("INSERT INTO profile (key, value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").run(key, JSON.stringify(value));
       return { ok: true, key, value: getProfile(db, key) ?? null };
@@ -140,6 +144,8 @@ export function createServer(db: DB) {
     { url: z.string() }, async ({ url }) => {
       try { return await loginWindow(url); } catch (e: any) { return { ok: false, error: "browser_error", message: String(e?.message ?? e) }; }
     });
+  tool("browser_session_status", "Report which sites the meso Chrome profile looks logged in to (login-cookie names only, never values). Default domains: reddit.com, facebook.com, x.com, instagram.com, linkedin.com, olx.in.",
+    { domains: z.array(z.string()).optional() }, ({ domains }) => browserSessionStatus(db, domains));
   tool("browser_close", "Close meso's Chrome instance (it also closes itself after 5 minutes idle).", {}, async () => ({ ok: true, closed: await closeBrowser() }));
 
   tool("extract_jsonld", "Extract normalized Product/Offer/Event/Place/ItemList objects from HTML or a URL.",
